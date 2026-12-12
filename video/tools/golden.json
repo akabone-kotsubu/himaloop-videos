@@ -23,10 +23,6 @@
   29.2,
   "seed 202612210: CYAN wins"
  ],
- "bricks 202612121": [
-  37.0,
-  "seed 202612121: YELLOW wins"
- ],
  "cam 202612211": [
   20.1,
   "seed 202612211: 1 -> 320 balls"
@@ -38,6 +34,10 @@
  "colorwar 202612231": [
   38.2,
   "seed 202612231: GREEN (9 balls, never grows) wins with 28%"
+ ],
+ "escape 202612241": [
+  23.85,
+  "seed 202612241: ESCAPED after 26 bounces"
  ],
  "fillwave 202612160": [
   36.67,
@@ -67,9 +67,9 @@
   36.32,
   "seed 202612180: 359 balls dropped, reached 1024"
  ],
- "rays 202612130": [
-  34.07,
-  "seed 202612130: 1 -> 2048 rays"
+ "music 202612250": [
+  18.8,
+  "seed 202612250: 76 notes"
  ],
  "rings 202612191": [
   30.15,

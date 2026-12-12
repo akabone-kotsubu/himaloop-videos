@@ -30,6 +30,7 @@ python video/tools/review.py 動画.mp4          機械で点検し、コマの�
 python video/tools/smoke.py --golden           直したあと: 落ちないか、順番待ちの動画が変わっていないか
 python video/tools/upcoming.py 30             これから出る回の一覧（日付・型・シード）。見本はこのシードで作る
 python video/tools/samples.py 出力先 動画.mp4…  見本を「確認ページ」に並べる材料を作る（手順は QUALITY.md §2）
+python video/tools/gear_still.py              歯車の型で、端の玉が止まったままになっていないかを測る
 ```
 
 新しい型は `video/tools/template_sim.py`（そのまま動く骨組み）を写して始める。本番の書き出しのあとは、点検結果が自動で出る。

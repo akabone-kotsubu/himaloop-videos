@@ -26,9 +26,11 @@ QUEUE = os.path.join(HERE, "post_queue.txt")
 # 12/12 夜〜12/14 夜（前の周の残り 5 本）と、見本を見てもらった 12/15 朝〜12/17 夜の 6 本は、型もシードも変えていない
 # （ROTATION_START を次の周の頭 12/15 朝へ動かし、足す場所を 7 番目より後ろ・最後の 5 つより前にした）。
 # 12/18 夜から先は、型が出る日がずれる（= シードが変わる）。新しい 3 つは、数字の出やすい夜の枠から始まるように置いた
+# 2026-12-13 に `escape`・`bridge`・`wreck` も足した（12/12 夜の返事で合格。読むのが遅れた）。12/24 朝までの回は変えていない。
+# 最初は escape 12/24 夜、bridge 12/26 夜、wreck 12/27 夜。bridge と wreck は「同じ型が伸びれば」という返事なので、最初の数字が弱ければ外す
 ROTATION = ["gear2", "towers2", "fillwave", "grow", "cannons", "gear", "merge", "bins", "blackhole", "rings", "towers",
-            "freeze", "bomb", "cam", "weapon", "tug", "hammer", "colorwar", "battle", "music", "multiply", "bricks2",
-            "glass", "walls", "bricks", "rays", "beams", "rps2", "arms"]
+            "freeze", "bomb", "cam", "weapon", "tug", "hammer", "colorwar", "battle", "escape", "music", "multiply",
+            "bricks2", "bridge", "glass", "wreck", "walls", "bricks", "rays", "beams", "rps2", "arms"]
 # ROTATION の先頭を出す枠（日付, その日の何番目の枠か。0 = 朝、1 = 夜）。
 # 途中に型を足すときは、足した場所より後ろの型がずれる。いまの枠より前に足したら、ここを 1 枠前へ動かす。
 # この枠より前の日は、並びの後ろから数える（12/14 夜 = 最後の型）
