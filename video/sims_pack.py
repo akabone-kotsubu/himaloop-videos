@@ -675,7 +675,8 @@ GEAR_SHAPES = [dict(pairs=1, rho=150.0, span=3.6, slow=1.0, cap=1000, settle=0.1
                dict(pairs=1, rho=115.0, span=3.6, slow=1.4, cap=1000, settle=0.15)]      # 小さなアームが速く回る
 GEAR2_SHAPES = [dict(pairs=2, rho=135.0, span=3.6, slow=0.5, cap=2000),     # 元の形（4 本）
                 dict(pairs=3, rho=110.0, span=3.6, slow=0.3, cap=3000, pull=400.0, swirl=150.0, calm=True),    # 6 本。3,000 個まで。
-                # ↑ アームが小さいので、端に積もった玉が止まる。pull・swirl で中心へ引き戻しつつ回す（12/12 の指摘）
+                # ↑ アームが小さいので、端に積もった玉が止まる。pull・swirl で中心へ引き戻しつつ回す（12/12 の指摘）。
+                #   calm = 増えた瞬間の白い輪を出さない（12/12・12/13 の指摘）
                 dict(pairs=2, rho=185.0, span=2.6, slow=0.5, cap=2000)]     # 4 本。大きく開いたアーム
 
 
@@ -908,10 +909,11 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
             pos.append((x, y, col))
         for r_ in rings:
             r_[3] += 1 / v.fps
-        # calm: 玉が増えたら、増えた瞬間の輪を小さく・少なくする（数千個になると、輪が重なって画面が騒がしくなる。
-        # 2026-12-12 の指摘「弾ける時の波動みたいなものがノイズになっている」）。400 個までは今までどおり
-        ring_k = min(1.0, 400 / max(400, len(balls))) if calm else 1.0
-        rings = [r_ for r_ in rings if r_[3] < 0.5][-max(5, int(60 * ring_k)):]
+        # calm: 増えた瞬間の輪を出さない（数千個になると、輪が重なって画面が騒がしくなる。
+        # 2026-12-12 の指摘「弾ける時の波動みたいなものがノイズになっている」）。
+        # 最初は「400 個から先だけ小さく・少なく」にしたが、「変わっていない」「玉が何個でも発生させないでみて」（12/13）と
+        # 言われたので、最初から 1 つも出さないことにした。絵だけの話で、玉の動きと結果は変わらない
+        rings = [] if calm else [r_ for r_ in rings if r_[3] < 0.5][-60:]
         if rec is not None:                     # 3D 版（gear3d）用: コマごとの玉とアームの場所を書き足す
             warn_at_ = cap_at if cap_at is not None else full_at
             rec.append({"p": [[round(x - CX, 1), round(y - CY, 1), list(col)] for x, y, col in pos], "rad": round(rad, 2),
@@ -929,8 +931,7 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
                     v.surf.blit(spr, (x - spr.get_width() / 2, y - spr.get_height() / 2))
             for x, y, col, age in rings:
                 k = age / 0.5
-                v.circle(mix(mix(col, (255, 255, 255), 0.6), (0, 0, 0), k), (x, y), rad + 4 + 70 * ring_k ** 0.5 * k,
-                         width=3 if ring_k > 0.5 else 2)
+                v.circle(mix(mix(col, (255, 255, 255), 0.6), (0, 0, 0), k), (x, y), rad + 4 + 70 * k, width=3)
             if done_at is None:
                 warn_at = cap_at if cap_at is not None else full_at
                 flash = 0.0 if warn_at is None else min(1.0, (t - warn_at) / 1.2)

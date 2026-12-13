@@ -105,6 +105,10 @@ def main():
             "tiktok_caption": info["tiktok_caption"], "x_post": info["x_post"],
             "asset_url": args.asset_url or "", "youtube_url": yt.get("url", ""), "privacy": yt.get("privacy", ""),
         }
+        # 先に作って置いてあった動画を上げたか（ahead）、投稿のときに作ったか（now）。post-video.yml が環境変数で渡す。
+        # ahead なら、確認ページで見てもらった動画と同じ物が出ている（video/tools/prepare.py）
+        if os.environ.get("HIMALOOP_MADE") in ("ahead", "now"):
+            entry["made"] = os.environ["HIMALOOP_MADE"]
         entries = [e for e in entries if e["file"] != entry["file"]]     # 同じ動画の記録は上書き
         entries.insert(0, entry)
         with open(LOG, "w", encoding="utf-8") as f:

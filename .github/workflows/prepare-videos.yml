@@ -1,0 +1,72 @@
+name: Prepare Videos (投稿する動画を先に作っておく)
+
+# これから出る回（既定は 8 回 = 4 日ぶん）の動画を先に作り、Releases の「prepared」に置いておく。
+# 投稿（post-video.yml）は、使える作り置きがあれば、その動画そのものを上げる。なければ今までどおり、その場で作る。
+# ねらい: 持ち主に見てもらった動画と、投稿される動画を同じ物にする（作る機械が違うと、玉の動きが変わる型があるため）。
+# 仕組みと「使える」の決まりは video/tools/prepare.py の先頭。
+on:
+  push:
+    branches: [main]
+    paths:
+      - "video/**.py"
+      - "video/requirements.txt"
+      - "video/assets/**"
+      - "video/post_queue.txt"
+      - "video/approved.txt"
+      - ".github/workflows/prepare-videos.yml"
+  # 投稿が 1 本済むたびに、次の 1 回ぶんを足し、出終わった回を消す
+  workflow_run:
+    workflows: ["Post Video (YouTube 自動投稿)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      count:
+        description: "何回先まで作っておくか（1 日 2 回）"
+        required: false
+        default: "8"
+      redo:
+        description: "作り直す型（カンマ区切り。all で全部。空欄なら、足りない回と古くなった回だけ）"
+        required: false
+        default: ""
+
+concurrency:
+  group: prepare-videos
+  cancel-in-progress: false
+
+permissions:
+  contents: write     # Releases の「prepared」にファイルを置く・消すのに必要
+
+jobs:
+  prepare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      COUNT: ${{ github.event.inputs.count || '8' }}
+      REDO: ${{ github.event.inputs.redo }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # 作る物があるかを先に見る（部品を入れずに済む。作る物がなければ、ここで終わる）
+      - name: See what needs to be made
+        id: plan
+        run: python3 video/tools/prepare.py --plan --count "$COUNT" --redo "$REDO"
+
+      - uses: actions/setup-python@v5
+        if: steps.plan.outputs.todo != '0'
+        with:
+          python-version: "3.13"
+          cache: pip
+          cache-dependency-path: video/requirements.txt
+
+      - name: Install ffmpeg and Python packages
+        if: steps.plan.outputs.todo != '0'
+        run: |
+          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -r video/requirements.txt
+
+      # 投稿と同じ作り方（make.py の make_checked。厳しいほうの関門に当たったら、次のシードで作り直す）
+      - name: Make and store
+        if: steps.plan.outputs.todo != '0'
+        run: python video/tools/prepare.py --make --count "$COUNT" --redo "$REDO"

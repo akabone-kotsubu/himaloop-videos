@@ -106,10 +106,29 @@ jobs:
           sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
           pip install -r video/requirements-3d.txt
 
+      # 先に作って置いてある動画（Prepare Videos が Releases の「prepared」に置いた物）があれば、それをそのまま使う。
+      # 持ち主に見てもらった動画と、投稿される動画を同じ物にするため。使えるのは「今のコードで作った物」か
+      # 「合格の印（video/approved.txt）がある物」だけ。なければ、下の Render がその場で作る（video/tools/prepare.py）
+      - name: Use the video made ahead of time (if there is one)
+        if: steps.cred.outputs.ready == 'true'
+        id: ahead
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          if python video/tools/prepare.py --fetch "${{ steps.pick.outputs.type }}" "${{ steps.pick.outputs.seed }}" --out video/out \
+             && ls video/out/*.mp4 >/dev/null 2>&1; then
+            echo "made=ahead" >> "$GITHUB_OUTPUT"
+          else
+            rm -rf video/out
+            echo "made=now" >> "$GITHUB_OUTPUT"
+            echo "::notice::作り置きを使わず、この場で作ります"
+          fi
+
       # --checked: 書き出したあと「厳しいほうの関門」（出だしで長く何も起きない・長い無音・動きが止まる、など）に通し、
       # 当たったら次のシードで作り直す（2 回まで）。どれも当たるときは、壊れていない最初の 1 本を使う（video/make.py の make_checked）
       - name: Render
-        if: steps.cred.outputs.ready == 'true'
+        if: steps.cred.outputs.ready == 'true' && steps.ahead.outputs.made != 'ahead'
         run: python video/make.py "${{ steps.pick.outputs.type }}" --seed "${{ steps.pick.outputs.seed }}" --out video/out --checked
 
       # 壊れた動画（音がない、長さが極端、など）を投稿しないための関門。出来の良し悪しは見ない
@@ -127,6 +146,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           KNOWN_URL: ${{ github.event.inputs.youtube_url }}
           KNOWN_PRIVACY: ${{ github.event.inputs.privacy }}
+          HIMALOOP_MADE: ${{ steps.ahead.outputs.made }}     # 作り置きを使ったか（ahead）、その場で作ったか（now）。投稿の記録に残す
         run: |
           FILE=$(ls video/out/*.mp4 | head -1)
           NAME=$(basename "$FILE")

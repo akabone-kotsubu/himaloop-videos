@@ -37,7 +37,8 @@ END_CTA = os.environ.get("HIMALOOP_END_CTA", "1") == "1"            # 終わり�
 # 最初の 4 分の 1 で人が大きく減る型（docs/stats/retention.md）の出だしを、型ごとに直す。順番待ちの中身が変わるので、
 # 持ち主が見本に「合格」を出した型だけを OPEN_ON に入れる。それまでは、環境変数で名前を挙げた型だけ新しい出だしになる:
 #   HIMALOOP_NEW_OPEN=merge,hammer   （見本を作るとき。all で全部）
-OPEN_ON = set()
+#   merge … 2026-12-13 に合格（確認ページの「② 新しい出だし」）。12/18 朝の回から
+OPEN_ON = {"merge"}
 _OPEN_TRY = {s.strip() for s in os.environ.get("HIMALOOP_NEW_OPEN", "").split(",") if s.strip()}
 
 
