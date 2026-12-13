@@ -205,7 +205,7 @@ https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/y
 - 特定の種類を今すぐ出したいときは、「Post Video」の Run workflow で種類を指定します
 - 投稿のたびに [`docs/posts/README.md`](../docs/posts/README.md) が更新されます。動画ファイルのダウンロードリンクと、TikTok・X にそのまま貼れる文面が並ぶので、そこを見るだけで手動投稿できます
 - 動画ファイルは Releases の「videos」に置かれ、消えません
-- **作り置き（2026-12-13 から）**: これから出る 8 回ぶん（4 日ぶん）の動画は、先に作って Releases の「prepared」に置いてあります
+- **作り置き（2026-12-13 から）**: これから出る 16 回ぶん（8 日ぶん）の動画は、先に作って Releases の「prepared」に置いてあります
   （`Prepare Videos`。コードを直したとき・投稿が 1 本済んだときに動く）。投稿のときは、その動画そのものを上げます。
   確認ページの見本も同じファイルから作るので、**見てもらった動画と、投稿される動画が同じ物**になります。
   使えるのは「今のコードで作った物」か「合格の印（`video/approved.txt`）がある物」だけで、なければ今までどおり、その場で作ります。

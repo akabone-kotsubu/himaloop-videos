@@ -56,7 +56,7 @@ import next_post       # noqa: E402
 
 RELEASE = "prepared"
 APPROVED = os.path.join(VIDEO, "approved.txt")
-COUNT = 8                   # 何回先まで作っておくか（1 日 2 回なので、8 回 = 4 日ぶん）
+COUNT = 16                  # 何回先まで作っておくか（1 日 2 回なので、16 回 = 8 日ぶん。持ち主の指示、2026-12-13。それまでは 8 回）
 KEEP_HOURS = 6              # 出終わった回の作り置きを、投稿の時刻から何時間残すか（投稿の最中に消さないため）
 # どの型の動画にも関わるファイル。変わったら、全部の回を作り直す
 COMMON = ["make.py", "engine.py", "registry.py", "variants.py", "next_post.py", "requirements.txt"]
@@ -402,7 +402,7 @@ def do_make(store, count, redo):
                 ok = False
             if not ok:
                 failed.append(f"{name} {seed}")
-    clean(store, {f"{name}_{seed}" for name, seed, _d, _i in slots(max(count, 16))})
+    clean(store, {f"{name}_{seed}" for name, seed, _d, _i in slots(max(count, 2 * COUNT))})
     print("\n== できあがり", flush=True)
     show(plan(store, count))
     if failed:

@@ -265,7 +265,7 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
 | 二重投稿を防ぐ仕組み | `video/next_post.py`。同じ枠（朝・夜）ですでに投稿していたら、何もせず終わる |
 | 投稿前の関門 | `video/tools/review.py --gate`。音がない・長さが 10〜60 秒の外・大きさが違う・ほぼ空、なら上げずに止める |
 | 作り直し（12/13 から） | `video/make.py --checked`（`post-video.yml`・`make-videos.yml` が付けて呼ぶ）。作った動画が「厳しいほうの関門」（`review.py --gate --strict`。出だしで長く何も起きない・長い無音・動きが長く止まる、など）に当たったら、次のシードで 2 回まで作り直す。どれも当たるなら、壊れていない最初の 1 本を出す。基準と決め方は `review.py` の `GATE_…` と `video/POSTING.md`。**作り直しが起きた回は、シードが順番の表（`upcoming.py`）と 1〜数個ずれる**（`video/posts.json` の `seed` に実際のシードが残る） |
-| **作り置き（12/13 から）** | `.github/workflows/prepare-videos.yml`（`video/tools/prepare.py`）。これから出る 8 回ぶん（4 日ぶん）を先に GitHub 側で作り、Releases の `prepared` に置く。**投稿は、使える作り置きがあれば、その動画そのものを上げる**（`post-video.yml` の「Use the video made ahead of time」）。なければ今までどおり、その場で作る（投稿は止まらない）。動くきっかけ: コードが `main` に入ったとき・投稿が 1 本済んだとき・手で（`gh workflow run prepare-videos.yml -f redo=型`）。くわしくは下の「作り置きの仕組み」 |
+| **作り置き（12/13 から）** | `.github/workflows/prepare-videos.yml`（`video/tools/prepare.py`）。これから出る 16 回ぶん（8 日ぶん。12/13 夕方に持ち主の指示で 8 回から増やした）を先に GitHub 側で作り、Releases の `prepared` に置く。**投稿は、使える作り置きがあれば、その動画そのものを上げる**（`post-video.yml` の「Use the video made ahead of time」）。なければ今までどおり、その場で作る（投稿は止まらない）。動くきっかけ: コードが `main` に入ったとき・投稿が 1 本済んだとき・手で（`gh workflow run prepare-videos.yml -f redo=型`）。くわしくは下の「作り置きの仕組み」 |
 | コードを変えたときの確認 | `.github/workflows/check.yml`。`main` に入るたびに、全部の型を絵なしで 1 回ずつ回す。**失敗したら、その日の投稿の前に直す**（`gh run list --workflow check.yml -L 3`） |
 | 数字の集計 | `.github/workflows/video-stats.yml`（`video/stats.py`）。毎朝 8:43。再生数・視聴率・国・「どこで離れたか」。コメントの本文（§8 の 5） |
 | 手で動画を作る | `.github/workflows/make-videos.yml`。型の名前を入れて実行すると、結果のページの Artifacts に mp4 が置かれる |
