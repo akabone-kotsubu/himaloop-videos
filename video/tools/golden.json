@@ -1,6 +1,6 @@
 {
  "arms 202612141": [
-  27.48,
+  28.57,
   "seed 202612141: 1 -> 320 balls"
  ],
  "battle 202612240": [
@@ -8,7 +8,7 @@
   "seed 202612240: YELLOW wins"
  ],
  "beams 202612131": [
-  29.42,
+  29.93,
   "seed 202612131: 1 -> 300 balls"
  ],
  "bins 202612181": [
@@ -20,11 +20,11 @@
   "seed 202612193: RED wins"
  ],
  "bomb 202612210": [
-  29.2,
-  "seed 202612210: CYAN wins"
+  29.32,
+  "seed 202612210: PURPLE wins"
  ],
  "cam 202612211": [
-  20.1,
+  20.52,
   "seed 202612211: 1 -> 320 balls"
  ],
  "cannons 202612170": [
@@ -40,7 +40,7 @@
   "seed 202612241: ESCAPED after 26 bounces"
  ],
  "fillwave 202612160": [
-  36.67,
+  36.65,
   "seed 202612160: circle: 1 -> 1068 balls, then the wave"
  ],
  "freeze 202612201": [
@@ -49,23 +49,23 @@
  ],
  "gear 202612171": [
   30.1,
-  "seed 202612171: 1 -> 1215 balls (1214 squeezes)"
+  "seed 202612171: 1 -> 1301 balls (1300 squeezes)"
  ],
  "gear2 202612150": [
-  26.1,
-  "seed 202612150: 1 -> 3017 balls (3016 squeezes)"
+  26.15,
+  "seed 202612150: 1 -> 3010 balls (3009 squeezes)"
  ],
  "grow 202612161": [
   26.35,
   "seed 202612161: 56 bounces"
  ],
  "hammer 202612230": [
-  28.62,
+  28.07,
   "seed 202612231: 1 -> 320 balls"
  ],
  "merge 202612180": [
-  36.32,
-  "seed 202612180: 359 balls dropped, reached 1024"
+  38.32,
+  "seed 202612180: 382 balls dropped, reached 1024"
  ],
  "music 202612250": [
   18.8,
@@ -76,8 +76,8 @@
   "seed 202612194: escaped in 28.1s"
  ],
  "rps2 202612140": [
-  39.32,
-  "seed 202612145: LEAF wins (102 of 102)"
+  21.47,
+  "seed 202612141: WATER wins (102 of 102)"
  ],
  "towers 202612200": [
   34.35,
