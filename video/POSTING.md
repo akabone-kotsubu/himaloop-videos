@@ -205,6 +205,12 @@ https://www.googleapis.com/auth/youtube.upload https://www.googleapis.com/auth/y
 - 特定の種類を今すぐ出したいときは、「Post Video」の Run workflow で種類を指定します
 - 投稿のたびに [`docs/posts/README.md`](../docs/posts/README.md) が更新されます。動画ファイルのダウンロードリンクと、TikTok・X にそのまま貼れる文面が並ぶので、そこを見るだけで手動投稿できます
 - 動画ファイルは Releases の「videos」に置かれ、消えません
+- **作り置き（2026-12-13 から）**: これから出る 8 回ぶん（4 日ぶん）の動画は、先に作って Releases の「prepared」に置いてあります
+  （`Prepare Videos`。コードを直したとき・投稿が 1 本済んだときに動く）。投稿のときは、その動画そのものを上げます。
+  確認ページの見本も同じファイルから作るので、**見てもらった動画と、投稿される動画が同じ物**になります。
+  使えるのは「今のコードで作った物」か「合格の印（`video/approved.txt`）がある物」だけで、なければ今までどおり、その場で作ります。
+  状態は `python video/tools/prepare.py --plan`、投稿がどちらだったかは `video/posts.json` の `made`（`ahead`＝作り置き、`now`＝その場）。
+  置き場は公開なので、これから出る動画を先に見られる状態です。出終わった回は自動で消えます
 - 止めたいときは、Actions タブで「Post Video」を選び、右上の「…」から「Disable workflow」を押します
 
 ### 壊れた動画を投稿しないための仕組み

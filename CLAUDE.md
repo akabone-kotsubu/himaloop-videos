@@ -29,6 +29,8 @@ python video/tools/balance.py 型 --seeds 1-64  絵なしで回して、長さ�
 python video/tools/review.py 動画.mp4          機械で点検し、コマの一覧画像を作る
 python video/tools/smoke.py --golden           直したあと: 落ちないか、順番待ちの動画が変わっていないか
 python video/tools/upcoming.py 30             これから出る回の一覧（日付・型・シード）。見本はこのシードで作る
+python video/tools/prepare.py --plan          作り置き（先に GitHub 側で作ってある、これから出る回の動画）の状態
+python video/tools/prepare.py --get 型 シード --out 出力先   実際に投稿される動画そのものを取り出す（見本はこれで作る）
 python video/tools/samples.py 出力先 動画.mp4…  見本を「確認ページ」に並べる材料を作る（手順は QUALITY.md §2）
 python video/tools/gear_still.py              歯車の型で、端の玉が止まったままになっていないかを測る
 ```
@@ -58,6 +60,9 @@ python video/tools/gear_still.py              歯車の型で、端の玉が止�
 ## 投稿の仕組み（要点）
 
 - 毎日 7:10 と 23:10（日本時間）に 1 本ずつ。外の時計（cron-job.org）が `post-video.yml` を呼ぶ。GitHub 自身の予定実行は数時間遅れるので、予備。
+- これから出る 8 回ぶんは、先に GitHub 側で作って置いてある（作り置き。`prepare-videos.yml`）。投稿は、その動画そのものを上げる。
+  **これから出る回の見本は、この PC で作り直さず、作り置きから取り出す**（型によっては、機械が違うと勝者や玉の数が変わる）。
+  持ち主が合格を出した回は `video/approved.txt` に書く（合格のあとでその型を直したら、行を消す）。
 - YouTube に上げた 10 分後に、Buffer 経由で TikTok と X へ。
 - 次に何が投稿されるか: `python video/next_post.py`。止めたいとき: `video/post_config.json` の `hold_until`。
 - `.github/workflows/check.yml` が、コードを変えるたびに全部の型を絵なしで回す。失敗したら、その日の投稿の前に直す。
