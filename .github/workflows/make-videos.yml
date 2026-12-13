@@ -43,7 +43,8 @@ jobs:
           pip install -r video/requirements-3d.txt
 
       - name: Render
-        run: python video/make.py "${{ github.event.inputs.types }}" --count "${{ github.event.inputs.count }}" --out video/out
+        # --checked: 自動投稿と同じく、厳しいほうの関門に当たったら次のシードで作り直す（video/make.py の make_checked）
+        run: python video/make.py "${{ github.event.inputs.types }}" --count "${{ github.event.inputs.count }}" --out video/out --checked
 
       - uses: actions/upload-artifact@v4
         with:

@@ -106,9 +106,11 @@ jobs:
           sudo apt-get install -y -qq libxrender1 libxi6 libxkbcommon0 libsm6 libxxf86vm1 libxfixes3 libgl1 libegl1
           pip install -r video/requirements-3d.txt
 
+      # --checked: 書き出したあと「厳しいほうの関門」（出だしで長く何も起きない・長い無音・動きが止まる、など）に通し、
+      # 当たったら次のシードで作り直す（2 回まで）。どれも当たるときは、壊れていない最初の 1 本を使う（video/make.py の make_checked）
       - name: Render
         if: steps.cred.outputs.ready == 'true'
-        run: python video/make.py "${{ steps.pick.outputs.type }}" --seed "${{ steps.pick.outputs.seed }}" --out video/out
+        run: python video/make.py "${{ steps.pick.outputs.type }}" --seed "${{ steps.pick.outputs.seed }}" --out video/out --checked
 
       # 壊れた動画（音がない、長さが極端、など）を投稿しないための関門。出来の良し悪しは見ない
       - name: Check the video before posting

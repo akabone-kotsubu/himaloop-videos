@@ -33,6 +33,18 @@ CX, CY = W // 2, 930        # 画面下はアプリのUIに隠れるので、中
 END_TRIM = float(os.environ.get("HIMALOOP_END_TRIM", "1.0") or 0)   # 結果が出たあとの時間を、この秒数だけ短くする
 END_CTA = os.environ.get("HIMALOOP_END_CTA", "1") == "1"            # 終わりの場面に、コメントを促す文字を重ねる
 
+# ---- 出だしの見直し（2026-12-13。持ち主の指示「出だしの見直し…も実施して」。経緯は video/FEEDBACK.md）
+# 最初の 4 分の 1 で人が大きく減る型（docs/stats/retention.md）の出だしを、型ごとに直す。順番待ちの中身が変わるので、
+# 持ち主が見本に「合格」を出した型だけを OPEN_ON に入れる。それまでは、環境変数で名前を挙げた型だけ新しい出だしになる:
+#   HIMALOOP_NEW_OPEN=merge,hammer   （見本を作るとき。all で全部）
+OPEN_ON = set()
+_OPEN_TRY = {s.strip() for s in os.environ.get("HIMALOOP_NEW_OPEN", "").split(",") if s.strip()}
+
+
+def new_open(name):
+    """この型を、見直した出だしで作るか。"""
+    return name in OPEN_ON or name in _OPEN_TRY or "all" in _OPEN_TRY
+
 
 # ---------------------------------------------------------------- colors
 class Rng(random.Random):

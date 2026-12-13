@@ -12,6 +12,7 @@ import numpy as np
 import pygame
 import pymunk
 
+import engine
 from engine import CX, CY, Particles, hsv, mix, penta
 from sims_fill import HOLE_BALLS
 from sims_pack import _ball, _space, _steps
@@ -445,6 +446,17 @@ def run_merge(v, rng):
     next_drop = 0.5
     dropped = 0
     best = 1
+    # 出だしの見直し（engine.new_open）。前の形は、最初の 2 秒ほど入れ物が空で、最初にまとまるのが 3 秒ごろだった
+    # （12/5 の回は、最初の 4 分の 1 で 121 → 88 に減った）。最初のコマから玉が 14 個あり、1 秒たたずにまとまり始める。
+    fresh = engine.new_open("merge")
+    if fresh:
+        for i in range(14):
+            col_, row_ = i % 7, i // 7
+            k0 = rng.choices((1, 2, 3), weights=(6, 3, 1))[0]
+            add((left + 100 + col_ * (right - left - 200) / 6 + rng.uniform(-22, 22),
+                 floor_y - dip - 170 - row_ * 230 + rng.uniform(-30, 30)), k0, 0.0,
+                vel=(rng.uniform(-140, 140), 260))
+        next_drop = 0.25
     pops = []                                   # まとまった瞬間の輪 [x, y, 色, 経過, 半径]
     parts = Particles()
     done_at = burst_at = None
@@ -520,7 +532,9 @@ def run_merge(v, rng):
             parts.draw(v)
             v.text("Same number = merge", 92, (CX, 150))
             if done_at is None:
-                v.text(f"biggest: {2 ** best}", 80, (CX, floor_y + 110), color=color(best))
+                # 見直した出だしでは、どこまで行けば終わりかを最初から見せる（目標が分かると、先を見たくなる）
+                v.text(f"biggest: {2 ** best} / {2 ** MERGE_TOP}" if fresh else f"biggest: {2 ** best}", 80,
+                       (CX, floor_y + 110), color=color(best))
             else:
                 v.text(f"{2 ** MERGE_TOP}!", 190, (CX, floor_y + 130), color=(255, 255, 255), outline=7)
         v.end(glow=0.22)

@@ -5,6 +5,7 @@
   python video/tools/review.py video/out/*.mp4 --out DIR        まとめて点検し、DIR に一覧画像と review.md を書く
   python video/tools/review.py FILE.mp4 --close 12.5            12.5 秒からの 2.4 秒間を細かいコマ送りの画像にする
   python video/tools/review.py FILE.mp4 --gate                  自動投稿の直前の関門。壊れた動画のときだけ失敗で終わる
+  python video/tools/review.py FILE.mp4 --gate --strict         厳しいほうの関門（作り直すかどうかを決める基準。make.py --checked が使う）
 
 調べること（基準は video/QUALITY.md の「機械で調べる項目」と同じ）:
   長さ・大きさ・音量 / 最初の音までの時間 / 無音が続く区間 / 動きが止まって見える区間 /
@@ -133,9 +134,28 @@ def close_up(path, out_png, at, span=2.4):
           "-frames:v", "1", out_png])
 
 
-def gate(path):
-    """自動投稿の直前の関門。「出来が良いか」ではなく「壊れていないか」だけを見る。
-    ここで止めるのは、投稿したら明らかに困るものだけ（音がない、長さが極端、大きさが違う、中身がほぼ空）。"""
+# 関門の「厳しいほう」の基準（2026-12-13。持ち主の指示「投稿前の点検を少し厳しくする」）。
+# 上の目安（注意が出るだけ）よりゆるく、「見れば誰でもおかしいと分かる」ものだけを止める。
+# 決め方: 12/13 に順番待ちの 24 本を本番で書き出して測った。いちばん外れていた回でも当たらない所に置いてある
+# （長さ 18.8〜39.6 秒、平均音量 −24.8〜−17.8 dB、途中の無音は最長 3.4 秒、動きが止まる・変わらないは 0 件）。
+# 例外は「最初の音まで」: `arms 202612141` が 3.1 秒で、これは当たる（出だしで 3 秒何も起きない回は、作り直したい）。
+GATE_LEN = (15.0, 50.0)              # 秒
+GATE_MEAN_DB_MIN = -32.0             # 平均音量がこれより小さい
+GATE_FIRST_SOUND_MAX = 2.5           # 最初の音までの秒数
+GATE_SILENCE_MAX = 5.0               # 途中の無音
+GATE_EARLY, GATE_EARLY_SILENCE = 5.0, 3.0   # 最初の 5 秒までに始まる無音は、3 秒で当たる（`arms 202612143`: 1.9 秒に 1 音、そのあと 6.0 秒まで無音）
+GATE_LULL_MAX = 8.0                  # 動きがほぼ止まる
+GATE_STALE_MAX = 16.0                # 動いてはいるが、画面全体の様子が変わらない
+
+
+def gate(path, strict=False):
+    """自動投稿の直前の関門。
+
+    strict=False（今までの関門）: 「壊れていないか」だけを見る。音がない、長さが極端、大きさが違う、中身がほぼ空。
+      ここに当たった動画は投稿しない。
+    strict=True（厳しいほう）: それに加えて、出だしで長く何も起きない・途中で長く音がない・動きが長く止まる、など。
+      ここに当たった動画は、別のシードで作り直す（make.py の make_checked）。作り直しても当たるなら、
+      壊れてはいない最初の 1 本を投稿する（出来の理由だけで、その回の投稿を落とさない）。"""
     problems = []
     try:
         p = probe(path)
@@ -150,6 +170,30 @@ def gate(path):
         problems.append(f"ファイルが小さすぎる（{p['size_mb']:.2f}MB）")
     if a["mean_db"] is None or a["mean_db"] < -45.0:
         problems.append(f"音がない、または小さすぎる（平均 {a['mean_db']} dB）")
+    if not strict or problems:
+        return problems
+    if not GATE_LEN[0] <= p["duration"] <= GATE_LEN[1]:
+        problems.append(f"長さ {p['duration']:.1f} 秒（{GATE_LEN[0]:.0f}〜{GATE_LEN[1]:.0f} 秒の外）")
+    if a["mean_db"] < GATE_MEAN_DB_MIN:
+        problems.append(f"音が小さい（平均 {a['mean_db']:.1f} dB）")
+    if a["first_sound"] > GATE_FIRST_SOUND_MAX:
+        problems.append(f"最初の音まで {a['first_sound']:.1f} 秒（出だしで何も起きていない）")
+    for s, d in a["silences"]:
+        if d >= GATE_SILENCE_MAX:
+            problems.append(f"無音 {s} 秒から {d} 秒間")
+        elif s < GATE_EARLY and d >= GATE_EARLY_SILENCE:
+            problems.append(f"出だしの無音 {s} 秒から {d} 秒間（最初の音のあと、何も起きていない）")
+    try:
+        m = motion(path)
+    except Exception as e:                              # 動きの点検ができなくても、そのことで投稿を止めない
+        print(f"  動きの点検は実行できなかった: {e!r}")
+        return problems
+    for s, d in m["lulls"]:
+        if d >= GATE_LULL_MAX:
+            problems.append(f"動きがほぼ止まる {s} 秒から {d} 秒間")
+    for s_, d_ in m["stale"]:
+        if d_ >= GATE_STALE_MAX:
+            problems.append(f"画面全体の様子が変わらない {s_} 秒から約 {d_} 秒間")
     return problems
 
 
@@ -189,11 +233,13 @@ def main():
     ap.add_argument("--close", type=float, default=None, help="この秒数からの細かいコマ送りも作る")
     ap.add_argument("--no-sheet", action="store_true", help="一覧画像を作らない（数字だけ）")
     ap.add_argument("--gate", action="store_true", help="壊れているときだけ失敗で終わる（自動投稿の直前用）")
+    ap.add_argument("--strict", action="store_true",
+                    help="--gate と一緒に使う。厳しいほうの基準（出だしで何も起きない・長い無音・動きが止まる、も失敗にする）")
     args = ap.parse_args()
     if args.gate:
         failed = 0
         for path in args.files:
-            problems = gate(path) if os.path.exists(path) else ["ファイルがない"]
+            problems = gate(path, strict=args.strict) if os.path.exists(path) else ["ファイルがない"]
             print(f"{os.path.basename(path)}: " + ("OK" if not problems else " / ".join(problems)))
             failed += bool(problems)
         return 1 if failed else 0

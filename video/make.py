@@ -75,6 +75,55 @@ def make_one(name, seed, out_dir, preview=False):
     return base + ".mp4"
 
 
+def make_checked(name, seed, out_dir, retries=2):
+    """自動投稿用。書き出したあと「厳しいほうの関門」（tools/review.py の gate(strict=True)）に通し、
+    当たったら次のシードで作り直す（retries 回まで）。
+
+    厳しいほうの関門に当たるのは、出だしで長く何も起きない・途中で長く音がない・動きが長く止まる、など
+    「見れば誰でもおかしいと分かる」動画。作り直した回は、同じ型・同じ周の別の動き（形や色の組は同じ。variants.py）になる。
+    どのシードでも当たるときは、壊れてはいない最初の 1 本を選ぶ（出来の理由だけで、その回の投稿を落とさない）。
+    壊れていない物が 1 本もなければ None（その回は投稿しない。失敗の通知が届く）。
+
+    試しの書き出しは out_dir の下の _try1, _try2 … に作り、選んだ 1 本だけを out_dir へ移す
+    （あとの手順は out_dir の直下の mp4 を上げるので、選ばなかった物を残さない）。"""
+    import shutil
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools"))
+    import review
+    tried = []                                      # (書き出した動画, 壊れているか)
+    chosen = None
+    for k in range(retries + 1):
+        path = make_one(name, seed, os.path.join(out_dir, f"_try{k + 1}"))
+        problems = review.gate(path, strict=True)
+        if not problems:
+            print(f"  関門: OK（{os.path.basename(path)}）", flush=True)
+            chosen = path
+            break
+        broken = bool(review.gate(path))
+        tried.append((path, broken))
+        print(f"  関門: 当たった（{os.path.basename(path)}）: " + " / ".join(problems), flush=True)
+        if k < retries:
+            used = int(os.path.splitext(path)[0].rsplit("_", 1)[1])     # 長さの合うシードを探した型は、指定より先を使っている
+            seed = used + 1
+            print(f"  シード {seed} で作り直す（{k + 2} 回目）", flush=True)
+    if chosen is None:
+        ok = [p for p, broken in tried if not broken]
+        if ok:
+            chosen = ok[0]
+            print(f"  どのシードでも関門に当たった。壊れてはいないので、最初の 1 本を使う（{os.path.basename(chosen)}）", flush=True)
+        else:
+            print("  どのシードでも壊れた動画になった。この回は投稿しない", flush=True)
+    final = None
+    if chosen is not None:
+        base = os.path.splitext(chosen)[0]
+        for ext in (".mp4", ".txt", ".json"):
+            if os.path.exists(base + ext):
+                shutil.move(base + ext, os.path.join(out_dir, os.path.basename(base) + ext))
+        final = os.path.join(out_dir, os.path.basename(chosen))
+    for k in range(retries + 1):
+        shutil.rmtree(os.path.join(out_dir, f"_try{k + 1}"), ignore_errors=True)
+    return final
+
+
 def self_check(path):
     """本番の書き出しのあと、機械で点検して注意点を出す（tools/review.py と同じ基準）。
     出すだけで、止めはしない。点検そのものが失敗しても、書き出しは成功のまま。"""
@@ -94,6 +143,8 @@ def main():
     ap.add_argument("--count", type=int, default=1, help="種類ごとの本数")
     ap.add_argument("--out", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "out"))
     ap.add_argument("--preview", action="store_true", help="540x960・30fps で手早く書き出す")
+    ap.add_argument("--checked", action="store_true",
+                    help="自動投稿用: 投稿前の関門に通らなければ、次のシードで作り直す（2 回まで）。だめなら失敗で終わる")
     args = ap.parse_args()
 
     if args.type == "list":
@@ -108,10 +159,15 @@ def main():
             print(f"unknown type: {n}  (python video/make.py list)")
             return 2
     seed = args.seed if args.seed is not None else int(time.time()) % 1_000_000
+    failed = 0
     for name in names:
         for i in range(args.count):
-            make_one(name, seed + i * 1000, args.out, args.preview)
-    return 0
+            # 3D の型は 1 本に 1〜3 時間かかるので、作り直しはしない（今までどおり 1 回だけ書き出す）
+            if args.checked and not args.preview and not registry.SIMS[name].get("heavy"):
+                failed += make_checked(name, seed + i * 1000, args.out) is None
+            else:
+                make_one(name, seed + i * 1000, args.out, args.preview)
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":
