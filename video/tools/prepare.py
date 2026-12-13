@@ -45,6 +45,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from datetime import datetime, timedelta, timezone
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -173,14 +174,24 @@ class Store:
     def _gh(self, *args):
         return subprocess.run(["gh", *args], capture_output=True, text=True, encoding="utf-8", errors="replace")
 
-    def names(self):
-        """置いてあるファイルの名前。置き場がまだなければ None。"""
+    def sizes(self):
+        """置いてあるファイルの {名前: 大きさ}。置き場がまだなければ None。"""
         if self.local:
-            return sorted(os.listdir(self.local))
-        r = self._gh("release", "view", RELEASE, "--json", "assets", "--jq", ".assets[].name")
+            return {n: os.path.getsize(os.path.join(self.local, n)) for n in os.listdir(self.local)}
+        r = self._gh("release", "view", RELEASE, "--json", "assets", "--jq", '.assets[] | "\\(.name)\\t\\(.size)"')
         if r.returncode != 0:
             return None
-        return sorted(n for n in r.stdout.split() if n)
+        out = {}
+        for line in r.stdout.splitlines():
+            name, _, size = line.partition("\t")
+            if name.strip():
+                out[name.strip()] = int(size) if size.strip().isdigit() else -1
+        return out
+
+    def names(self):
+        """置いてあるファイルの名前。置き場がまだなければ None。"""
+        sizes = self.sizes()
+        return None if sizes is None else sorted(sizes)
 
     def ensure(self):
         if self.local or self.names() is not None:
@@ -192,7 +203,11 @@ class Store:
             raise RuntimeError("置き場を作れなかった: " + r.stderr.strip())
 
     def download(self, patterns, dest):
-        """名前（* が使える）に合うファイルを dest へ。1 つもなくても失敗にしない。"""
+        """名前（* が使える）に合うファイルを dest へ。置き場にあるのに取れなかったら、やり直す（4 回まで）。
+        それでも取れなければ RuntimeError。合うファイルが置き場に 1 つもないのは、失敗ではない。
+
+        取りこぼしを「ない」と読むと、ある物を作り直してしまう（2026-12-13 に、手元の一覧で 7 件中 5 件を取りこぼした。
+        ほかの作業が置き場を書き換えている最中だった。gh は、一部だけ落として失敗で終わることがある）。"""
         os.makedirs(dest, exist_ok=True)
         if self.local:
             for n in os.listdir(self.local):
@@ -202,7 +217,23 @@ class Store:
         args = ["release", "download", RELEASE, "-D", dest, "--clobber"]
         for p in patterns:
             args += ["-p", p]
-        self._gh(*args)
+        missing = []
+        for attempt in range(4):
+            if attempt:
+                time.sleep(3 * attempt)
+            sizes = self.sizes()
+            if sizes is None and attempt < 3:
+                continue                        # 一覧が取れない。置き場がまだないか、通信の失敗。少し待ってもう一度
+            want = [n for n in sizes or {} if any(fnmatch.fnmatch(n, p) for p in patterns)]
+            if not want:
+                return
+            self._gh(*args)
+            # 途中で切れたファイル（大きさが足りない）も「取れていない」に数える
+            missing = [n for n in want if not os.path.exists(os.path.join(dest, n))
+                       or (sizes[n] >= 0 and os.path.getsize(os.path.join(dest, n)) != sizes[n])]
+            if not missing:
+                return
+        raise RuntimeError("置き場から取り出せなかった: " + ", ".join(missing))
 
     def upload(self, path):
         if self.local:
@@ -435,9 +466,13 @@ def main():
         except Exception as e:                  # 取り出しの失敗で、投稿を止めない（その場で作る）
             print(f"作り置きを取り出せなかった: {e!r}", flush=True)
             return 1
-    if args.make:
-        return do_make(store, args.count, redo)
-    rows = plan(store, args.count, redo)
+    try:
+        if args.make:
+            return do_make(store, args.count, redo)
+        rows = plan(store, args.count, redo)
+    except RuntimeError as e:                   # 置き場が読めない。「ない」と決めつけて作り直さず、ここで止まる
+        print(f"やめた: {e}", flush=True)
+        return 2
     show(rows)
     todo = sum(1 for r in rows if r[4] not in ("ok", "pinned"))
     if os.environ.get("GITHUB_OUTPUT"):         # 作る物がなければ、部品を入れずに終わるため（prepare-videos.yml）
