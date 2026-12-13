@@ -328,7 +328,14 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
   `KEEP_BLENDER_FRAMES=1`（置き場は一時フォルダ。Windows では `TEMP`）。つまずいた点は `video/KNOWHOW_3D.md`。
 - 一度に書き出す本数は、PC の計算役（コア）の数まで。絵なしの試算（`balance.py`・`smoke.py`）と重ねると、どちらも遅くなる。
 - 文書の中のコマンドは `python video/…` と書いてある。Windows で `python` が別の版を指すときは `py -3.13`、または仮想環境の中で動かす。
-- ローカルで `smoke.py --golden` に機械の違いが出た型: （まだ確かめていない。§2-3 のとおり確かめて、ここに書く）
+- **ローカル（持ち主の PC。Windows 11・Ryzen 9 9950X3D）で `smoke.py --golden` に機械の違いが出た型**（12/13 に確かめた。順番待ち 24 件のうち 10 件）:
+  - 勝者や中身が変わる: `rps2`（39.3 秒・LEAF → 21.5 秒・WATER。使うシードも変わる）、`bomb`（CYAN → PURPLE）、`merge`（359 個・36.3 秒 → 382 個・38.3 秒）、`gear`（1,215 個 → 1,301 個。長さは同じ）
+  - 長さや個数が少しだけ変わる: `arms`（+1.1 秒）、`beams`（+0.5 秒）、`cam`（+0.4 秒）、`hammer`（−0.6 秒）、`gear2`（3,017 個 → 3,010 個）、`fillwave`（−0.02 秒）
+  - 同じだった 14 件: `battle`・`bins`・`blackhole`・`cannons`・`colorwar`・`escape`・`freeze`・`grow`・`music`・`rings`・`towers`・`towers2`・`tug`・`weapon`
+  - `golden.json` は、この PC の結果に書き直した（12/13）。**この PC で作った見本は、上の 10 個の型では、実際に投稿される動画（GitHub の機械で作る）と違う。**
+    勝者まで変わる 4 つの型の見本は、`make-videos.yml` で作って `gh run download` で取る（§2-4）。クラウドに戻ると、逆向きに同じ DIFF が出る。
+- ローカルの道具（12/13 に入れた）: Python 3.13.17（`py -3.13`。`python` だけだと 3.12 が動く）、ffmpeg 9.1、`gh` 2.106.1（**ログインはまだ**。持ち主がする）。
+  部品はリポジトリの中の `.venv`（git には入らない）。動かすときは `.venv\Scripts\python.exe video/…`。
 
 ## 10. 持ち主との進め方
 
