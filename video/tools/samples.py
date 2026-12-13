@@ -22,6 +22,7 @@
   --first 11           並び順の最初の番号（同じ回に、あとから足すとき。0 以下にすると先頭に出る）
   --version 2          直した版を足すとき。記録の名前が「型-シード-v2」になり、前の版と返事を上書きしない。
                        前の版は、ページの記録に hidden: true を足して隠す。rows/ の "fixed" に「前回の指摘 → 直したところ」を書く
+  --label end-short    同じ型・同じシードで、作り方の違う見本を並べて比べてもらうとき。記録の名前が「型-シード-end-short」になる
 
 rows/ の "what"（前回との違い・見てほしい点）は、機械では書けない。作った人が書き足してから、ページへ入れる。
 手順の全体は video/QUALITY.md の「見本を持ち主に見せる」。
@@ -80,7 +81,7 @@ def previous_post(kind):
     return p["youtube_url"], f"{when.month}/{when.day}"
 
 
-def build(out, files, round_id, tag, first=1, version=1):
+def build(out, files, round_id, tag, first=1, version=1, label=""):
     os.makedirs(os.path.join(out, "rows"), exist_ok=True)
     for order, src in enumerate(files, first):
         meta_path = os.path.splitext(src)[0] + ".json"
@@ -91,7 +92,7 @@ def build(out, files, round_id, tag, first=1, version=1):
         stem = os.path.splitext(os.path.basename(src))[0]
         kind = meta.get("type") or stem.rsplit("_", 1)[0]
         seed = int(meta.get("seed") or stem.rsplit("_", 1)[1])
-        doc_id = f"{kind}-{seed}" + (f"-v{version}" if version > 1 else "")
+        doc_id = f"{kind}-{seed}" + (f"-{label}" if label else "") + (f"-v{version}" if version > 1 else "")
         light_copy(src, os.path.join(out, doc_id + ".mp4"))
         r = review.review(src)
         _ffmpeg(["-ss", f"{r['duration'] * 0.55:.2f}", "-i", src, "-frames:v", "1", "-vf", "scale=540:960",
@@ -152,12 +153,13 @@ def main():
     ap.add_argument("--tag", default="")
     ap.add_argument("--first", type=int, default=1)
     ap.add_argument("--version", type=int, default=1)
+    ap.add_argument("--label", default="")
     a = ap.parse_args()
     if a.urls:
         return set_urls(a.out, a.urls)
     if not a.files:
         ap.error("動画を 1 本以上")
-    build(a.out, a.files, a.round, a.tag, a.first, a.version)
+    build(a.out, a.files, a.round, a.tag, a.first, a.version, a.label)
     return 0
 
 

@@ -965,8 +965,10 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
             v.circle((70, 70, 76), C, 4)
             v.text("Squeezed = x2", 100, (CX, 250))
             v.text(f"{len(balls)}", 150, (CX, CY + R + 180))
+            # 終わり方の試し（engine.END_CTA）: 上限に届いて円が点滅しはじめた時から、文字を重ねる
+            v.cta(cap_at if cap_at is not None else full_at, "What should we squeeze next?", 352)
         v.end(glow=0.22)
-        if done_at is not None and v.t - done_at > 2.6:
+        if done_at is not None and v.t - done_at > v.hold(2.6):
             break
         if _probe is not None and v.t > 3.0:
             return 99.0

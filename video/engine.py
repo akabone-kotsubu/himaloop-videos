@@ -25,6 +25,12 @@ SR = 44100
 PHYS_HZ = 240
 CX, CY = W // 2, 930        # 画面下はアプリのUIに隠れるので、中心を少し上に置く
 
+# ---- 終わり方の試し（2026-12-13。見本用）。環境変数を付けなければ、今までと 1 コマも変わらない。
+# 「結果が出たあとの 2〜3 秒で人がいちばん離れる」（docs/stats/retention.md）への手当てを、今の形と見比べるためのもの。
+# 対応している型: bomb・gear（Video.hold と Video.cta を呼んでいる型）
+END_TRIM = float(os.environ.get("HIMALOOP_END_TRIM", "0") or 0)     # 結果が出たあとの時間を、この秒数だけ短くする
+END_CTA = os.environ.get("HIMALOOP_END_CTA", "") == "1"             # 終わりの場面に、コメントを促す文字を重ねる
+
 
 # ---------------------------------------------------------------- colors
 class Rng(random.Random):
@@ -233,6 +239,34 @@ class Video:
     def t(self):
         return self.frames / self.fps
 
+    # ---- 終わり方の試し（上の END_TRIM・END_CTA）
+    def hold(self, secs):
+        """結果が出てから動画を終えるまでの秒数。END_TRIM のぶん短くする（1.2 秒より短くはしない）。"""
+        return max(1.2, secs - END_TRIM) if END_TRIM > 0 else secs
+
+    def cta(self, since, line, y, sub="Comment your idea  -  like & subscribe for more"):
+        """終わりの場面に重ねる、コメントを促す 2 行。since: 出しはじめた時刻（None なら出さない）、y: 1 行目の高さ。
+        動画の長さは変えない。0.35 秒かけて、少し下から浮かび上がる。吹き出しのしるしを 1 行目の左に付ける。"""
+        if self.dry or not END_CTA or since is None or self.t < since:
+            return
+        k = min(1.0, (self.t - since) / 0.35)
+        k = 1 - (1 - k) ** 2
+        layer = pygame.Surface((W, 150), pygame.SRCALPHA)
+        f = self.font(64)
+        tw = f.size(line)[0]
+        bw, bh, gap = 58, 44, 20                      # 吹き出しの大きさと、文字とのすき間
+        x0 = (W - (bw + gap + tw)) // 2
+        pygame.draw.rect(layer, (0, 0, 0), (x0 - 4, 44 - bh // 2 - 4, bw + 8, bh + 8), border_radius=16)
+        pygame.draw.polygon(layer, (0, 0, 0), [(x0 + 6, 44 + bh // 2 - 8), (x0 + 34, 44 + bh // 2 - 8), (x0 + 6, 44 + bh // 2 + 22)])
+        pygame.draw.rect(layer, (255, 214, 92), (x0, 44 - bh // 2, bw, bh), border_radius=13)
+        pygame.draw.polygon(layer, (255, 214, 92), [(x0 + 12, 44 + bh // 2 - 4), (x0 + 30, 44 + bh // 2 - 4), (x0 + 11, 44 + bh // 2 + 14)])
+        for i in range(3):
+            pygame.draw.circle(layer, (40, 34, 12), (x0 + 15 + i * 14, 44), 4)
+        self.text(line, 64, (x0 + bw + gap + tw // 2, 46), outline=4, target=layer)
+        self.text(sub, 40, (W // 2, 108), color=(200, 205, 220), outline=3, target=layer)
+        layer.set_alpha(int(255 * k))
+        self.surf.blit(layer, (0, int(y - 46 + 18 * (1 - k))))
+
     # ---- frame lifecycle
     def begin(self, bg=(0, 0, 0), fade=None):
         """1 コマの描き始め。fade を指定すると残像レイヤーを薄めてから背景に重ねる。"""
@@ -269,7 +303,11 @@ class Video:
         self.proc.stdin.close()
         if self.proc.wait() != 0:
             raise RuntimeError("ffmpeg (video) failed")
-        pcm = (self.audio.render(duration) * 32767).astype(np.int16)
+        buf = self.audio.render(duration)
+        if END_TRIM > 0:                    # 終わりを短くした版は、余韻の途中で切れる。最後の 0.2 秒でなめらかに消す
+            k = min(len(buf), int(0.2 * SR))
+            buf[len(buf) - k:] *= np.linspace(1.0, 0.0, k, dtype=np.float32)
+        pcm = (buf * 32767).astype(np.int16)
         wav_path = self.out_path + ".a.wav"
         with wave.open(wav_path, "wb") as wf:
             wf.setnchannels(1)

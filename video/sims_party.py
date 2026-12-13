@@ -52,8 +52,11 @@ def run_bomb(v, rng):
     links = []                                  # 爆弾が移った線 [x0, y0, x1, y1, 経過]
     flash = 0.0
     done_at = None
+    duel_at = None                              # 残り 2 個になった時刻（終わり方の試しで、文字を出しはじめる。engine.END_CTA）
     while True:
         t = v.t
+        if duel_at is None and alive.sum() <= 2:
+            duel_at = t
         for _ in range(v.sub):
             if done_at is not None:
                 break
@@ -214,8 +217,9 @@ def run_bomb(v, rng):
             else:
                 w = int(np.nonzero(alive)[0][0])
                 v.text(f"{names[w][0]} WINS", 150, (CX, C[1] + R + 150), color=names[w][1], outline=7)
+            v.cta(duel_at, "What game should they play next?", 396)
         v.end(glow=0.3)
-        if done_at is not None and v.t - done_at > 2.8:
+        if done_at is not None and v.t - done_at > v.hold(2.8):
             break
         if v.t > 90:
             break
