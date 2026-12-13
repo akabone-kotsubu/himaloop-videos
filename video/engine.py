@@ -25,11 +25,13 @@ SR = 44100
 PHYS_HZ = 240
 CX, CY = W // 2, 930        # 画面下はアプリのUIに隠れるので、中心を少し上に置く
 
-# ---- 終わり方の試し（2026-12-13。見本用）。環境変数を付けなければ、今までと 1 コマも変わらない。
-# 「結果が出たあとの 2〜3 秒で人がいちばん離れる」（docs/stats/retention.md）への手当てを、今の形と見比べるためのもの。
-# 対応している型: bomb・gear（Video.hold と Video.cta を呼んでいる型）
-END_TRIM = float(os.environ.get("HIMALOOP_END_TRIM", "0") or 0)     # 結果が出たあとの時間を、この秒数だけ短くする
-END_CTA = os.environ.get("HIMALOOP_END_CTA", "") == "1"             # 終わりの場面に、コメントを促す文字を重ねる
+# ---- 終わり方（2026-12-13 から、持ち主の指示で投稿に入れて様子を見ている。経緯は video/FEEDBACK.md）
+# 「結果が出たあとの 2〜3 秒で人がいちばん離れる」（docs/stats/retention.md）への手当て。
+# 効くのは、Video.hold と Video.cta を呼んでいる型だけ: bomb・gear・gear2。ほかの型は 1 コマも変わらない。
+# 前の形（短くしない・文字なし）で作るとき: 環境変数 HIMALOOP_END_TRIM=0 と HIMALOOP_END_CTA=0 を付ける。
+# やめるとき: 下の 2 行の既定を "0" にして、smoke.py --update。
+END_TRIM = float(os.environ.get("HIMALOOP_END_TRIM", "1.0") or 0)   # 結果が出たあとの時間を、この秒数だけ短くする
+END_CTA = os.environ.get("HIMALOOP_END_CTA", "1") == "1"            # 終わりの場面に、コメントを促す文字を重ねる
 
 
 # ---------------------------------------------------------------- colors
@@ -216,6 +218,7 @@ class Video:
         self.dt = 1.0 / PHYS_HZ
         self.dry = dry                     # True: 物理だけ回して長さを測る（描画・書き出しなし）
         self.frames = 0
+        self.cut = 0.0                     # 終わりを短くした秒数（hold を呼んだ型だけ。0 なら短くしていない）
         self.audio = Audio()
         self.proc = None
         if dry:
@@ -239,10 +242,14 @@ class Video:
     def t(self):
         return self.frames / self.fps
 
-    # ---- 終わり方の試し（上の END_TRIM・END_CTA）
+    # ---- 終わり方（上の END_TRIM・END_CTA）
     def hold(self, secs):
         """結果が出てから動画を終えるまでの秒数。END_TRIM のぶん短くする（1.2 秒より短くはしない）。"""
-        return max(1.2, secs - END_TRIM) if END_TRIM > 0 else secs
+        if END_TRIM <= 0:
+            return secs
+        out = max(1.2, secs - END_TRIM)
+        self.cut = secs - out
+        return out
 
     def cta(self, since, line, y, sub="Comment your idea  -  like & subscribe for more"):
         """終わりの場面に重ねる、コメントを促す 2 行。since: 出しはじめた時刻（None なら出さない）、y: 1 行目の高さ。
@@ -304,7 +311,7 @@ class Video:
         if self.proc.wait() != 0:
             raise RuntimeError("ffmpeg (video) failed")
         buf = self.audio.render(duration)
-        if END_TRIM > 0:                    # 終わりを短くした版は、余韻の途中で切れる。最後の 0.2 秒でなめらかに消す
+        if self.cut > 0:                    # 終わりを短くした型は、余韻の途中で切れる。最後の 0.2 秒でなめらかに消す
             k = min(len(buf), int(0.2 * SR))
             buf[len(buf) - k:] *= np.linspace(1.0, 0.0, k, dtype=np.float32)
         pcm = (buf * 32767).astype(np.int16)

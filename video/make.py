@@ -27,7 +27,9 @@ import variants        # noqa: E402
 def measure(spec, seed):
     v = engine.Video("", dry=True)
     meta = spec["run"](v, engine.Rng(seed)) or {}
-    d = v.finish()
+    # 終わりを短くする型（engine.END_TRIM）は、短くする前の長さで合否を決める。
+    # 短くしたせいで目標の長さから外れて、選ばれるシード（＝動画の中身）が変わらないようにするため
+    d = v.finish() + v.cut
     # 型が「この回は見どころが足りない」と言ったら、長さが合っていても選ばない（registry.py の "accept"）
     if "accept" in spec and not spec["accept"](meta):
         return 0.0
