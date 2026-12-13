@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-13 10:53 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-13 19:18 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -14,7 +14,7 @@
 | 12/11 7:12 | [bricks2](https://www.youtube.com/shorts/JKzG0iStHI8) | 28 秒 | 163 | 113 | 94 | 89 | 79 | 26 秒あたり（−9） |
 | 12/10 23:14 | [multiply](https://www.youtube.com/shorts/aXlq4ZICVO4) | 38 秒 | 120 | 95 | 79 | 72 | 27 | 35 秒あたり（−40） |
 | 12/10 7:12 | [music](https://www.youtube.com/shorts/4dM-j3i112Q) | 25 秒 | 135 | 98 | 71 | 55 | 44 | 4 秒あたり（−11） |
-| 12/9 23:12 | [battle](https://www.youtube.com/shorts/lxc2InXlDU0) | 27 秒 | 127 | 93 | 69 | 62 | 40 | 25 秒あたり（−20） |
+| 12/9 23:12 | [battle](https://www.youtube.com/shorts/lxc2InXlDU0) | 27 秒 | 125 | 91 | 67 | 61 | 38 | 25 秒あたり（−20） |
 | 12/9 7:15 | [colorwar](https://www.youtube.com/shorts/f_tAg6uoTDk) | 38 秒 | 127 | 76 | 58 | 51 | 37 | 5 秒あたり（−19） |
 | 12/8 7:12 | [weapon](https://www.youtube.com/shorts/7SE6kVTjWf8) | 27 秒 | 123 | 99 | 79 | 72 | 34 | 25 秒あたり（−34） |
 | 12/7 23:12 | [cam](https://www.youtube.com/shorts/EBmIV7ThSVE) | 27 秒 | 121 | 102 | 86 | 62 | 37 | 25 秒あたり（−20） |
