@@ -1,5 +1,6 @@
 """registry.py — 動画の種類の一覧と、投稿用テキスト（タイトル・説明・タグ）の生成"""
 
+import engine
 import sims_3d
 import sims_arena
 import sims_board
@@ -241,6 +242,16 @@ SIMS = {
         "titles": ["光線が倍々に増えていく", "Light rays double every round"],
     },
 }
+
+# 出だしの見直し（engine.new_open）で、長さの目標も変わる型。新しい出だしのときだけ差し替える
+#   hammer … 早く増え始めるので、全体も短い（48 回の試算で 21.9〜29.4 秒、中央 24.9 秒）
+#   colorwar … 勝負の時間を 36 秒 → 25 秒に縮めた
+#   bricks … 跳ねるのが速いので早く掘り抜く（96 回の試算で 18.6〜28.6 秒、中央 23.6 秒）
+#   rps2 … 駒が大きいので早く決着する。時間切れ（36.4 秒）で終わる回は選ばない
+OPEN_LENGTH = {"hammer": (21, 30), "colorwar": (27, 28), "bricks": (19, 29), "rps2": (20, 33)}
+for _name, _length in OPEN_LENGTH.items():
+    if engine.new_open(_name):
+        SIMS[_name]["length"] = _length
 
 # ---------------------------------------------------------------- 投稿用の文面
 # タイトルは動画ごとに言い回しを変える（同じ題名の連投は、検索でも量産判定でも不利）。
@@ -703,6 +714,18 @@ COPY["bins"] = {
     "hash": ["#ballsimulation", "#satisfying"], "keys": ["ball simulation", "satisfying", "galton board", "plinko", "ボール 箱"],
 }
 COPY["bins3d"] = COPY["bins"]
+if engine.new_open("colorwar"):            # 新しい出だしは条件の数字が違う（sims_arena.TRAITS_FAST）。文面も合わせる
+    COPY["colorwar"] = dict(
+        COPY["colorwar"],
+        en=["8 balls now, or x2 every 6 seconds?", "More balls or faster growth - which one wins?",
+            "Each color starts with a different rule"],
+        ja=["最初から8個か、6秒ごとに2倍か", "数が多い色と、増えるのが速い色。勝つのは？", "色ごとに条件が違う陣取り合戦"],
+        rule_en="Each ball paints the tiles it touches. Every color starts with a different rule: "
+                "8 balls that never grow, 5 balls +1 every 6s, 2 balls +1 every 3s, or 1 ball that doubles every 6s. "
+                "The biggest territory when the timer ends wins.",
+        rule_ja="ボールが触れたマスを自分の色に塗り替える陣取り合戦。色ごとに条件が違います："
+                "8個で増えない／5個で6秒ごとに+1／2個で3秒ごとに+1／1個で6秒ごとに2倍。時間切れで一番広い色が勝ち。",
+    )
 COPY["gear3d"] = COPY["gear"]
 COPY["jackpot3d"] = COPY["jackpot"]        # 3D 版は、題名と説明を 2D 版と共有する
 

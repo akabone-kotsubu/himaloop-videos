@@ -12,10 +12,12 @@
 """
 
 import math
+import random
 
 import pygame
 import pymunk
 
+import engine
 from engine import CX, CY, mix, penta
 import variants
 from sims_pack import SQUEEZE_LOOKS, _ball, _ring, _space, _squeeze_color, _steps
@@ -88,7 +90,43 @@ def _remember(balls, memo):
         memo[item[0]] = (vx / d, vy / d)
 
 
-def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0):
+OPEN_TRIES = 120       # 新しい出だし: 最初の 1 個の置き場所を、この数だけ試して選ぶ
+OPEN_LOOK = 7.0        # そのとき、何秒先まで見るか
+
+
+def _open_score(marks):
+    """出だしの良さ（小さいほど良い）。最初の 1 回は 0.4〜1.3 秒（早すぎると見逃す）、あとは 4 個・8 個になるのが早い順。"""
+    t2, t8 = marks.get(2), marks.get(8)
+    if t2 is None or t8 is None:
+        return 1e6 - marks.get("n", 1)
+    return t8 + 0.5 * marks.get(4, t8) + (0.0 if 0.4 <= t2 <= 1.3 else 3.0)
+
+
+def _open_pick(v, rng, mech, cap, br, look_shift, name):
+    """最初の 1 個の置き場所と向きを選ぶ。乱数を同じ状態に戻して、絵なしで OPEN_LOOK 秒ずつ試す。
+    仕掛けや割れ方には手を付けない（選ぶのは、最初の置き場所だけ）。"""
+    state = rng.getstate()
+    best = None
+    for k in range(OPEN_TRIES):
+        r2 = engine.Rng(rng.seed_value)
+        r2.setstate(state)
+        marks = _run(engine.Video("", fps=v.fps, dry=True), r2, mech, "", cap=cap, br=br, look_shift=look_shift,
+                     open_name=name, _try=k)
+        sc = _open_score(marks)
+        if best is None or sc < best[0]:
+            best = (sc, k)
+    rng.setstate(state)
+    return best[1]
+
+
+def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0, open_name=None, _try=None):
+    # 出だしの見直し（engine.new_open）。前の形は、玉 1 個が 5 秒たっても 4 個で、箱がほとんど空のままだった。
+    # 新しい形は、最初の 1 個を「1 秒以内に 1 回潰され、いちばん早く 8 個になる」場所から始める。
+    fresh = bool(open_name) and engine.new_open(open_name)
+    pick = None
+    if fresh:
+        pick = _try if _try is not None else _open_pick(v, rng, mech, cap, br, look_shift, open_name)
+    marks = {}                                 # 玉が 2・4・8・16 個になった時刻（出だし選びに使う）
     sp = _space(gravity=0.0)
     sp.iterations = 12
     m = mech(sp, rng, br)
@@ -105,9 +143,14 @@ def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0)
 
     balls = []                                 # [body, shape, 色, 次に増えてよい時刻]
     a0 = rng.uniform(0, math.tau)
-    b, c = _ball(sp, m["start"], br, vel=(math.cos(a0) * 430, math.sin(a0) * 430), elasticity=1.0, friction=0.0)
+    pos0 = m["start"]
+    if pick is not None and "open_start" in m:
+        pos0, a0 = m["open_start"](random.Random(1000 * (rng.seed_value or 0) + pick))
+    b, c = _ball(sp, pos0, br, vel=(math.cos(a0) * 430, math.sin(a0) * 430), elasticity=1.0, friction=0.0)
     balls.append([b, c, colour()[1], 0.3])
     rings = []                                 # 増えた瞬間に広がる輪 [x, y, 色, 経過時間]
+    pops = []                                  # 新しい出だし: 最初の数回だけ出す「x2」の文字 [x, y, 経過時間]
+    n_split = 0
     gone = []                                  # 消えた瞬間のしるし [x, y, 経過時間]
     peak = 1
     n_steps, dt = _steps(v)
@@ -184,6 +227,9 @@ def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0)
                 balls.append([nb, nc, col, t + rng.uniform(*wait)])
                 rings.append([x, y, col, 0.0])
                 born += 1
+                n_split += 1
+                if fresh and n_split <= 3 and not any(math.hypot(x - p_[0], y - p_[1]) < 160 for p_ in pops):
+                    pops.append([x, y, 0.0])               # 同じ所で続けて割れたら、文字は 1 つだけ
             if born:
                 v.audio.note(t, penta(min(int(math.log2(len(balls)) * 2), 18), 57), 0.3, "pluck", channel="s", min_gap=0.045)
             for body, _c, _col, _n in balls:
@@ -224,6 +270,15 @@ def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0)
             g_[2] += 1 / v.fps
         gone = [g_ for g_ in gone if g_[2] < 0.35][-40:]
         peak = max(peak, len(balls))
+        for n_ in (2, 4, 8, 16):
+            if len(balls) >= n_ and n_ not in marks:
+                marks[n_] = t
+        if _try is not None and (t >= OPEN_LOOK or 16 in marks):
+            marks["n"] = len(balls)
+            return marks
+        for p_ in pops:
+            p_[2] += 1 / v.fps
+        pops = [p_ for p_ in pops if p_[2] < 0.8]
 
         if not v.dry:
             v.begin(bg=(0, 0, 0))
@@ -242,6 +297,9 @@ def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0)
                     v.circle(col, (x, y), br)
                     v.circle(mix(col, (255, 255, 255), 0.6), (x - 3, y - 3), 3)
             m["draw"](v, t)
+            for x, y, age in pops:                             # 最初の数回だけ、割れた所に「x2」
+                v.text("x2", 96, (min(max(x, 130), 950), y - 70 - 60 * age), outline=6,
+                       alpha=int(255 * min(1.0, (0.8 - age) / 0.3)))
             v.text(caption, 100, (CX, 250))
             v.text(f"{len(balls)}", 150, (CX, bottom))
         v.end(glow=0.28)
@@ -315,12 +373,25 @@ def _mech_hammer(sp, rng, br):
             pygame.draw.rect(v.surf, mix(GREY, (255, 255, 255), 0.5 * flash),
                              (int(x - w / 2 + 6), int(y - d / 2 + 6), int(w - 12), int(d - 12)), border_radius=8)
 
+    def open_start(r_):
+        """新しい出だしの候補: 箱の中の、ピストンに重ならない場所と、向き。"""
+        lim = half - 4 - br - 2
+        while True:
+            x, y = CX + r_.uniform(-lim, lim), CY + r_.uniform(-lim, lim)
+            clear = True
+            for h in heads:
+                hx, hy = place(h, 0.0)
+                if abs(x - hx) < hd / 2 + br + 6 and abs(y - hy) < hw / 2 + br + 6:
+                    clear = False
+            if clear:
+                return (x, y), r_.uniform(0, math.tau)
+
     return {"walls": walls, "clamp": _box_clamp(half, br), "update": update, "frame": frame, "draw": draw,
-            "sound": sound, "start": (CX + rng.uniform(-80, 80), CY + rng.uniform(-80, 80))}
+            "sound": sound, "start": (CX + rng.uniform(-80, 80), CY + rng.uniform(-80, 80)), "open_start": open_start}
 
 
 def run_hammer(v, rng):
-    return _run(v, rng, _mech_hammer, "Smashed = x2")
+    return _run(v, rng, _mech_hammer, "Smashed = x2", open_name="hammer")
 
 
 # ------------------------------------------------------------------ cam: 3 つのローラーが壁ぎわを回る

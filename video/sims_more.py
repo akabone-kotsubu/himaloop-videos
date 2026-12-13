@@ -4,6 +4,7 @@ import math
 
 import pygame
 
+import engine
 from engine import CX, CY, Particles, mix, penta
 
 # 武器はすべて自前の図形。当てるたびに武器ごとの能力が伸びる。
@@ -206,11 +207,15 @@ def run_weapon(v, rng):
 
 # ============================================================ ブロック掘りレース
 def run_bricks(v, rng):
+    # 出だしの見直し（engine.new_open("bricks")）。前の形は、場所が画面の上半分だけで、玉が小さく、
+    # 跳ねるのがゆっくりで 4 秒たってもほとんど掘れていなかった（最初の 4 分の 1 で 120 → 72。4 秒あたりで −21）。
+    # 新しい形は、ブロックを縦に長くして場所を下へ広げ、玉を大きくし、跳ねるのを速くする（同じ時間に当たる回数が約 1.4 倍）。
+    fresh = engine.new_open("bricks")
     lanes = 4
     lane_w = 235
     x0 = CX - lanes * lane_w // 2
     cols, rows = 4, 11
-    bw, bh = 56, 52
+    bw, bh = 56, (70 if fresh else 52)
     top = 720
     bottom = top + rows * bh
     cols_team = rng.sample([(255, 77, 90), (61, 139, 255), (61, 220, 132), (255, 201, 60),
@@ -220,8 +225,9 @@ def run_bricks(v, rng):
     # どのレーンも同じ並びのブロック（公平）
     layout = [[1 + (r // 4) + (1 if rng.random() < 0.2 else 0) for _ in range(cols)] for r in range(rows)]
     bricks = [[row[:] for row in layout] for _ in range(lanes)]
-    br = 15.0
-    g = 1500.0
+    br = 18.0 if fresh else 15.0
+    g = 2600.0 if fresh else 1500.0
+    up_lo, up_hi, side_v = (540, 690, 420) if fresh else (430, 560, 330)      # 上から当たったときの跳ね上がりと、横への速さ
     balls = []
     for i in range(lanes):
         lx = x0 + i * lane_w
@@ -264,8 +270,8 @@ def run_bricks(v, rng):
                                 b["vx"] = math.copysign(max(abs(b["vx"]), 220), dx)
                             else:
                                 if dy < 0:          # 上から当たった → 一定の強さで跳ね上がる
-                                    b["vy"] = -rng.uniform(430, 560)
-                                    b["vx"] = rng.uniform(-330, 330)
+                                    b["vy"] = -rng.uniform(up_lo, up_hi)
+                                    b["vx"] = rng.uniform(-side_v, side_v)
                                 else:
                                     b["vy"] = abs(b["vy"])
                             v.audio.note(v.t, penta(r, 55), 0.34, "pluck", channel=f"l{i}", min_gap=0.045)

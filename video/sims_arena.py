@@ -5,6 +5,7 @@ import math
 import numpy as np
 import pygame
 
+import engine
 from engine import CX, CY, Particles, mix, penta
 
 TEAMS = [("RED", (255, 77, 90)), ("BLUE", (61, 139, 255)), ("GREEN", (61, 220, 132)), ("YELLOW", (255, 201, 60)),
@@ -40,12 +41,30 @@ def run_colorwar2(v, rng):
     return run_colorwar(v, rng, traits=TRAITS2)
 
 
+# 出だしの見直し（engine.new_open("colorwar")）。前の形は 38 秒あり、最初の 5 秒は色の広さがほとんど動かず、
+# 下の数字は 36 からの秒読みだった（最初の 4 分の 1 で 127 → 76、130 → 79 に減った）。
+# 新しい形は、同じ勝負を約 0.7 倍の時間に縮める（玉は 1.43 倍速く、増える間隔も短く、全体は 25 秒）。
+# 玉は最初から盤のまん中（相手の陣地）へ向かって飛び出し、下には秒読みの代わりに「いま 1 位の色」を出す。
+# 条件の数字を変えたら、tools/balance.py colorwar で勝ち方のかたよりを見直すこと（HIMALOOP_NEW_OPEN=colorwar を付けて）。
+# 数字は試算で決めた: 240 回で 8 個 23%・5 個 21%・2 個 28%・1 個 28%（9 個・5 秒ごとの組は 9 個が 36% 勝って片寄った）。
+TRAITS_FAST = [
+    (8, None, None, "8 balls, never grows"),
+    (5, 6.0, "+1", "5 balls, +1 every 6s"),
+    (2, 3.0, "+1", "2 balls, +1 every 3s"),
+    (1, 6.0, "x2", "1 ball, x2 every 6s"),
+]
+FAST_TIME, FAST_SPEED = 25.0, 715.0
+
+
 def run_colorwar(v, rng, traits=None):
-    traits = traits or TRAITS
+    fresh = traits is None and engine.new_open("colorwar")
+    traits = traits or (TRAITS_FAST if fresh else TRAITS)
     G, cell = 24, 40
     side = G * cell
     ox, oy = CX - side // 2, CY - side // 2 + 20
-    total_time = 36.0
+    total_time = FAST_TIME if fresh else 36.0
+    speed0 = FAST_SPEED if fresh else 500
+    lead = None                       # 新しい出だし: 下に出す「いま 1 位の色」
     order = list(range(4))
     rng.shuffle(order)
     teams = [TEAMS[i] for i in order]
@@ -68,14 +87,16 @@ def run_colorwar(v, rng, traits=None):
         y0 = oy + (0 if t in (0, 1) else side / 2)
         for _ in range(trait[t][0]):
             a = rng.uniform(0, math.tau)
-            balls.append([t, x0 + rng.uniform(60, side / 2 - 60), y0 + rng.uniform(60, side / 2 - 60),
-                          math.cos(a), math.sin(a)])
+            bx, by = x0 + rng.uniform(60, side / 2 - 60), y0 + rng.uniform(60, side / 2 - 60)
+            if fresh:                 # 盤のまん中のほうへ飛び出す（1 秒たたずに、あちこちで塗り合いが始まる）
+                a = math.atan2(oy + side / 2 - by, ox + side / 2 - bx) + rng.uniform(-0.7, 0.7)
+            balls.append([t, bx, by, math.cos(a), math.sin(a)])
     next_grow = [trait[t][1] for t in range(4)]
     labels = []                       # 増えた瞬間に浮かぶ文字 [x, y, 文字, 色, 経過]
     winner = None
     grid_surf = None if v.dry else pygame.Surface((G, G))
     while True:
-        speed = 500 * (1 + 0.7 * min(v.t / total_time, 1.0))
+        speed = speed0 * (1 + 0.7 * min(v.t / total_time, 1.0))
         for _ in range(v.sub):
             if winner is not None:
                 break
@@ -189,7 +210,20 @@ def run_colorwar(v, rng, traits=None):
                 v.surf.blit(img2, (int(lx + side / 2 - 30 - img2.get_width()), int(ly - img2.get_height() / 2)))
             left = max(0.0, total_time - v.t)
             if winner is None:
-                v.text(f"{left:0.0f}", 110, (CX, oy + side + 110))
+                if fresh:
+                    # 残り時間は細い帯で、下の文字は「いま 1 位の色」（僅差で入れ替わり続けないよう、6 マス以上の差で替える）
+                    top_ = max(range(4), key=lambda t: counts[t])
+                    if lead is None or counts[top_] >= counts[lead] + 6:
+                        lead = top_
+                    pygame.draw.rect(v.surf, (60, 60, 72), (ox, oy + side + 26, side, 10), border_radius=5)
+                    pygame.draw.rect(v.surf, (235, 235, 240), (ox, oy + side + 26, int(side * left / total_time), 10),
+                                     border_radius=5)
+                    if v.t < 3.0:
+                        v.text("Pick a color!", 96, (CX, oy + side + 120))
+                    else:
+                        v.text(f"{teams[lead][0]} leads", 104, (CX, oy + side + 120), color=teams[lead][1], outline=6)
+                else:
+                    v.text(f"{left:0.0f}", 110, (CX, oy + side + 110))
                 if v.t < 3.0:         # 冒頭だけ、それぞれの陣地の上に条件を大きく出す
                     al = int(255 * min(1.0, (3.0 - v.t) / 0.6))
                     for t in range(4):

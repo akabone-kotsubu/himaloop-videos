@@ -9,6 +9,7 @@ import math
 import numpy as np
 import pygame
 
+import engine
 from engine import CX, CY, mix
 
 KINDS = [("ROCK", (120, 170, 255)), ("PAPER", (245, 245, 245)), ("SCISSORS", (255, 90, 110))]
@@ -53,19 +54,31 @@ def _element(v, kind, pos, r):
         pygame.draw.line(v.surf, (30, 110, 50), (x - r * 0.8, y + r * 0.8), (x + r * 0.7, y - r * 0.7), 3)
 
 
+# 新しい出だし: 駒の半径・速さ・時間切れ（秒）。64 回の試算で、長さは 9.4〜36.4 秒・中央 21.0 秒
+# （駒が大きいと早く決着するので、速さは前の 195 とほぼ同じにした。250 では中央 18.6 秒で短すぎた）
+RPS_OPEN = (19.0, 200.0, 34.0)
+
+
 def run_rps2(v, rng):
     """rps の別バージョン: 炎・水・葉の 3 すくみ。動きは rps と同じ。"""
-    return run_rps(v, rng, kinds=ELEMENTS, piece=_element, title="Fire  Water  Leaf")
+    return run_rps(v, rng, kinds=ELEMENTS, piece=_element, title="Fire  Water  Leaf", open_name="rps2")
 
 
-def run_rps(v, rng, kinds=None, piece=None, title="Rock  Paper  Scissors"):
+def run_rps(v, rng, kinds=None, piece=None, title="Rock  Paper  Scissors", open_name=None):
+    # 出だしの見直し（engine.new_open）。前の形は、題名が名前を並べただけで問いがなく、絵が小さく、
+    # 何の絵がどれなのかが最初に分からなかった（rps2: 最初の 4 分の 1 で 117 → 80）。
+    # 新しい形は、題名を問いにし、最初の 2.5 秒だけ群れの上に名前を大きく出し、絵を大きく・動きを速くする。
+    # 下には「Pick one!」→「いま 1 位」を出す。
+    fresh = bool(open_name) and engine.new_open(open_name)
     kinds = kinds or KINDS
     piece = piece or _piece
     side = 940.0
     ox, oy = CX - side / 2, CY - side / 2 + 30
     per = 34
     n = per * 3
-    r = 15.0
+    r = RPS_OPEN[0] if fresh else 15.0
+    lead = None
+    homes = []                                  # 最初に固めて置いた場所（新しい出だしで、名前を出す位置）
     nrng = np.random.default_rng(rng.randrange(1 << 30))
     kind = np.repeat(np.arange(3), per)
     # 最初は種類ごとに 3 か所へ固めて置く（どこがどこを攻めるかが見える）
@@ -73,15 +86,16 @@ def run_rps(v, rng, kinds=None, piece=None, title="Rock  Paper  Scissors"):
     a0 = rng.uniform(0, math.tau)
     for k in range(3):
         c = (CX + math.cos(a0 + k * math.tau / 3) * 270, CY + 30 + math.sin(a0 + k * math.tau / 3) * 270)
+        homes.append(c)
         P[kind == k] = np.array(c) + nrng.normal(0, 90, (per, 2))
     P[:, 0] = np.clip(P[:, 0], ox + r, ox + side - r)
     P[:, 1] = np.clip(P[:, 1], oy + r, oy + side - r)
     V = nrng.normal(0, 1, (n, 2))
-    speed = 195.0
+    speed = RPS_OPEN[1] if fresh else 195.0
     done_at = None
     winner = None
     flashes = []                                # 変わった瞬間の光 [x, y, 種類, 経過]
-    limit = 42.0
+    limit = RPS_OPEN[2] if fresh else 42.0
     while True:
         t = v.t
         for _ in range(max(1, v.sub // 2)):
@@ -148,14 +162,15 @@ def run_rps(v, rng, kinds=None, piece=None, title="Rock  Paper  Scissors"):
                 v.circle(mix(kinds[k][1], (6, 8, 14), age / 0.3), (x, y), r + 60 * age, width=3)
             for i in range(n):
                 piece(v, int(kind[i]), P[i], r)
-            v.text(title, 90, (CX, 150))
+            v.text("Which one takes over?" if fresh else title, 90, (CX, 150))
             # ルールの図: 丸は ばつ に勝ち、ばつ は 四角 に勝ち、四角 は 丸 に勝つ
             y0 = 236
+            pr_, gap_, fs_ = (21, 76, 44) if fresh else (17, 62, 38)
             for i, (a_, b_) in enumerate(((0, 2), (2, 1), (1, 0))):
                 x0 = CX - 330 + i * 330
-                piece(v, a_, (x0 - 62, y0), 17)
-                v.text("beats", 38, (x0, y0), color=(190, 195, 210), outline=2)
-                piece(v, b_, (x0 + 62, y0), 17)
+                piece(v, a_, (x0 - gap_, y0), pr_)
+                v.text("beats", fs_, (x0, y0), color=(190, 195, 210), outline=2)
+                piece(v, b_, (x0 + gap_, y0), pr_)
             # 勢力バー
             x = ox
             for k in range(3):
@@ -167,6 +182,19 @@ def run_rps(v, rng, kinds=None, piece=None, title="Rock  Paper  Scissors"):
             pygame.draw.rect(v.surf, (235, 235, 240), (int(ox - 3), 289, int(side + 6), 46), 3)
             if done_at is not None:
                 v.text(f"{kinds[winner][0]} WINS", 140, (CX, oy + side + 110), color=kinds[winner][1], outline=7)
+            elif fresh:
+                if t < 2.5:                     # 最初だけ、それぞれの群れの上に名前を大きく出す
+                    al = int(255 * min(1.0, (2.5 - t) / 0.5))
+                    for k in range(3):
+                        v.text(kinds[k][0], 100, (min(max(homes[k][0], ox + 170), ox + side - 170), homes[k][1]),
+                               color=kinds[k][1], outline=7, alpha=al)
+                top_ = max(range(3), key=lambda k: counts[k])
+                if lead is None or counts[top_] >= counts[lead] + 4:      # 僅差で入れ替わり続けないよう、4 個以上の差で替える
+                    lead = top_
+                if t < 3.0:
+                    v.text("Pick one!", 96, (CX, oy + side + 110))
+                else:
+                    v.text(f"{kinds[lead][0]} leads", 104, (CX, oy + side + 110), color=kinds[lead][1], outline=6)
         v.end(glow=0.22)
         if done_at is not None and v.t - done_at > 2.4:
             break
