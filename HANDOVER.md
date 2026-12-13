@@ -334,7 +334,7 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
   - 同じだった 14 件: `battle`・`bins`・`blackhole`・`cannons`・`colorwar`・`escape`・`freeze`・`grow`・`music`・`rings`・`towers`・`towers2`・`tug`・`weapon`
   - `golden.json` は、この PC の結果に書き直した（12/13）。**この PC で作った見本は、上の 10 個の型では、実際に投稿される動画（GitHub の機械で作る）と違う。**
     勝者まで変わる 4 つの型の見本は、`make-videos.yml` で作って `gh run download` で取る（§2-4）。クラウドに戻ると、逆向きに同じ DIFF が出る。
-- ローカルの道具（12/13 に入れた）: Python 3.13.17（`py -3.13`。`python` だけだと 3.12 が動く）、ffmpeg 9.1、`gh` 2.106.1（**ログインはまだ**。持ち主がする）。
+- ローカルの道具（12/13 に入れた）: Python 3.13.17（`py -3.13`。`python` だけだと 3.12 が動く）、ffmpeg 9.1、`gh` 2.106.1（持ち主のアカウントでログイン済み）。
   部品はリポジトリの中の `.venv`（git には入らない）。動かすときは `.venv\Scripts\python.exe video/…`。
 
 ## 10. 持ち主との進め方
