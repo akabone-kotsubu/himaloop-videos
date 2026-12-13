@@ -225,10 +225,10 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
 | 二重投稿を防ぐ仕組み | `video/next_post.py`。同じ枠（朝・夜）ですでに投稿していたら、何もせず終わる |
 | 投稿前の関門 | `video/tools/review.py --gate`。音がない・長さが 10〜60 秒の外・大きさが違う・ほぼ空、なら上げずに止める |
 | コードを変えたときの確認 | `.github/workflows/check.yml`。`main` に入るたびに、全部の型を絵なしで 1 回ずつ回す。**失敗したら、その日の投稿の前に直す**（`gh run list --workflow check.yml -L 3`） |
-| 数字の集計 | `.github/workflows/video-stats.yml`（`video/stats.py`）。毎朝 8:43。再生数・視聴率・国・「どこで離れたか」。コメントの本文は鍵が入れば読む（§8 の 5） |
+| 数字の集計 | `.github/workflows/video-stats.yml`（`video/stats.py`）。毎朝 8:43。再生数・視聴率・国・「どこで離れたか」。コメントの本文（§8 の 5） |
 | 手で動画を作る | `.github/workflows/make-videos.yml`。型の名前を入れて実行すると、結果のページの Artifacts に mp4 が置かれる |
 | 回ごとに見た目と条件を変える | `video/variants.py`（下の説明） |
-| 鍵 | GitHub の Secrets: `YT_CLIENT_ID`・`YT_CLIENT_SECRET`・`YT_REFRESH_TOKEN`・`BUFFER_API_KEY`。任意で `YT_API_KEY`（コメントの本文用。まだ入っていない）。**値は会話・ファイル・ログに出さない。持ち主にも、会話に貼らないよう伝える** |
+| 鍵 | GitHub の Secrets: `YT_CLIENT_ID`・`YT_CLIENT_SECRET`・`YT_REFRESH_TOKEN`・`BUFFER_API_KEY`。`YT_API_KEY`（コメントの本文用。12/13 に入れた）。**値は会話・ファイル・ログに出さない。持ち主にも、会話に貼らないよう伝える** |
 | 動画ファイルの置き場 | 投稿した動画は、このリポジトリの Releases（`videos`）に置かれ、Buffer がそこから取りに行く |
 | 設定の手順書 | `video/POSTING.md`（収益化の条件、コメントの本文を読む手順もここ） |
 | 素材 | `video/assets/`（Poly Haven の背景の光 1 枚と、木の床の質感。CC0。**まだどの型でも使っていない**）。決まりは `video/ASSETS.md` |
@@ -294,11 +294,11 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
    GitHub 側で作る形のままにするなら、ワークフロー 2 本の「3D の型だけ Blender を入れる」条件に型の名前を足す（`video/KNOWHOW_3D.md` §10 の 4）。
 4. **長さ**: 持ち主は「秒数が短い気がする」と言ったが、調べた結果を見て「28秒未満も投稿して良い」と決めた。**順番待ちの型の長さは変えない。**
    調べた数字は `FEEDBACK.md`（28〜32 秒の回がいちばん伸びた。長くて弱い型は、途中で離れられている）。次に長さを考えるときは、2 の数字から。
-5. **コメントから改善点を拾う**（持ち主の頼み）。本文は、いまの認証では読めない。API キー（`YT_API_KEY`）を入れてもらえば読める
-   （手順は `video/POSTING.md` の「コメントの本文を読む」。持ち主に伝えてある）。
-   **`docs/stats/README.md` の「新しいコメント」に本文が並んでいたら、読んで、改善点と伸ばせる点を報告する。**
+5. **コメントから改善点を拾う**（持ち主の頼み）。12/13 に持ち主が API キー（`YT_API_KEY`）を入れ、本文が読めるようになった。
+   `docs/stats/README.md` の「新しいコメント」に、毎朝の集計で並ぶ（動画ごとに新しい順で 5 件まで）。
+   最初の読みは `video/FEEDBACK.md` の 12/13 の節（玉 1 個に肩入れして見ている、`colorwar` は勝ちの決まりが伝わっていない、など）。持ち主に報告済み。
+   **新しい型が出たあと（§3 の日）や、数字を見るときに、コメントも読んで報告する。**
 6. **持ち主に頼んであること・聞かれたら答えること**
-   - `YT_API_KEY` を入れる（上の 5）。
    - 12/8 夜の `hammer`（15 回）を YouTube Studio で見てもらう。
    - cron-job.org のトークンの期限（分かれば、ここに書く）。
    - `chime2` の参考資料（待つだけ）。
