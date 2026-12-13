@@ -456,6 +456,7 @@ def run_merge(v, rng):
             add((left + 100 + col_ * (right - left - 200) / 6 + rng.uniform(-22, 22),
                  floor_y - dip - 170 - row_ * 230 + rng.uniform(-30, 30)), k0, 0.0,
                 vel=(rng.uniform(-140, 140), 260))
+            best = max(best, k0)                # 下の「biggest: …」が、最初から画面の玉と合うように（前は 8 の玉があっても 2 と出ていた）
         next_drop = 0.25
     pops = []                                   # まとまった瞬間の輪 [x, y, 色, 経過, 半径]
     parts = Particles()
