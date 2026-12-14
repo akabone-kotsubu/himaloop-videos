@@ -1,15 +1,7 @@
 {
- "arms 202612141": [
-  28.57,
-  "seed 202612141: 1 -> 320 balls"
- ],
  "battle 202612240": [
   22.85,
   "seed 202612240: YELLOW wins"
- ],
- "beams 202612131": [
-  29.93,
-  "seed 202612131: 1 -> 300 balls"
  ],
  "bins 202612181": [
   28.17,
@@ -23,6 +15,14 @@
   28.32,
   "seed 202612210: PURPLE wins"
  ],
+ "bricks2 202612260": [
+  17.42,
+  "seed 202612260: GREEN (2 balls, 3 damage) wins"
+ ],
+ "bridge 202612261": [
+  28.38,
+  "seed 202612261: bridge broke at ball #57 (joint 0)"
+ ],
  "cam 202612211": [
   20.52,
   "seed 202612211: 1 -> 320 balls"
@@ -32,8 +32,8 @@
   "seed 202612170: CORAL (12 cannons) wins at 33.3s; wall 1200, 3 shots/s per cannon"
  ],
  "colorwar 202612231": [
-  38.2,
-  "seed 202612231: GREEN (9 balls, never grows) wins with 28%"
+  27.22,
+  "seed 202612231: BLUE (1 ball, x2 every 6s) wins with 27%"
  ],
  "escape 202612241": [
   23.85,
@@ -67,6 +67,10 @@
   33.02,
   "seed 202612180: 323 balls dropped, reached 1024"
  ],
+ "multiply 202612251": [
+  34.45,
+  "seed 202612251: 1 -> 220 balls, then every ball bursts into 3"
+ ],
  "music 202612250": [
   18.8,
   "seed 202612250: 76 notes"
@@ -74,10 +78,6 @@
  "rings 202612191": [
   30.15,
   "seed 202612194: escaped in 28.1s"
- ],
- "rps2 202612140": [
-  21.47,
-  "seed 202612141: WATER wins (102 of 102)"
  ],
  "towers 202612200": [
   34.35,

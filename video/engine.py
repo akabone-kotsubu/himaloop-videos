@@ -38,7 +38,9 @@ END_CTA = os.environ.get("HIMALOOP_END_CTA", "1") == "1"            # 終わり�
 # 持ち主が見本に「合格」を出した型だけを OPEN_ON に入れる。それまでは、環境変数で名前を挙げた型だけ新しい出だしになる:
 #   HIMALOOP_NEW_OPEN=merge,hammer   （見本を作るとき。all で全部）
 #   merge … 2026-12-13 に合格（確認ページの「② 新しい出だし」）。12/18 朝の回から
-OPEN_ON = {"merge"}
+#   colorwar … 2026-12-14 に合格（「① 今の出だし」も合格。見本に書いたとおり、新しいほうにした）。12/23 夜の回から
+#   hammer・bricks・rps2 … 2026-12-14 の返事では、新しい出だしは保留（合格ではない）。入れない
+OPEN_ON = {"merge", "colorwar"}
 _OPEN_TRY = {s.strip() for s in os.environ.get("HIMALOOP_NEW_OPEN", "").split(",") if s.strip()}
 
 
