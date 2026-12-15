@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-15 07:18 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-15 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/15（火） x3 every floor, +60 every second, or 1,000 from the start?
+
+- 種類: 3 つの塔の別バージョン（階ごとに 2〜3 倍／毎秒増える／増えない。回ごとに数字・階の数・色が変わる） ／ 長さ: 34.2秒
+- **[動画をダウンロード](https://github.com/akabone4-hue/himaloop-videos/releases/download/videos/towers2_202612151.mp4)**（towers2_202612151.mp4）
+- YouTube: https://www.youtube.com/shorts/11VmvxxkiOE
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+x3 every floor, +60 every second, or 1,000 from the start?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+x3 every floor, +60 every second, or 1,000 from the start?
+````
 
 ---
 
