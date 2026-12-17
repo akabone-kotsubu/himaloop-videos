@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-17T22:10:59+00:00",
+  "type": "merge",
+  "seed": 202612180,
+  "label_ja": "同じ数字のボールが触れるとまとまって倍になる（1024 まで）",
+  "file": "merge_202612180.mp4",
+  "duration": 31.7,
+  "title": "2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024",
+  "title_ja": "2と2で4、4と4で8…1024までいける？",
+  "tiktok_caption": "2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024\n#satisfying #merge #simulation #fyp",
+  "x_post": "2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024",
+  "asset_url": "https://github.com/akabone4-hue/himaloop-videos/releases/download/videos/merge_202612180.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/ffP4urr6m1s",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-17T14:11:01+00:00",
   "type": "gear",
   "seed": 202612171,
