@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-18 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-19 07:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/19（土） Pick a color before the hole gets bigger
+
+- 種類: 育っていくブラックホールから逃げる生き残り戦（8 色） ／ 長さ: 28.5秒
+- **[動画をダウンロード](https://github.com/akabone4-hue/himaloop-videos/releases/download/videos/blackhole_202612193.mp4)**（blackhole_202612193.mp4）
+- YouTube: https://www.youtube.com/shorts/XaVa7OrIO5c
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Pick a color before the hole gets bigger
+#ballrace #blackhole #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Pick a color before the hole gets bigger
+````
 
 ---
 
