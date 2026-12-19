@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-19 23:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-20 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/20（日） 3 towers, 3 rules - who breaks floor 10 first?
+
+- 種類: 条件の違う 3 つの塔。10 階を最初に壊すのは？ ／ 長さ: 34.4秒
+- **[動画をダウンロード](https://github.com/akabone4-hue/himaloop-videos/releases/download/videos/towers_202612200.mp4)**（towers_202612200.mp4）
+- YouTube: https://www.youtube.com/shorts/6BnQw0fhTfc
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+3 towers, 3 rules - who breaks floor 10 first?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+3 towers, 3 rules - who breaks floor 10 first?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ x3 per floor vs x2 per floor vs a huge head start
 x3 per floor vs x2 per floor vs a huge head start
 ````
 
----
-
-## 11/17（火） Which color digs through first?
-
-- 種類: ブロックを掘り進むレース（4 色） ／ 長さ: 36.0秒
-- **[動画をダウンロード](https://github.com/akabone4-hue/crypto-price-notifier/releases/download/videos/bricks_22.mp4)**（bricks_22.mp4）
-- YouTube: https://www.youtube.com/shorts/0ZMtdKle4x8
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Which color digs through first?
-#brickbreaker #ballrace #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Which color digs through first?
-````
-
-これより古い 1 件は `video/posts.json` に残っています。
+これより古い 2 件は `video/posts.json` に残っています。
