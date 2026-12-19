@@ -100,6 +100,7 @@ python video/make.py rings --preview       # 低画質で手早く確認
 | `sims_more.py` | weapon / bricks / bricks2 |
 | `sims_pack.py` | fill / gear / gear2 / arms / glass（ボール同士が押し合う型。物理エンジン pymunk を使用） |
 | `sims_board.py` | walls（盤上ゲーム。先に全部の手を決めてから再生する） |
+| `sims_board2.py` | walls2（walls の 1 対 1 版。**見本の段階**で、まだ `registry.py` に入れていない。先に 400 局ほど指して「最後まで勝者が分からない」局を選ぶ） |
 | `sims_light.py` | rays（光線の反射。書き出しに他の型の 2〜3 倍の時間がかかる） |
 | `tools/template_sim.py` | 新しい型を作るときの骨組み（そのまま動く見本。決まりを守る場所に印がある） |
 | `tools/balance.py` | 絵を描かずに何十回も回して、長さと勝ち方のかたよりを調べる |
