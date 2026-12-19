@@ -66,7 +66,8 @@ def slot_text(kind, seed):
     """その型とシードが、これから出る回なら「12/15 朝」。そうでなければ空。"""
     for name, s, day in next_post.upcoming(80):
         if name == kind and s == seed:
-            return f"{day.month}/{day.day} " + ("夜" if seed % 10 else "朝")
+            return f"{day.month}/{day.day} " + (next_post.slot_name(seed) if next_post.is_noon_seed(seed)
+                                                else ("夜" if seed % 10 else "朝"))
     return ""
 
 

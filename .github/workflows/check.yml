@@ -33,5 +33,9 @@ jobs:
       - name: Compile
         run: python -m py_compile video/*.py video/tools/*.py
 
+      # 投稿の枠の決まり（朝・昼・夜。どの時刻の呼び出しが、どの動画を出すか）
+      - name: Check the posting slots
+        run: python video/tools/test_slots.py
+
       - name: Run every type once without drawing
         run: python video/tools/smoke.py

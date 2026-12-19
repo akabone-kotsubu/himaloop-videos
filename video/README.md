@@ -105,7 +105,8 @@ python video/make.py rings --preview       # 低画質で手早く確認
 | `tools/balance.py` | 絵を描かずに何十回も回して、長さと勝ち方のかたよりを調べる |
 | `tools/review.py` | できあがった動画を機械で点検する（長さ・音量・無音・停滞・端）。コマの一覧画像も作る |
 | `tools/samples.py` / `tools/samples_page.html` | 見本を持ち主に見せる「確認ページ」の材料作りと、ページの元（手順は `QUALITY.md` §2） |
-| `tools/upcoming.py` | これから投稿される回の一覧（日付・型・シード・何周目か） |
+| `tools/upcoming.py` | これから投稿される回の一覧（日付・朝昼夜・型・シード・何周目か） |
+| `tools/test_slots.py` | 投稿の枠の決まり（朝・昼・夜）の確認。どの時刻の呼び出しが何を出すか、昼の枠を足しても朝と夜が変わらないか |
 | `tools/prepare.py` / `approved.txt` | 作り置き。これから出る回を先に GitHub 側で作って置き、投稿のときはその動画そのものを上げる（`.github/workflows/prepare-videos.yml`）。`--plan` で状態、`--get 型 シード` で取り出し。`approved.txt` は、持ち主が合格を出した動画の印 |
 | `tools/smoke.py` | 直したあとの確認。全部の型が落ちないか、順番待ちの動画の中身が変わっていないか（`tools/golden.json` と比べる） |
 | `upload_youtube.py` | YouTube へのアップロード（認証情報は GitHub の Secrets から読む） |

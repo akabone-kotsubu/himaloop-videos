@@ -20,8 +20,7 @@ import variants        # noqa: E402
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 14
     for name, seed, day in next_post.upcoming(n):
-        slot = "夜" if seed % 10 == 1 and seed > 10 ** 8 else ("朝" if seed > 10 ** 8 else "予約")
-        print(f"{day}  {slot}  {name:10} シード {seed:<10}  周 {variants.cycle_of(seed)}")
+        print(f"{day}  {next_post.slot_name(seed)}  {name:10} シード {seed:<10}  周 {variants.cycle_of(seed)}")
     return 0
 
 

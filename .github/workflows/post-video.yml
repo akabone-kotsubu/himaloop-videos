@@ -5,15 +5,17 @@ name: Post Video (YouTube 自動投稿)
 # 投稿した mp4 は Releases の「videos」に置かれ、docs/posts/README.md（TikTok・X 用のコピペ一覧）からダウンロードできます。
 on:
   schedule:
-    # 投稿は 1 日 2 回、7:10 と 23:10（日本時間）。時刻どおりに動かすのは外部のサービス（cron-job.org）からの呼び出しで、
-    # 下の 2 つは「外部の呼び出しが止まったときの予備」。GitHub の予定実行はこのリポジトリでは 5〜9 時間遅れるので、
-    # 予備が動くころには、ふつうはその枠の動画が投稿済みで、何もせず終わる（video/next_post.py の slot を参照）。
+    # 投稿は 7:10 と 23:10（日本時間）の 1 日 2 回。2026-12-22 からは、試しに 12:10 の昼の枠を足して 1 日 3 回
+    # （video/next_post.py の NOON_START）。時刻どおりに動かすのは外部のサービス（cron-job.org）からの呼び出しで、
+    # 下の 3 つは「外部の呼び出しが止まったときの予備」。GitHub の予定実行はこのリポジトリでは 5〜9 時間遅れるので、
+    # 予備が動くころには、ふつうはその枠の動画が投稿済みで、何もせず終わる（video/next_post.py の due を参照）。
     - cron: "10 23 * * *"     # 08:10（日本時間）。朝の枠の予備
+    - cron: "10 4 * * *"      # 13:10（日本時間）。昼の枠の予備（昼の枠がない日は、何もせず終わる）
     - cron: "10 15 * * *"     # 00:10（日本時間）。夜の枠の予備
   workflow_dispatch:
     inputs:
       force:
-        description: "いまの枠（朝か夜）の分を投稿済みでも、もう 1 本投稿する"
+        description: "いまの枠（朝・昼・夜）の分を投稿済みでも、もう 1 本投稿する"
         type: boolean
         default: false
       type:
@@ -64,9 +66,9 @@ jobs:
             echo "ready=false" >> "$GITHUB_OUTPUT"
             echo "::notice::YouTube の認証情報が未登録のため、何もせず終了します（video/POSTING.md の手順を参照）"
           elif [ -z "$IN_TYPE" ] && [ -z "$IN_URL" ] && [ "$IN_FORCE" != "true" ] && python3 video/next_post.py --already-posted; then
-            # 予定実行が遅れて届いた、または外部からの呼び出しと重なった場合。1 日 1 本を守る
+            # 予定実行が遅れて届いた、または外部からの呼び出しと重なった場合。1 つの枠に 1 本を守る
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::この枠（朝か夜）の分は投稿済みのため、何もせず終了します"
+            echo "::notice::この枠（朝・昼・夜）の分は投稿済みのため、何もせず終了します"
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi

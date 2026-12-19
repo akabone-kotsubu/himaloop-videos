@@ -1,6 +1,6 @@
 name: Prepare Videos (投稿する動画を先に作っておく)
 
-# これから出る回（既定は 16 回 = 8 日ぶん）の動画を先に作り、Releases の「prepared」に置いておく。
+# これから出る回（既定は 24 回 = 8 日ぶん。朝・昼・夜の 1 日 3 回）の動画を先に作り、Releases の「prepared」に置いておく。
 # 投稿（post-video.yml）は、使える作り置きがあれば、その動画そのものを上げる。なければ今までどおり、その場で作る。
 # ねらい: 持ち主に見てもらった動画と、投稿される動画を同じ物にする（作る機械が違うと、玉の動きが変わる型があるため）。
 # 仕組みと「使える」の決まりは video/tools/prepare.py の先頭。
@@ -21,9 +21,9 @@ on:
   workflow_dispatch:
     inputs:
       count:
-        description: "何回先まで作っておくか（1 日 2 回）"
+        description: "何回先まで作っておくか（1 日 3 回）"
         required: false
-        default: "16"
+        default: "24"
       redo:
         description: "作り直す型（カンマ区切り。all で全部。空欄なら、足りない回と古くなった回だけ）"
         required: false
@@ -39,11 +39,11 @@ permissions:
 jobs:
   prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 180      # 16 回ぶんを全部作り直すと 40 分ほど。関門に当たって作り直す回が続いても収まる長さ
+    timeout-minutes: 180      # 24 回ぶんを全部作り直すと 1 時間ほど（16 回で 40 分ほどだった）。関門に当たって作り直す回が続いても収まる長さ
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
-      COUNT: ${{ github.event.inputs.count || '16' }}
+      COUNT: ${{ github.event.inputs.count || '24' }}
       REDO: ${{ github.event.inputs.redo }}
     steps:
       - uses: actions/checkout@v4

@@ -51,11 +51,28 @@ def read_queue():
 
 
 JST = timezone(timedelta(hours=9))
-# 自動投稿の時刻（日本時間）。1 日 2 回。外部の呼び出し（cron-job.org）の時刻と合わせる
+# 自動投稿の時刻（日本時間）。朝と夜の 1 日 2 回が「本線」。外部の呼び出し（cron-job.org）の時刻と合わせる。
+# ここの数（2）は、順番とシードと「何周目か」の計算に使う。昼の枠を足しても、ここは変えない（変えると、本線の予定が全部ずれる）
 POST_TIMES = [(7, 10), (23, 10)]
 POST_TIME = POST_TIMES[-1]    # 古い呼び出し元のために残してある（1 つだけ使う所は夜の時刻を使う）
 EARLY = 3                     # 枠の切り替えは投稿時刻の 3 分前（時計のずれで呼び出しが少し早く来ても、次の枠に入るように）
 POSTS = os.path.join(HERE, "posts.json")
+
+# ---- 昼の枠（2026-12-22 から 2 週間の試し。持ち主の指示、2026-12-19「12:10 含めて、1 日 3 本は？」「作り始めて」）
+# 朝と夜（本線）の型・シード・順番は、昼の枠があってもなくても 1 つも変わらない。昼は別の列で、
+#   ・型は ROTATION から、本線で出る日がいちばん遠い型（約 8 日前に出て、約 8 日後にまた出る型）を選ぶ（noon_pick）
+#   ・シードは NOON_SEED + 年月日 × 10（10 桁。本線のシードは 9 桁なので、重ならない）
+#   ・見た目と条件の組（variants.py）は、約 8 日後に本線で出る同じ型の、NOON_CYCLE_SHIFT 周先の組を使う
+#     （約 8 日前・約 8 日後の本線の回とも、前後の昼の回とも、同じ組にならない。組が 3 つ以上ある型）
+#   ・予約リスト（post_queue.txt）は本線だけが使う
+# やめるとき: NOON_END に「昼の枠をなくす最初の日」を入れる（NOON_START は消さない。出た回の記録を読むのに使う）
+NOON_TIME = (12, 10)
+NOON_START = date(2026, 12, 22)     # この日から昼の枠がある。それより前の日は、今までどおり 1 日 2 回
+NOON_END = None                     # この日から昼の枠がない（None なら続ける）
+NOON_SEED = 1_000_000_000
+NOON_CYCLE_SHIFT = 1
+NOON = 2                           # 枠の番号。0 = 朝、1 = 夜（本線）、2 = 昼
+SLOT_NAMES = "朝夜昼"
 
 
 def slot(when):
@@ -82,20 +99,57 @@ def on_hold(now=None):
     return (now or datetime.now(timezone.utc)) < datetime.fromisoformat(until)
 
 
-def already_posted(now=None):
-    """いまの枠の動画をもう投稿したか（遅れて届いた自動実行で 2 本目を出さないための確認）。
-    自動投稿を止めている時間も「投稿しない」と答える。"""
+def noon_on(day):
+    """その日に昼の枠があるか。"""
+    return NOON_START is not None and day >= NOON_START and (NOON_END is None or day < NOON_END)
+
+
+def is_noon_seed(seed):
+    """昼の枠のシードか（関門に当たって次のシードで作り直した回も含む）。"""
+    try:
+        return int(seed) >= NOON_SEED
+    except (TypeError, ValueError):
+        return False
+
+
+def _noon_window(local):
+    """その時刻（日本時間）が、昼の枠の時間か。昼の投稿時刻の 3 分前から、次の本線の投稿時刻の 3 分前まで。"""
+    minutes = local.hour * 60 + local.minute
+    start = NOON_TIME[0] * 60 + NOON_TIME[1]
+    later = [h * 60 + m for h, m in POST_TIMES if h * 60 + m > start]
+    return start - EARLY <= minutes < (min(later) - EARLY if later else 24 * 60)
+
+
+def due(now=None):
+    """いま投稿する物。"main"（朝か夜）・"noon"（昼）・None（投稿済み、または自動投稿を止めている）。
+
+    本線（朝・夜）は、今までどおり「いまの枠の分を、もう出したか」で決める。数えるのは本線の投稿だけ
+    （昼の投稿があっても、本線の枠が「出た」ことにはならない）。
+    本線がまだなら、昼の時間でも本線を先に出す（朝の呼び出しが失敗した日は、昼の呼び出しが朝の動画を出す。
+    昼の動画は、そのあとの予備の実行が出す）。昼は、その日の昼の投稿がまだなく、昼の時間のあいだだけ出す。"""
+    now = now or datetime.now(timezone.utc)
     if on_hold(now):
-        return True
-    if not os.path.exists(POSTS):
-        return False
-    with open(POSTS, "r", encoding="utf-8") as f:
-        posts = json.load(f)
-    stamps = [p.get("posted_at") for p in posts if p.get("posted_at")]
-    if not stamps:
-        return False
-    last = datetime.fromisoformat(max(stamps))
-    return slot(last) >= slot(now or datetime.now(timezone.utc))
+        return None
+    posts = []
+    if os.path.exists(POSTS):
+        with open(POSTS, "r", encoding="utf-8") as f:
+            posts = [p for p in json.load(f) if p.get("posted_at")]
+    main = [p["posted_at"] for p in posts if not is_noon_seed(p.get("seed"))]
+    if not main or slot(datetime.fromisoformat(max(main))) < slot(now):
+        return "main"
+    local = now.astimezone(JST)
+    if noon_on(local.date()) and _noon_window(local):
+        today = [p for p in posts if is_noon_seed(p.get("seed"))
+                 and datetime.fromisoformat(p["posted_at"]).astimezone(JST).date() == local.date()]
+        if not today:
+            return "noon"
+    return None
+
+
+def already_posted(now=None):
+    """いま出す物がないか（遅れて届いた自動実行で 2 本目を出さないための確認）。
+    自動投稿を止めている時間も「投稿しない」と答える。"""
+    return due(now) is None
 
 
 def rotation_pick(day, idx):
@@ -104,22 +158,80 @@ def rotation_pick(day, idx):
     return ROTATION[n % len(ROTATION)], int(day.strftime("%Y%m%d")) * 10 + idx
 
 
-def upcoming(n, now=None):
-    """これから投稿される n 本を [(種類, シード, 投稿予定日)] で返す（予約リスト → 日替わりの順）。"""
+def noon_number(day):
+    """昼の枠が借りる、本線の枠の通し番号。その日の朝の枠から半周先（＋ 1 周ごとに 1 つずらす）。
+    本線では、その番号の枠は約 8 日後に来る。ひと回り前の同じ型は、約 8 日前に出ている。
+    1 つずらすのは、朝の枠に出る型と夜の枠に出る型の両方が、昼にも回ってくるようにするため。"""
+    n = (day.toordinal() - ROTATION_START[0].toordinal()) * len(POST_TIMES) - ROTATION_START[1]
+    return n + len(ROTATION) // 2 + (n // len(ROTATION)) % 2
+
+
+def noon_pick(day):
+    """昼の枠の動画（種類, シード）。型は、本線で出る日がいちばん遠い型（noon_number）。同じ型が近い日に並ばない。"""
+    return ROTATION[noon_number(day) % len(ROTATION)], NOON_SEED + int(day.strftime("%Y%m%d")) * 10
+
+
+def slot_name(seed):
+    """日替わりのシードから、枠の名前（朝・夜・昼）。手で付けたシードは「予約」。"""
+    seed = int(seed)
+    if seed >= NOON_SEED:
+        return SLOT_NAMES[NOON]
+    if seed > 10 ** 8:
+        return SLOT_NAMES[1] if seed % 10 == 1 else SLOT_NAMES[0]
+    return "予約"
+
+
+def slot_time(seed):
+    """日替わりのシード（その回に割り当てられた数）なら、その回の投稿の時刻。そうでなければ None。"""
+    seed = int(seed)
+    noon = seed >= NOON_SEED
+    d, idx = divmod(seed - NOON_SEED if noon else seed, 10)
+    try:
+        h, m = NOON_TIME if noon else POST_TIMES[min(idx, len(POST_TIMES) - 1)]
+        return datetime(d // 10000, d // 100 % 100, d % 100, h, m, tzinfo=JST)
+    except ValueError:
+        return None
+
+
+def following(now=None):
+    """いまの枠より後の投稿枠を、時刻の順に (日付, 枠の番号) で出し続ける。枠の番号は 0 = 朝、1 = 夜、NOON = 昼。"""
     now = (now or datetime.now(timezone.utc)).astimezone(JST)
     day, idx = slot(now)
-    _, entries = read_queue()
-    out = []
-    for i in range(n):
-        idx += 1                                   # 次の枠へ
+    start = NOON_TIME[0] * 60 + NOON_TIME[1]
+    before = max((i for i, (h, m) in enumerate(POST_TIMES) if h * 60 + m < start), default=None)   # 昼の直前の本線の枠
+    if idx == before and noon_on(day) and now.hour * 60 + now.minute < start - EARLY:
+        yield day, NOON                            # いまが朝の枠で、昼がまだ先
+    while True:
+        idx += 1                                   # 本線の次の枠へ
         if idx >= len(POST_TIMES):
             day, idx = day + timedelta(days=1), 0
-        if i < len(entries):
-            parts = entries[i][1]
-            out.append((parts[0], int(parts[1]) if len(parts) > 1 else 1, day))
+        yield day, idx
+        if idx == before and noon_on(day):
+            yield day, NOON
+
+
+def upcoming_slots(n, now=None):
+    """これから投稿される n 本を [(種類, シード, 投稿予定日, 枠の番号)] で返す。
+    本線は予約リスト → 日替わりの順。昼の枠は、予約リストを使わない。"""
+    _, entries = read_queue()
+    out, used = [], 0
+    for day, idx in following(now):
+        if len(out) >= n:
+            break
+        if idx == NOON:
+            out.append((*noon_pick(day), day, idx))
+        elif used < len(entries):
+            parts = entries[used][1]
+            used += 1
+            out.append((parts[0], int(parts[1]) if len(parts) > 1 else 1, day, idx))
         else:
-            out.append((*rotation_pick(day, idx), day))
+            out.append((*rotation_pick(day, idx), day, idx))
     return out
+
+
+def upcoming(n, now=None):
+    """これから投稿される n 本を [(種類, シード, 投稿予定日)] で返す（昼の枠がある日は、朝・昼・夜の順）。"""
+    return [item[:3] for item in upcoming_slots(n, now)]
 
 
 def main():
@@ -130,6 +242,11 @@ def main():
     args = ap.parse_args()
     if args.already_posted:
         return 0 if already_posted() else 1
+    now = datetime.now(timezone.utc)
+    if not args.pop and due(now) == "noon":        # 昼の枠（本線の分は出ていて、今日の昼がまだ）。予約リストは使わない
+        kind, seed = noon_pick(now.astimezone(JST).date())
+        print(kind, seed, "noon")
+        return 0
     lines, entries = read_queue()
     if args.pop:
         if entries:

@@ -56,7 +56,8 @@ import next_post       # noqa: E402
 
 RELEASE = "prepared"
 APPROVED = os.path.join(VIDEO, "approved.txt")
-COUNT = 16                  # 何回先まで作っておくか（1 日 2 回なので、16 回 = 8 日ぶん。持ち主の指示、2026-12-13。それまでは 8 回）
+COUNT = 24                  # 何回先まで作っておくか（昼の枠を足して 1 日 3 回なので、24 回 = 8 日ぶん。2026-12-19。
+                            # 1 日 2 回のあいだは 16 回 = 8 日ぶんだった。持ち主の指示、2026-12-13「8 日ぶん」）
 KEEP_HOURS = 6              # 出終わった回の作り置きを、投稿の時刻から何時間残すか（投稿の最中に消さないため）
 # どの型の動画にも関わるファイル。変わったら、全部の回を作り直す
 COMMON = ["make.py", "engine.py", "registry.py", "variants.py", "next_post.py", "requirements.txt"]
@@ -266,35 +267,17 @@ class Store:
 
 # ---------------------------------------------------------------- これから出る回
 def slots(n, now=None):
-    """これから投稿される n 回を [(型, シード, 日付, 枠)] で返す（next_post.upcoming と同じ順。枠は 0 = 朝、1 = 夜）。"""
-    now = (now or datetime.now(timezone.utc)).astimezone(next_post.JST)
-    day, idx = next_post.slot(now)
-    _, entries = next_post.read_queue()
-    out = []
-    for i in range(n):
-        idx += 1
-        if idx >= len(next_post.POST_TIMES):
-            day, idx = day + timedelta(days=1), 0
-        if i < len(entries):
-            parts = entries[i][1]
-            out.append((parts[0], int(parts[1]) if len(parts) > 1 else 1, day, idx))
-        else:
-            out.append((*next_post.rotation_pick(day, idx), day, idx))
-    return out
+    """これから投稿される n 回を [(型, シード, 日付, 枠)] で返す（next_post.upcoming と同じ順。枠は 0 = 朝、1 = 夜、2 = 昼）。"""
+    return next_post.upcoming_slots(n, now)
 
 
 def _slot_time(seed):
-    """日替わりのシード（年月日 + 枠）なら、その回の投稿の時刻。そうでなければ None。"""
-    d, idx = divmod(int(seed), 10)
-    try:
-        h, m = next_post.POST_TIMES[min(idx, len(next_post.POST_TIMES) - 1)]
-        return datetime(d // 10000, d // 100 % 100, d % 100, h, m, tzinfo=next_post.JST)
-    except ValueError:
-        return None
+    """日替わりのシード（年月日 + 枠。昼の枠は 10 桁）なら、その回の投稿の時刻。そうでなければ None。"""
+    return next_post.slot_time(seed)
 
 
 def _label(day, idx):
-    return f"{day.month}/{day.day} {'朝夜'[idx] if idx < 2 else idx}"
+    return f"{day.month}/{day.day} {next_post.SLOT_NAMES[idx] if idx < len(next_post.SLOT_NAMES) else idx}"
 
 
 def plan(store, count, redo=()):

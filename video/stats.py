@@ -280,22 +280,29 @@ def render(posts, pub, ana, notes, now=None, other=None, buf=None, countries=Non
             pct = f"{sum(g['pct']) / len(g['pct']):.0f}%" if g["pct"] else "—"
             out.append(f"| {t} | {g['label']} | {g['n']} | {g['views'] / g['n']:,.0f} | {pct} |")
         out += ["", "本数が少ないうちは、1 本の当たり外れで平均が大きく動きます。各種類 3 本以上たまってから比べてください。"]
-        # ---- 朝と夜の比較（1 日 2 回の投稿で、どちらの時間帯が伸びるかを見る）
+        # ---- 朝・昼・夜の比較（どの時間帯が伸びるかを見る。昼の枠は 2026-12-22 から）
         slots = {}
+        noon_key = f"昼（{next_post.NOON_TIME[0]}:{next_post.NOON_TIME[1]:02d} ごろ）"
         for p, vid, d, a, an in rows:
             if "views" not in a:
                 continue
-            key = "朝（7:10 ごろ）" if 3 <= d.hour < 15 else "夜（23:10 ごろ）"
+            if next_post.is_noon_seed(p.get("seed")):       # 昼の枠の回は、時刻でなくシードで見分ける
+                key = noon_key
+            else:
+                key = "朝（7:10 ごろ）" if 3 <= d.hour < 15 else "夜（23:10 ごろ）"
             g = slots.setdefault(key, {"views": [], "pct": []})
             g["views"].append(a["views"])
             if an.get("avg_pct"):
                 g["pct"].append(an["avg_pct"])
         out += ["", "## 投稿した時間帯ごと", "",
                 "2026-11-23 の夜から 1 日 2 回（7:10 と 23:10）に変えた。それより前の投稿は、すべて朝（5:30〜11:00）に出ている。",
+                "2026-12-22 から、試しに昼（12:10）を足して 1 日 3 回にした（朝と夜の型と順番は変えていない）。",
                 "「まん中の値」は、再生数を順に並べたときの中央の 1 本。飛び抜けて伸びた 1 本に引っぱられないので、比べるときはこちらを見る。",
                 "", "| 時間帯 | 本数 | 1 本あたりの再生数 | まん中の値 | 平均視聴率 |", "|---|---:|---:|---:|---:|"]
-        for key in ("朝（7:10 ごろ）", "夜（23:10 ごろ）"):
+        for key in ("朝（7:10 ごろ）", noon_key, "夜（23:10 ごろ）"):
             g = slots.get(key)
+            if not g and key == noon_key:
+                continue                                    # 昼の回がまだないうちは、行を出さない
             if not g:
                 out.append(f"| {key} | 0 | — | — | — |")
                 continue
@@ -322,7 +329,7 @@ def render(posts, pub, ana, notes, now=None, other=None, buf=None, countries=Non
             out.append("")
     if countries:
         total = sum(n for _c, n in countries) or 1
-        times = next_post.POST_TIMES
+        times = sorted(next_post.POST_TIMES + ([next_post.NOON_TIME] if next_post.NOON_START else []))
         head = " | ".join(f"{h}:{m:02d} の投稿は現地で" for h, m in times)
         out += ["", "## どの国から見られているか（YouTube）", "",
                 "投稿時刻を決める材料です。右の列は、日本時間の投稿時刻がその国で何時ごろにあたるか（夏時間は見ていない目安）。",

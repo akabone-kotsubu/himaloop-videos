@@ -3,13 +3,9 @@
   22.85,
   "seed 202612240: YELLOW wins"
  ],
- "bins 202612181": [
-  28.17,
-  "seed 202612181: RED (8) fills first at 25.4s, ball #173; next: ORANGE 23/24"
- ],
- "blackhole 202612190": [
-  28.48,
-  "seed 202612193: RED wins"
+ "blackhole 1202612270": [
+  25.73,
+  "seed 1202612271: ORANGE wins"
  ],
  "bomb 202612210": [
   28.32,
@@ -27,9 +23,9 @@
   20.52,
   "seed 202612211: 1 -> 320 balls"
  ],
- "cannons 202612170": [
-  36.4,
-  "seed 202612170: CORAL (12 cannons) wins at 33.3s; wall 1200, 3 shots/s per cannon"
+ "cannons 1202612250": [
+  33.68,
+  "seed 1202612250: RED (x2 speed / 5s) wins at 30.5s; wall 1000, 2 shots/s per cannon"
  ],
  "colorwar 202612231": [
   27.22,
@@ -39,33 +35,29 @@
   23.85,
   "seed 202612241: ESCAPED after 26 bounces"
  ],
- "fillwave 202612160": [
-  36.65,
-  "seed 202612160: circle: 1 -> 1068 balls, then the wave"
+ "fillwave 1202612240": [
+  32.93,
+  "seed 1202612240: hexagon: 1 -> 884 balls, then the wave"
  ],
  "freeze 202612201": [
   30.42,
   "seed 202612201: ball #9 escapes (8 frozen)"
  ],
- "gear 202612171": [
-  29.1,
-  "seed 202612171: 1 -> 1301 balls (1300 squeezes)"
+ "gear2 1202612230": [
+  22.97,
+  "seed 1202612230: 1 -> 2116 balls (2115 squeezes)"
  ],
- "gear2 202612150": [
-  25.15,
-  "seed 202612150: 1 -> 3010 balls (3009 squeezes)"
- ],
- "grow 202612161": [
-  26.35,
-  "seed 202612161: 56 bounces"
+ "glass 202612270": [
+  39.45,
+  "seed 202612270: glass broke at 36.6s after 190 hits, 443 shots"
  ],
  "hammer 202612230": [
   28.07,
   "seed 202612231: 1 -> 320 balls"
  ],
- "merge 202612180": [
-  33.02,
-  "seed 202612180: 323 balls dropped, reached 1024"
+ "merge 1202612260": [
+  34.7,
+  "seed 1202612260: 343 balls dropped, reached 1024"
  ],
  "multiply 202612251": [
   34.45,
@@ -79,20 +71,28 @@
   30.15,
   "seed 202612194: escaped in 28.1s"
  ],
+ "rps2 1202612220": [
+  29.77,
+  "seed 1202612220: LEAF wins (102 of 102)"
+ ],
  "towers 202612200": [
   34.35,
   "seed 202612200: GOLD (6 x3 per floor) wins at 31.2s; 6 x3 per floor, 20 x2 per floor, 200 +200 p"
- ],
- "towers2 202612151": [
-  34.25,
-  "seed 202612151: GREEN (8 x3 per floor) wins at 30.5s; 1,000 never grows, 60 +60 per second, 8 x3"
  ],
  "tug 202612221": [
   39.57,
   "seed 202612223: LIME (x2 speed / 5s) takes the field at 35.5s; winner was down to 0%"
  ],
+ "walls 202612280": [
+  39.77,
+  "seed 202612280: GREEN wins after 106 turns, 16 walls, 2 close blocks"
+ ],
  "weapon 202612220": [
   37.43,
   "seed 202612221: SPEAR vs DAGGER: SPEAR wins"
+ ],
+ "wreck 202612271": [
+  22.2,
+  "seed 202612271: king down at hit #7"
  ]
 }
