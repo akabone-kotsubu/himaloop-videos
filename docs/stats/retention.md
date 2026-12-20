@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-20 11:23 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-21 03:10 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -65,4 +65,3 @@
 | 11/21 6:48 | [gear](https://www.youtube.com/shorts/sz0c4TY6K5A) | 29 秒 | 139 | 110 | 87 | 76 | 52 | 27 秒あたり（−18） |
 | 11/20 7:08 | [walls](https://www.youtube.com/shorts/NMIfHBVv8os) | 35 秒 | 125 | 90 | 77 | 72 | 37 | 33 秒あたり（−33） |
 | 11/19 6:51 | [colorwar](https://www.youtube.com/shorts/avHjh_ck6Ok) | 38 秒 | 130 | 79 | 61 | 54 | 35 | 4 秒あたり（−19） |
-| 11/18 7:14 | [towers](https://www.youtube.com/shorts/lxaU-MB2SlE) | 40 秒 | 132 | 91 | 78 | 71 | 57 | 4 秒あたり（−11） |
