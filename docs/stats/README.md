@@ -1,6 +1,6 @@
 # 動画の数字
 
-最終更新: 2026-12-20 10:32 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-20 11:23 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -12,20 +12,20 @@
 
 | 投稿日時 | 種類 | タイトル | YouTube 再生数 | 高評価 | コメント | 平均視聴率 | 平均視聴時間 | 共有 | 登録者 | TikTok 再生数 | X 表示回数 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12/20 7:10 | towers | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/6BnQw0fhTfc) | 798 | 12 | 0 | — | — | — | — | — | — |
+| 12/20 7:10 | towers | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/6BnQw0fhTfc) | 798 | 11 | 0 | — | — | — | — | — | — |
 | 12/19 23:11 | rings | [Can the ball escape 10 rings?](https://www.youtube.com/shorts/ce1cz2biBBI) | 915 | 9 | 0 | — | — | — | — | — | 2 |
-| 12/19 7:11 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/XaVa7OrIO5c) | 1,406 | 16 | 0 | — | — | — | — | — | 1 |
-| 12/18 23:10 | bins | [Pick a bin before it fills up](https://www.youtube.com/shorts/1i7b4LsX5y0) | 1,647 | 11 | 0 | — | — | — | — | — | 1 |
+| 12/19 7:11 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/XaVa7OrIO5c) | 1,407 | 16 | 0 | — | — | — | — | — | 1 |
+| 12/18 23:10 | bins | [Pick a bin before it fills up](https://www.youtube.com/shorts/1i7b4LsX5y0) | 1,655 | 11 | 0 | — | — | — | — | — | 1 |
 | 12/18 7:10 | merge | [2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024](https://www.youtube.com/shorts/ffP4urr6m1s) | 23 | 1 | 0 | 25% | 8.0秒 | 0 | +0 | — | — |
-| 12/17 23:11 | gear | [1 ball, 2 arms, and a circle that fills up](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 24,546 | 182 | 0 | 89% | 26.0秒 | 0 | +2 | — | — |
-| 12/17 7:10 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 2,944 | 24 | 0 | 81% | 29.0秒 | 0 | +1 | — | — |
-| 12/16 23:10 | grow | [Ball gets bigger every bounce (hexagon)](https://www.youtube.com/shorts/jMtyXkq9rcU) | 3,032 | 45 | 0 | 76% | 20.0秒 | 0 | +3 | — | — |
+| 12/17 23:11 | gear | [1 ball, 2 arms, and a circle that fills up](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 24,639 | 183 | 0 | 89% | 26.0秒 | 0 | +2 | — | — |
+| 12/17 7:10 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 2,959 | 24 | 0 | 81% | 29.0秒 | 0 | +1 | — | — |
+| 12/16 23:10 | grow | [Ball gets bigger every bounce (hexagon)](https://www.youtube.com/shorts/jMtyXkq9rcU) | 3,056 | 46 | 0 | 76% | 20.0秒 | 0 | +3 | — | — |
 | 12/16 7:10 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/ja5igM4dqg4) | 2,949 | 54 | 1 | 74% | 27.0秒 | 0 | +3 | — | 1 |
-| 12/15 23:10 | towers2 | [x3 every floor, +60 every second, or 1,000 from the start?](https://www.youtube.com/shorts/11VmvxxkiOE) | 21,678 | 399 | 6 | 93% | 32.0秒 | 1 | +12 | — | — |
+| 12/15 23:10 | towers2 | [x3 every floor, +60 every second, or 1,000 from the start?](https://www.youtube.com/shorts/11VmvxxkiOE) | 21,677 | 399 | 6 | 93% | 32.0秒 | 1 | +12 | — | — |
 | 12/15 7:18 | gear2 | [1 ball, 6 arms, 3,000 balls](https://www.youtube.com/shorts/MTtOiW4CElU) | 2,463 | 28 | 0 | 93% | 24.0秒 | 0 | +1 | — | — |
 | 12/14 23:11 | arms | [1 ball, 4 spinning arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 12,613 | 201 | 2 | 90% | 25.0秒 | 1 | +20 | — | — |
 | 12/14 7:10 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/TpGaLVGWKLE) | 1,461 | 24 | 1 | 82% | 21.0秒 | 0 | +1 | — | 1 |
-| 12/13 23:11 | beams | [GREEN = x2, RED = gone](https://www.youtube.com/shorts/vU0h5aeJoX4) | 20,270 | 423 | 1 | 96% | 28.0秒 | 0 | +15 | — | 1 |
+| 12/13 23:11 | beams | [GREEN = x2, RED = gone](https://www.youtube.com/shorts/vU0h5aeJoX4) | 20,264 | 423 | 1 | 96% | 28.0秒 | 0 | +15 | — | 1 |
 | 12/13 7:12 | rays | [2048 light rays inside a mirror](https://www.youtube.com/shorts/tklVdR5Y5JE) | 1,771 | 17 | 0 | 48% | 16.0秒 | 0 | +1 | — | 4 |
 | 12/12 23:12 | bricks | [Pick a color - brick breaker race](https://www.youtube.com/shorts/8WydNplr4p0) | 1,302 | 9 | 0 | 68% | 25.0秒 | 0 | +0 | — | 3 |
 | 12/12 7:12 | walls | [One step away... then a wall](https://www.youtube.com/shorts/hsUlrsW102w) | 61 | 2 | 1 | 89% | 37.0秒 | 0 | +0 | — | — |
@@ -79,16 +79,16 @@
 
 | 種類 | 内容 | 本数 | 1 本あたりの再生数 | 平均視聴率 |
 |---|---|---:|---:|---:|
-| gear | 歯車の2本のアームに挟まれて潰されたボールが2個に増える | 3 | 27,790 | 89% |
+| gear | 歯車の2本のアームに挟まれて潰されたボールが2個に増える | 3 | 27,821 | 89% |
 | towers2 | 3 つの塔の別バージョン（階ごとに 2〜3 倍／毎秒増える／増えない。回ごとに数字・階の数・色が変わる） | 3 | 14,144 | 94% |
-| beams | 緑の光線に触れると 2 倍、赤の光線に触れると消える | 2 | 10,861 | 90% |
+| beams | 緑の光線に触れると 2 倍、赤の光線に触れると消える | 2 | 10,858 | 90% |
 | gear2 | 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） | 3 | 9,464 | 100% |
 | arms | 四隅のアームと壁に挟まれて潰されたボールが2個に増える | 2 | 6,684 | 124% |
 | multiply | 脱出するたびにボールが 2 個増える | 2 | 6,664 | 76% |
 | fillwave | 形を埋め尽くしたあと、色の波が走る | 2 | 5,728 | 88% |
 | towers | 条件の違う 3 つの塔。10 階を最初に壊すのは？ | 3 | 4,926 | 86% |
-| grow | バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） | 3 | 4,356 | 89% |
-| cannons | 条件の違う 3 つの砲台。壁を最初に壊すのは？ | 3 | 4,082 | 86% |
+| grow | バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） | 3 | 4,364 | 89% |
+| cannons | 条件の違う 3 つの砲台。壁を最初に壊すのは？ | 3 | 4,087 | 86% |
 | weapon | 武器を持ったボールの 1 対 1（当てるたびに強くなる） | 2 | 3,162 | 77% |
 | blackhole | 育っていくブラックホールから逃げる生き残り戦（8 色） | 3 | 3,160 | 90% |
 | rings | 回転するリングのすき間から脱出 | 3 | 2,179 | 81% |
@@ -96,7 +96,7 @@
 | bricks2 | 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） | 2 | 1,846 | 87% |
 | rays | 鏡の中で倍々に増える光線 | 1 | 1,771 | 48% |
 | music | 曲に合わせて跳ねるボール（1 バウンド = 1 音） | 2 | 1,681 | 73% |
-| bins | 試作: 釘の板の下に、深さの違う 7 つの箱。最初にいっぱいになるのは？ | 1 | 1,647 | — |
+| bins | 試作: 釘の板の下に、深さの違う 7 つの箱。最初にいっぱいになるのは？ | 1 | 1,655 | — |
 | merge | 同じ数字のボールが触れるとまとまって倍になる（1024 まで） | 3 | 1,629 | 52% |
 | battle | HP 制のボールバトル（最後の 1 個が勝ち） | 2 | 1,515 | 77% |
 | colorwar | 4 色の陣取り合戦 | 2 | 1,430 | 66% |
@@ -119,7 +119,7 @@
 | 時間帯 | 本数 | 1 本あたりの再生数 | まん中の値 | 平均視聴率 |
 |---|---:|---:|---:|---:|
 | 朝（7:10 ごろ） | 35 | 3,354 | 1,631 | 79% |
-| 夜（23:10 ごろ） | 27 | 7,388 | 3,032 | 85% |
+| 夜（23:10 ごろ） | 27 | 7,392 | 3,056 | 85% |
 
 ## 新しいコメント（YouTube）
 
