@@ -25,7 +25,7 @@
 PC のフォルダに、このリポジトリの最新が入っていないのが原因のことが多い。先頭の行が「引継ぎ（2026-12-13 朝…」になっているかで分かる。
 
 ```
-git clone https://github.com/akabone4-hue/himaloop-videos        まだ PC にないとき（公開なので、ログインなしで取れる）
+git clone https://github.com/akabone-kotsubu/himaloop-videos        まだ PC にないとき（公開なので、ログインなしで取れる）
 git checkout main                                               もうあるとき
 git pull --ff-only
 ```
@@ -50,8 +50,8 @@ Claude Code は、このリポジトリのフォルダ（`CLAUDE.md` がある�
 ### 2-2. git の設定（このリポジトリの中だけ）
 
 ```
-git config user.name  akabone4-hue
-git config user.email 289170110+akabone4-hue@users.noreply.github.com
+git config user.name  akabone-kotsubu
+git config user.email 289170110+akabone-kotsubu@users.noreply.github.com
 git checkout main
 git pull --ff-only
 ```

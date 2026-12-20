@@ -91,7 +91,7 @@ def main():
             info = json.load(f)
         info.update({"date": d, "file": os.path.basename(path)})
         items.append(info)
-    repo = os.environ.get("GITHUB_REPOSITORY", "akabone4-hue/himaloop-videos")
+    repo = os.environ.get("GITHUB_REPOSITORY", "akabone-kotsubu/himaloop-videos")
     os.makedirs(os.path.dirname(PAGE), exist_ok=True)
     with open(PAGE, "w", encoding="utf-8") as f:
         f.write(render(items, repo))

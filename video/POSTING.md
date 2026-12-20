@@ -140,8 +140,8 @@ Google のアプリが「Testing」のままだと、リフレッシュトーク
 8. 1〜2 分待ってから次の 2 つを開き、ページが表示されることを確認する
 
 ```
-https://akabone4-hue.github.io/uploader-site/
-https://akabone4-hue.github.io/uploader-site/privacy.html
+https://akabone-kotsubu.github.io/uploader-site/
+https://akabone-kotsubu.github.io/uploader-site/privacy.html
 ```
 
 **D. Google Cloud に URL を登録する**
@@ -151,7 +151,7 @@ https://akabone4-hue.github.io/uploader-site/privacy.html
 11. 「Authorized domains」の「Add domain」を押し、次を入れて「Save」を押す
 
 ```
-akabone4-hue.github.io
+akabone-kotsubu.github.io
 ```
 
 **E. 公開する**
@@ -261,7 +261,7 @@ cron-job.org での設定（価格通知で使っているものと同じ形で�
 
 | 項目 | 値 |
 |---|---|
-| URL | `https://api.github.com/repos/akabone4-hue/himaloop-videos/actions/workflows/post-video.yml/dispatches` |
+| URL | `https://api.github.com/repos/akabone-kotsubu/himaloop-videos/actions/workflows/post-video.yml/dispatches` |
 | 方式 | POST |
 | 実行時刻 | 毎日 7:10・12:10・23:10（タイムゾーン Asia/Tokyo。Custom で Hours に 7 と 12 と 23、Minutes に 10。crontab は `10 7,12,23 * * *`）。昼の枠がない日は、12:10 の呼び出しが来ても何もせず終わる |
 | ヘッダー | `Authorization: Bearer （GitHub のトークン）` ／ `Accept: application/vnd.github+json` ／ `Content-Type: application/json` |
