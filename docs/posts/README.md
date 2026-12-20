@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-20 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-21 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/21（月） Touch to pass the bomb - last ball wins
+
+- 種類: 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） ／ 長さ: 28.1秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bomb_202612210.mp4)**（bomb_202612210.mp4）
+- YouTube: https://www.youtube.com/shorts/VFGjVZ8jyFo
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Touch to pass the bomb - last ball wins
+#ballrace #hotpotato #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Touch to pass the bomb - last ball wins
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ First to the crown wins
 First to the crown wins
 ````
 
----
-
-## 11/19（木） More balls or faster growth - which one wins?
-
-- 種類: 4 色の陣取り合戦 ／ 長さ: 38.2秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/crypto-price-notifier/releases/download/videos/colorwar_22.mp4)**（colorwar_22.mp4）
-- YouTube: https://www.youtube.com/shorts/avHjh_ck6Ok
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-More balls or faster growth - which one wins?
-#territorywar #colorbattle #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-More balls or faster growth - which one wins?
-````
-
-これより古い 3 件は `video/posts.json` に残っています。
+これより古い 4 件は `video/posts.json` に残っています。
