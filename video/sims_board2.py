@@ -17,8 +17,8 @@
 
 先に全部の手を決めてから、その記録を再生する形で描く。
 
-まだ registry.py には入れていない（持ち主の合格が出るまで、投稿の順番に入れない。registry.py を直すと
-作り置きが全部作り直しになるので、合格のあとにまとめて入れる）。入れるときは、下の SPEC と COPY を写す。
+見本（シード 1）は 2026-12-19 に合格。2026-12-29 からは、順番の中の walls の番にこの型が出る
+（next_post.py の SWAPS。最初は 1/13 朝。12/28 朝の 4 色の回は、合格ずみなのでそのまま出る）。
 """
 
 import pygame
@@ -407,20 +407,3 @@ def run_walls2(v, rng):
         parts.draw(v)
         v.end(glow=0.3)
     return result
-
-
-# ---- registry.py に入れるときの中身（合格のあとで写す）
-SPEC = {
-    "run": run_walls2, "length": (24, 42), "search": False, "ja": "1 対 1 で向こう岸を目指し、壁で邪魔し合う盤上ゲーム",
-    "titles": ["あと1歩で壁を置かれる", "First to cross wins"],
-}
-COPY = {
-    "en": ["First to cross wins", "One step away... then a wall", "Red vs Blue, 10 walls each"],
-    "ja": ["先に渡りきるのは赤？青？", "あと1歩で壁を置かれる", "赤と青、壁は10枚ずつ"],
-    "rule_en": "Each turn a ball either moves one square or places a wall. Red must reach the bottom edge, Blue the top. "
-               "Walls can force a detour but can never seal the path off completely.",
-    "rule_ja": "自分の番では「1マス進む」か「壁を1枚置く」。赤は下の端、青は上の端を目指します。"
-               "壁で相手を遠回りさせられますが、道を完全にふさぐことはできません。",
-    "ask_en": "Red or Blue - who did you pick?", "ask_ja": "赤と青、どっちを選んだ？",
-    "hash": ["#boardgame", "#satisfying"], "keys": ["board game", "maze", "strategy", "壁 ゲーム"],
-}

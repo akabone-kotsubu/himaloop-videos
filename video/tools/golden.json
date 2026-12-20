@@ -11,6 +11,10 @@
   28.32,
   "seed 202612210: PURPLE wins"
  ],
+ "bricks 202612281": [
+  23.45,
+  "seed 202612281: BLUE wins"
+ ],
  "bricks2 202612260": [
   17.42,
   "seed 202612260: GREEN (2 balls, 3 damage) wins"
@@ -67,17 +71,13 @@
   18.8,
   "seed 202612250: 76 notes"
  ],
- "rings 202612191": [
-  30.15,
-  "seed 202612194: escaped in 28.1s"
- ],
  "rps2 1202612220": [
   29.77,
   "seed 1202612220: LEAF wins (102 of 102)"
  ],
- "towers 202612200": [
-  34.35,
-  "seed 202612200: GOLD (6 x3 per floor) wins at 31.2s; 6 x3 per floor, 20 x2 per floor, 200 +200 p"
+ "towers 1202612280": [
+  40.12,
+  "seed 1202612280: PINK (5 x3 per floor) wins at 37.0s; 20 x2 per floor, 5 x3 per floor, 300 +300 p"
  ],
  "tug 202612221": [
   39.57,

@@ -40,6 +40,21 @@ ROTATION_START = (date(2026, 12, 15), 0)
 # （今の周は `python video/tools/upcoming.py` で見える）。同じ番号に戻すと、前と同じ組がもう一度出てしまう
 ROTATION_CYCLE = 59197
 
+# ---- 型の入れ替え: (古い型, 新しい型, この日から)。その日からは、順番の中の「古い型」の番に「新しい型」を出す。
+# ROTATION の名前をその場で書き換えると、まだ出ていない合格ずみの回まで別の型に変わってしまう。
+# 日付を付ければ、その日より前の回は 1 つも変わらない。並びの数も同じなので、ほかの型の日もシードも動かない。
+#   walls → walls2（1 対 1 の版。sims_board2.py）: 持ち主の返事（2026-12-20「入れ替えで」）。
+#     12/28 朝の walls（4 色。12/19 に合格）は、そのまま出る。walls2 の最初は 1/13 朝
+SWAPS = [("walls", "walls2", date(2026, 12, 29))]
+
+
+def swapped(kind, day):
+    """その日に、その型の番で出す型（入れ替えがなければ、そのまま）。"""
+    for old, new, start in SWAPS:
+        if kind == old and day >= start:
+            return new
+    return kind
+
 
 def read_queue():
     if not os.path.exists(QUEUE):
@@ -155,7 +170,7 @@ def already_posted(now=None):
 def rotation_pick(day, idx):
     """予約リストが空のときに作る動画（種類, シード）。枠ごとに種類もシードも変わる（同じ日に同じ動画を 2 回出さない）。"""
     n = (day.toordinal() - ROTATION_START[0].toordinal()) * len(POST_TIMES) + idx - ROTATION_START[1]
-    return ROTATION[n % len(ROTATION)], int(day.strftime("%Y%m%d")) * 10 + idx
+    return swapped(ROTATION[n % len(ROTATION)], day), int(day.strftime("%Y%m%d")) * 10 + idx
 
 
 def noon_number(day):
@@ -168,7 +183,7 @@ def noon_number(day):
 
 def noon_pick(day):
     """昼の枠の動画（種類, シード）。型は、本線で出る日がいちばん遠い型（noon_number）。同じ型が近い日に並ばない。"""
-    return ROTATION[noon_number(day) % len(ROTATION)], NOON_SEED + int(day.strftime("%Y%m%d")) * 10
+    return swapped(ROTATION[noon_number(day) % len(ROTATION)], day), NOON_SEED + int(day.strftime("%Y%m%d")) * 10
 
 
 def slot_name(seed):

@@ -115,8 +115,44 @@ def test_noon_far_from_main():
         if kind in near:
             raise AssertionError(f"{day} の昼の型 {kind} が、本線の前後 3 日にある")
     # 昼にも、全部の型が回ってくる
-    seen = {np_.noon_pick(D + timedelta(days=k))[0] for k in range(4 * len(np_.ROTATION))}
-    check("昼に回ってくる型", sorted(seen), sorted(set(np_.ROTATION)))
+    # （型の入れ替え next_post.SWAPS があるときは、入れ替えたあとの名前で数える）
+    last = D + timedelta(days=4 * len(np_.ROTATION))
+    seen = {np_.swapped(np_.noon_pick(D + timedelta(days=k))[0], last) for k in range(4 * len(np_.ROTATION))}
+    check("昼に回ってくる型", sorted(seen), sorted({np_.swapped(k, last) for k in np_.ROTATION}))
+
+
+def test_swap():
+    """型の入れ替え（SWAPS）: 決めた日からだけ、古い型の番に新しい型が出る。ほかの回・シード・日は 1 つも変わらない。"""
+    np_.NOON_START, np_.NOON_END = D, None
+    saved = np_.SWAPS
+    start = D + timedelta(days=9)
+    now = at(D - timedelta(days=3), 8, 0)
+    try:
+        np_.SWAPS = []
+        plain = np_.upcoming_slots(8 * len(np_.ROTATION), now)
+        old = plain[5][0]
+        np_.SWAPS = [(old, "NEW", start)]
+        mixed = np_.upcoming_slots(8 * len(np_.ROTATION), now)
+    finally:
+        np_.SWAPS = saved
+    check("枠の数", len(mixed), len(plain))
+    hit = {"before": 0, "after": 0}
+    for (n0, s0, d0, i0), (n1, s1, d1, i1) in zip(plain, mixed):
+        check("シード・日・枠は変わらない", (s1, d1, i1), (s0, d0, i0))
+        if n0 == old and d0 >= start:
+            check(f"{d0} は新しい型", n1, "NEW")
+            hit["after"] += 1
+        else:
+            check(f"{d0} は元のまま", n1, n0)
+            hit["before"] += n0 == old
+    if not hit["before"] or not hit["after"]:
+        raise AssertionError(f"入れ替えの前後の回が試せていない: {hit}")
+    # いまの決まり: 12/28 朝は walls（4 色。合格ずみ）のまま。次の番（1/13 朝）から walls2
+    for old_, new_, start_ in np_.SWAPS:
+        if (old_, new_) == ("walls", "walls2"):
+            d28, d13 = np_.date(2026, 12, 28), np_.date(2027, 1, 13)
+            check("12/28 朝", np_.rotation_pick(d28, 0), ("walls", 202612280))
+            check("1/13 朝", np_.rotation_pick(d13, 0), ("walls2", 202701130))
 
 
 def test_variants_differ():
@@ -177,7 +213,8 @@ def main():
     saved = (np_.NOON_START, np_.NOON_END, np_.read_queue)
     np_.read_queue = lambda: ([], [])            # 予約リストの中身に左右されないように（本線の式だけを見る）
     try:
-        for fn in (test_main_unchanged, test_noon_placement, test_noon_far_from_main, test_variants_differ, test_due):
+        for fn in (test_main_unchanged, test_noon_placement, test_noon_far_from_main, test_variants_differ, test_swap,
+                   test_due):
             fn()
             print(f"ok   {fn.__name__}: {fn.__doc__.strip()}")
     except AssertionError as e:

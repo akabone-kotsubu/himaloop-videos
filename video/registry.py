@@ -4,6 +4,7 @@ import engine
 import sims_3d
 import sims_arena
 import sims_board
+import sims_board2
 import sims_course
 import sims_fill
 import sims_light
@@ -236,6 +237,12 @@ SIMS = {
     "walls": {
         "run": sims_board.run_walls, "length": (15, 40), "search": False, "ja": "王冠を目指して壁で邪魔し合う盤上ゲーム",
         "titles": ["あと1歩で壁を置かれる", "First to the crown wins"],
+    },
+    # walls の 1 対 1 版（2026-12-19 に合格）。2026-12-29 からは、順番の中の walls の番にこれを出す（next_post.SWAPS）
+    "walls2": {
+        "run": sims_board2.run_walls2, "length": (24, 42), "search": False,
+        "ja": "1 対 1 で向こう岸を目指し、壁で邪魔し合う盤上ゲーム",
+        "titles": ["あと1歩で壁を置かれる", "First to cross wins"],
     },
     "rays": {
         "run": sims_light.run_rays, "length": (30, 36), "search": False, "ja": "鏡の中で倍々に増える光線",
@@ -676,6 +683,16 @@ COPY.update({
                    "Walls can slow rivals down but can never seal the crown off completely.",
         "rule_ja": "自分の番では「1マス進む」か「壁を1枚置く」。壁で相手を遠回りさせられますが、道を完全にふさぐことはできません。",
         "ask_en": "Which color did you pick?", "ask_ja": "何色を選んだ？",
+        "hash": ["#boardgame", "#satisfying"], "keys": ["board game", "maze", "strategy", "壁 ゲーム"],
+    },
+    "walls2": {
+        "en": ["First to cross wins", "One step away... then a wall", "Red vs Blue, 10 walls each"],
+        "ja": ["先に渡りきるのは赤？青？", "あと1歩で壁を置かれる", "赤と青、壁は10枚ずつ"],
+        "rule_en": "Each turn a ball either moves one square or places a wall. Red must reach the bottom edge, "
+                   "Blue the top. Walls can force a detour but can never seal the path off completely.",
+        "rule_ja": "自分の番では「1マス進む」か「壁を1枚置く」。赤は下の端、青は上の端を目指します。"
+                   "壁で相手を遠回りさせられますが、道を完全にふさぐことはできません。",
+        "ask_en": "Red or Blue - who did you pick?", "ask_ja": "赤と青、どっちを選んだ？",
         "hash": ["#boardgame", "#satisfying"], "keys": ["board game", "maze", "strategy", "壁 ゲーム"],
     },
     "rays": {
