@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-20T14:10:53+00:00",
+  "type": "freeze",
+  "seed": 202612201,
+  "label_ja": "試作: 3 秒で輪のすき間から出られなかった玉は、その場で固まる。何個目で出られるか",
+  "file": "freeze_202612201.mp4",
+  "duration": 30.4,
+  "title": "Too slow = frozen. Which ball gets out?",
+  "title_ja": "遅い玉は固まる。何個目で出られる？",
+  "tiktok_caption": "Too slow = frozen. Which ball gets out?\n#bouncingball #oddlysatisfying #satisfying #simulation #fyp",
+  "x_post": "Too slow = frozen. Which ball gets out?",
+  "asset_url": "https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/freeze_202612201.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/C-I0kxo1cOs",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-19T22:10:57+00:00",
   "type": "towers",
   "seed": 202612200,
