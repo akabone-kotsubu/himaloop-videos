@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-21 03:10 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-21 11:41 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -11,25 +11,28 @@
 
 | 投稿日 | 種類 | 長さ | 出だし | 25% | 50% | 75% | 最後 | いちばん減った所 |
 |---|---|---:|---:|---:|---:|---:|---:|---|
-| 12/17 23:11 | [gear](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 29 秒 | 145 | 108 | 83 | 75 | 47 | 27 秒あたり（−24） |
-| 12/17 7:10 | [cannons](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 36 秒 | 136 | 91 | 75 | 70 | 60 | 4 秒あたり（−11） |
-| 12/16 23:10 | [grow](https://www.youtube.com/shorts/jMtyXkq9rcU) | 26 秒 | 132 | 95 | 71 | 59 | 47 | 4 秒あたり（−12） |
-| 12/16 7:10 | [fillwave](https://www.youtube.com/shorts/ja5igM4dqg4) | 37 秒 | 121 | 88 | 71 | 61 | 32 | 34 秒あたり（−15） |
+| 12/19 7:11 | [blackhole](https://www.youtube.com/shorts/XaVa7OrIO5c) | 28 秒 | 135 | 96 | 68 | 63 | 44 | 27 秒あたり（−15） |
+| 12/18 23:10 | [bins](https://www.youtube.com/shorts/1i7b4LsX5y0) | 28 秒 | 152 | 102 | 77 | 71 | 51 | 26 秒あたり（−17） |
+| 12/18 7:10 | [merge](https://www.youtube.com/shorts/ffP4urr6m1s) | 32 秒 | 150 | 100 | 80 | 70 | 50 | 4 秒あたり（−20） |
+| 12/17 23:11 | [gear](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 29 秒 | 161 | 120 | 97 | 88 | 59 | 27 秒あたり（−24） |
+| 12/17 7:10 | [cannons](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 36 秒 | 138 | 93 | 76 | 71 | 62 | 4 秒あたり（−11） |
+| 12/16 23:10 | [grow](https://www.youtube.com/shorts/jMtyXkq9rcU) | 26 秒 | 133 | 96 | 72 | 60 | 48 | 4 秒あたり（−12） |
+| 12/16 7:10 | [fillwave](https://www.youtube.com/shorts/ja5igM4dqg4) | 37 秒 | 121 | 88 | 72 | 61 | 32 | 34 秒あたり（−15） |
 | 12/15 23:10 | [towers2](https://www.youtube.com/shorts/11VmvxxkiOE) | 34 秒 | 136 | 103 | 91 | 86 | 47 | 32 秒あたり（−33） |
-| 12/15 7:18 | [gear2](https://www.youtube.com/shorts/MTtOiW4CElU) | 25 秒 | 137 | 114 | 94 | 79 | 40 | 23 秒あたり（−29） |
+| 12/15 7:18 | [gear2](https://www.youtube.com/shorts/MTtOiW4CElU) | 25 秒 | 136 | 113 | 93 | 78 | 39 | 23 秒あたり（−29） |
 | 12/14 23:11 | [arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 28 秒 | 137 | 108 | 86 | 76 | 55 | 26 秒あたり（−17） |
-| 12/14 7:10 | [rps2](https://www.youtube.com/shorts/TpGaLVGWKLE) | 25 秒 | 127 | 98 | 78 | 75 | 35 | 23 秒あたり（−33） |
+| 12/14 7:10 | [rps2](https://www.youtube.com/shorts/TpGaLVGWKLE) | 25 秒 | 127 | 97 | 77 | 74 | 34 | 23 秒あたり（−33） |
 | 12/13 23:11 | [beams](https://www.youtube.com/shorts/vU0h5aeJoX4) | 29 秒 | 134 | 108 | 98 | 88 | 55 | 27 秒あたり（−27） |
 | 12/13 7:12 | [rays](https://www.youtube.com/shorts/tklVdR5Y5JE) | 34 秒 | 117 | 64 | 36 | 30 | 21 | 4 秒あたり（−25） |
 | 12/12 23:12 | [bricks](https://www.youtube.com/shorts/8WydNplr4p0) | 37 秒 | 122 | 79 | 62 | 57 | 18 | 34 秒あたり（−24） |
-| 12/12 7:12 | [walls](https://www.youtube.com/shorts/hsUlrsW102w) | 42 秒 | 116 | 94 | 90 | 89 | 39 | 39 秒あたり（−42） |
+| 12/12 7:12 | [walls](https://www.youtube.com/shorts/hsUlrsW102w) | 42 秒 | 116 | 94 | 91 | 89 | 38 | 39 秒あたり（−44） |
 | 12/11 23:12 | [glass](https://www.youtube.com/shorts/Gc5-R-i9B-U) | 39 秒 | 115 | 75 | 56 | 46 | 38 | 5 秒あたり（−14） |
-| 12/11 7:12 | [bricks2](https://www.youtube.com/shorts/JKzG0iStHI8) | 28 秒 | 159 | 108 | 91 | 86 | 75 | 4 秒あたり（−9） |
+| 12/11 7:12 | [bricks2](https://www.youtube.com/shorts/JKzG0iStHI8) | 28 秒 | 158 | 108 | 91 | 86 | 75 | 26 秒あたり（−9） |
 | 12/10 23:14 | [multiply](https://www.youtube.com/shorts/aXlq4ZICVO4) | 38 秒 | 124 | 98 | 82 | 75 | 29 | 35 秒あたり（−41） |
 | 12/10 7:12 | [music](https://www.youtube.com/shorts/4dM-j3i112Q) | 25 秒 | 135 | 98 | 71 | 55 | 44 | 4 秒あたり（−11） |
 | 12/9 23:12 | [battle](https://www.youtube.com/shorts/lxc2InXlDU0) | 27 秒 | 129 | 96 | 72 | 65 | 43 | 25 秒あたり（−20） |
 | 12/9 7:15 | [colorwar](https://www.youtube.com/shorts/f_tAg6uoTDk) | 38 秒 | 128 | 77 | 58 | 52 | 38 | 5 秒あたり（−19） |
-| 12/8 23:19 | [hammer](https://www.youtube.com/shorts/ofgTj7_vc9A) | 32 秒 | 115 | 103 | 74 | 63 | 12 | 30 秒あたり（−44） |
+| 12/8 23:19 | [hammer](https://www.youtube.com/shorts/ofgTj7_vc9A) | 32 秒 | 114 | 103 | 74 | 61 | 11 | 30 秒あたり（−43） |
 | 12/8 7:12 | [weapon](https://www.youtube.com/shorts/7SE6kVTjWf8) | 27 秒 | 123 | 99 | 79 | 72 | 34 | 25 秒あたり（−34） |
 | 12/7 23:12 | [cam](https://www.youtube.com/shorts/EBmIV7ThSVE) | 27 秒 | 121 | 102 | 86 | 62 | 36 | 25 秒あたり（−20） |
 | 12/7 7:12 | [bomb](https://www.youtube.com/shorts/WsUNKP85TaE) | 29 秒 | 122 | 93 | 70 | 63 | 17 | 26 秒あたり（−27） |
@@ -39,7 +42,7 @@
 | 12/5 7:11 | [merge](https://www.youtube.com/shorts/VOj2WMSmpgc) | 30 秒 | 121 | 88 | 64 | 52 | 33 | 27 秒あたり（−14） |
 | 12/4 23:13 | [gear](https://www.youtube.com/shorts/Yp3mzPCi148) | 31 秒 | 138 | 108 | 84 | 73 | 41 | 29 秒あたり（−25） |
 | 12/4 7:13 | [cannons](https://www.youtube.com/shorts/VfTglsS57oc) | 41 秒 | 125 | 90 | 77 | 74 | 42 | 38 秒あたり（−28） |
-| 12/3 23:13 | [grow](https://www.youtube.com/shorts/ccWhiWbVAOQ) | 29 秒 | 137 | 105 | 82 | 71 | 55 | 27 秒あたり（−13） |
+| 12/3 23:13 | [grow](https://www.youtube.com/shorts/ccWhiWbVAOQ) | 29 秒 | 137 | 105 | 82 | 71 | 56 | 27 秒あたり（−13） |
 | 12/3 7:12 | [towers2](https://www.youtube.com/shorts/m4FF0svVFic) | 38 秒 | 142 | 97 | 85 | 81 | 72 | 4 秒あたり（−11） |
 | 12/2 23:13 | [gear2](https://www.youtube.com/shorts/lWpnMYKqyRQ) | 28 秒 | 142 | 120 | 103 | 90 | 54 | 26 秒あたり（−25） |
 | 12/2 7:11 | [beams](https://www.youtube.com/shorts/Q9MiWiA3lFU) | 24 秒 | 127 | 103 | 80 | 72 | 42 | 22 秒あたり（−21） |
@@ -64,4 +67,3 @@
 | 11/22 5:29 | [battle](https://www.youtube.com/shorts/iYbTmwm3VQM) | 25 秒 | 123 | 92 | 66 | 61 | 39 | 23 秒あたり（−19） |
 | 11/21 6:48 | [gear](https://www.youtube.com/shorts/sz0c4TY6K5A) | 29 秒 | 139 | 110 | 87 | 76 | 52 | 27 秒あたり（−18） |
 | 11/20 7:08 | [walls](https://www.youtube.com/shorts/NMIfHBVv8os) | 35 秒 | 125 | 90 | 77 | 72 | 37 | 33 秒あたり（−33） |
-| 11/19 6:51 | [colorwar](https://www.youtube.com/shorts/avHjh_ck6Ok) | 38 秒 | 130 | 79 | 61 | 54 | 35 | 4 秒あたり（−19） |
