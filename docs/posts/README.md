@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-21 07:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-21 23:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/21（月） How fast does 1 ball become 320?
+
+- 種類: 3 つのローラーと壁にはさまれたボールが 2 個に増える。回転はだんだん速くなる ／ 長さ: 20.1秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/cam_202612211.mp4)**（cam_202612211.mp4）
+- YouTube: https://www.youtube.com/shorts/50JFYtTt3bA
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+How fast does 1 ball become 320?
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+How fast does 1 ball become 320?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every squeeze makes it worse
 Every squeeze makes it worse
 ````
 
----
-
-## 11/20（金） First to the crown wins
-
-- 種類: 王冠を目指して壁で邪魔し合う盤上ゲーム ／ 長さ: 35.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/crypto-price-notifier/releases/download/videos/walls_3.mp4)**（walls_3.mp4）
-- YouTube: https://www.youtube.com/shorts/NMIfHBVv8os
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-First to the crown wins
-#boardgame #satisfying #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-First to the crown wins
-````
-
-これより古い 4 件は `video/posts.json` に残っています。
+これより古い 5 件は `video/posts.json` に残っています。
