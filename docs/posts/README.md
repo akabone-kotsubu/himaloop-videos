@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-21 23:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-22 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/22（火） SPEAR vs DAGGER - who wins?
+
+- 種類: 武器を持ったボールの 1 対 1（当てるたびに強くなる） ／ 長さ: 37.4秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/weapon_202612221.mp4)**（weapon_202612221.mp4）
+- YouTube: https://www.youtube.com/shorts/4HwJDtUmN4k
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+SPEAR vs DAGGER - who wins?
+#ballbattle #weaponball #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+SPEAR vs DAGGER - who wins?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Last ball standing wins
 Last ball standing wins
 ````
 
----
-
-## 11/21（土） Every squeeze makes it worse
-
-- 種類: 歯車の2本のアームに挟まれて潰されたボールが2個に増える ／ 長さ: 28.9秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/crypto-price-notifier/releases/download/videos/gear_2.mp4)**（gear_2.mp4）
-- YouTube: https://www.youtube.com/shorts/sz0c4TY6K5A
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Every squeeze makes it worse
-#ballsimulation #satisfying #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Every squeeze makes it worse
-````
-
-これより古い 5 件は `video/posts.json` に残っています。
+これより古い 6 件は `video/posts.json` に残っています。
