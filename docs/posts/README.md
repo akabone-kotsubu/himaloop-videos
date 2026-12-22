@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-22 12:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-22 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/22（火） Down to the last row - can it come back?
+
+- 種類: 試作: 綱引き。速さが倍々になる砲台と、門が多い砲台が、陣地を押し合う ／ 長さ: 39.6秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/tug_202612223.mp4)**（tug_202612223.mp4）
+- YouTube: https://www.youtube.com/shorts/jhjkG5ft80A
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Down to the last row - can it come back?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Down to the last row - can it come back?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Can the ball escape 10 rings?
 Can the ball escape 10 rings?
 ````
 
----
-
-## 11/23（月） 1 cannon vs a wall of glass
-
-- 種類: 右の砲台がガラスを撃つ。当たったボールは消えてガラスが欠け、外れてくぼみに落ちたボールは倍率ぶん増えて撃ち直される ／ 長さ: 36.6秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/crypto-price-notifier/releases/download/videos/glass_1.mp4)**（glass_1.mp4）
-- YouTube: https://www.youtube.com/shorts/e2P10hreeGU
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-1 cannon vs a wall of glass
-#ballsimulation #asmr #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-1 cannon vs a wall of glass
-````
-
-これより古い 7 件は `video/posts.json` に残っています。
+これより古い 8 件は `video/posts.json` に残っています。
