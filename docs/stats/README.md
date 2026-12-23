@@ -1,6 +1,6 @@
 # 動画の数字
 
-最終更新: 2026-12-22 13:15 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-23 12:39 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -12,59 +12,62 @@
 
 | 投稿日時 | 種類 | タイトル | YouTube 再生数 | 高評価 | コメント | 平均視聴率 | 平均視聴時間 | 共有 | 登録者 | TikTok 再生数 | X 表示回数 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12/22 12:11 | rps2 | [Fire, Water, Leaf - which one takes over?](https://www.youtube.com/shorts/4V1iMaZTbaM) | 556 | 13 | 0 | — | — | — | — | — | — |
-| 12/22 7:10 | weapon | [SPEAR vs DAGGER - who wins?](https://www.youtube.com/shorts/4HwJDtUmN4k) | 1,194 | 25 | 2 | — | — | — | — | — | — |
-| 12/21 23:11 | cam | [How fast does 1 ball become 320?](https://www.youtube.com/shorts/50JFYtTt3bA) | 348 | 0 | 0 | — | — | — | — | — | — |
-| 12/21 7:10 | bomb | [Touch to pass the bomb - last ball wins](https://www.youtube.com/shorts/VFGjVZ8jyFo) | 507 | 4 | 0 | — | — | — | — | — | — |
-| 12/20 23:10 | freeze | [Too slow = frozen. Which ball gets out?](https://www.youtube.com/shorts/C-I0kxo1cOs) | 1,073 | 7 | 0 | — | — | — | — | — | 1 |
-| 12/20 7:10 | towers | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/6BnQw0fhTfc) | 7,444 | 78 | 0 | 100% | 35.0秒 | 0 | +1 | — | 1 |
-| 12/19 23:11 | rings | [Can the ball escape 10 rings?](https://www.youtube.com/shorts/ce1cz2biBBI) | 1,094 | 10 | 0 | 77% | 24.0秒 | 0 | +0 | — | 3 |
-| 12/19 7:11 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/XaVa7OrIO5c) | 1,538 | 17 | 0 | 76% | 22.0秒 | 0 | +1 | — | 1 |
-| 12/18 23:10 | bins | [Pick a bin before it fills up](https://www.youtube.com/shorts/1i7b4LsX5y0) | 1,881 | 13 | 0 | 84% | 24.0秒 | 1 | +1 | — | 1 |
-| 12/18 7:10 | merge | [2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024](https://www.youtube.com/shorts/ffP4urr6m1s) | 41 | 1 | 0 | 78% | 25.0秒 | 0 | +0 | — | — |
-| 12/17 23:11 | gear | [1 ball, 2 arms, and a circle that fills up](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 26,515 | 191 | 0 | 100% | 30.0秒 | 2 | +19 | — | — |
-| 12/17 7:10 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 3,056 | 25 | 0 | 82% | 30.0秒 | 0 | +1 | — | — |
-| 12/16 23:10 | grow | [Ball gets bigger every bounce (hexagon)](https://www.youtube.com/shorts/jMtyXkq9rcU) | 3,134 | 47 | 0 | 78% | 20.0秒 | 0 | +3 | — | 2 |
-| 12/16 7:10 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/ja5igM4dqg4) | 2,982 | 54 | 1 | 74% | 27.0秒 | 0 | +4 | — | 1 |
-| 12/15 23:10 | towers2 | [x3 every floor, +60 every second, or 1,000 from the start?](https://www.youtube.com/shorts/11VmvxxkiOE) | 21,774 | 398 | 6 | 93% | 32.0秒 | 1 | +12 | — | — |
-| 12/15 7:18 | gear2 | [1 ball, 6 arms, 3,000 balls](https://www.youtube.com/shorts/MTtOiW4CElU) | 2,483 | 28 | 0 | 92% | 24.0秒 | 0 | +1 | — | — |
-| 12/14 23:11 | arms | [1 ball, 4 spinning arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 12,645 | 201 | 2 | 90% | 25.0秒 | 1 | +20 | — | — |
-| 12/14 7:10 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/TpGaLVGWKLE) | 1,474 | 24 | 1 | 81% | 21.0秒 | 0 | +1 | — | 1 |
-| 12/13 23:11 | beams | [GREEN = x2, RED = gone](https://www.youtube.com/shorts/vU0h5aeJoX4) | 20,346 | 423 | 1 | 96% | 28.0秒 | 0 | +15 | — | 1 |
-| 12/13 7:12 | rays | [2048 light rays inside a mirror](https://www.youtube.com/shorts/tklVdR5Y5JE) | 1,781 | 17 | 0 | 48% | 16.0秒 | 0 | +1 | — | 4 |
-| 12/12 23:12 | bricks | [Pick a color - brick breaker race](https://www.youtube.com/shorts/8WydNplr4p0) | 1,317 | 9 | 0 | 68% | 25.0秒 | 0 | +0 | — | 3 |
-| 12/12 7:12 | walls | [One step away... then a wall](https://www.youtube.com/shorts/hsUlrsW102w) | 73 | 2 | 1 | 87% | 36.0秒 | 0 | +0 | — | — |
-| 12/11 23:12 | glass | [1 cannon vs a wall of glass](https://www.youtube.com/shorts/Gc5-R-i9B-U) | 1,161 | 6 | 0 | 62% | 24.0秒 | 0 | +1 | — | 1 |
-| 12/11 7:12 | bricks2 | [1 strong ball vs 6 weak ones - who digs through first?](https://www.youtube.com/shorts/JKzG0iStHI8) | 2,071 | 7 | 0 | 96% | 26.0秒 | 0 | +0 | — | — |
-| 12/10 23:14 | multiply | [1 ball becomes 220](https://www.youtube.com/shorts/aXlq4ZICVO4) | 11,861 | 186 | 0 | 85% | 33.0秒 | 0 | +21 | — | — |
-| 12/10 7:12 | music | [Ode to Joy played by a bouncing ball](https://www.youtube.com/shorts/4dM-j3i112Q) | 1,833 | 21 | 1 | 75% | 18.0秒 | 1 | +3 | — | 4 |
-| 12/9 23:12 | battle | [Last ball standing wins](https://www.youtube.com/shorts/lxc2InXlDU0) | 1,499 | 11 | 2 | 79% | 21.0秒 | 0 | +3 | — | 1 |
-| 12/9 7:15 | colorwar | [More balls or faster growth - which one wins?](https://www.youtube.com/shorts/f_tAg6uoTDk) | 1,312 | 7 | 0 | 65% | 25.0秒 | 0 | +0 | — | 2 |
-| 12/8 23:19 | hammer | [1 ball, 2 pistons](https://www.youtube.com/shorts/ofgTj7_vc9A) | 70 | 4 | 0 | 77% | 25.0秒 | 0 | +0 | — | — |
-| 12/8 7:12 | weapon | [HAMMER vs SWORD - who wins?](https://www.youtube.com/shorts/7SE6kVTjWf8) | 4,768 | 91 | 0 | 83% | 23.0秒 | 0 | +4 | — | — |
-| 12/7 23:12 | cam | [1 ball, 3 rollers, and they keep getting faster](https://www.youtube.com/shorts/EBmIV7ThSVE) | 2,548 | 20 | 0 | 81% | 21.0秒 | 0 | +0 | — | — |
-| 12/7 7:12 | bomb | [8 balls, 1 bomb, 7 explosions](https://www.youtube.com/shorts/WsUNKP85TaE) | 1,448 | 19 | 0 | 75% | 22.0秒 | 0 | +0 | — | 2 |
-| 12/6 23:13 | towers | [Few balls that triple, or hundreds from the start?](https://www.youtube.com/shorts/2v57n8lTBaE) | 12,229 | 131 | 1 | 90% | 36.0秒 | 0 | +4 | — | 1 |
-| 12/6 7:14 | rings | [10 spinning rings, 1 ball](https://www.youtube.com/shorts/Vkva3PB7C8c) | 3,830 | 42 | 1 | 76% | 29.0秒 | 0 | +1 | — | — |
-| 12/5 23:12 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/oIVLhtu9uzU) | 6,193 | 94 | 0 | 86% | 31.0秒 | 0 | +4 | — | — |
-| 12/5 7:11 | merge | [Same number = merge. Can it reach 1024?](https://www.youtube.com/shorts/VOj2WMSmpgc) | 2,707 | 22 | 1 | 69% | 20.0秒 | 0 | +3 | — | — |
-| 12/4 23:13 | gear | [Squeezed = x2](https://www.youtube.com/shorts/Yp3mzPCi148) | 35,149 | 379 | 4 | 88% | 28.0秒 | 0 | +29 | — | — |
-| 12/4 7:13 | cannons | [One cannon that keeps doubling, or a whole row from the start?](https://www.youtube.com/shorts/VfTglsS57oc) | 4,576 | 40 | 1 | 81% | 34.0秒 | 0 | +0 | — | — |
-| 12/3 23:13 | grow | [In the Hall of the Mountain King but the ball keeps growing](https://www.youtube.com/shorts/ccWhiWbVAOQ) | 3,977 | 50 | 1 | 87% | 26.0秒 | 0 | +4 | — | — |
-| 12/3 7:12 | towers2 | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/m4FF0svVFic) | 12,687 | 99 | 2 | 90% | 35.0秒 | 0 | +4 | — | — |
-| 12/2 23:13 | gear2 | [1 ball, 4 arms, 2,000 balls](https://www.youtube.com/shorts/lWpnMYKqyRQ) | 10,277 | 152 | 2 | 103% | 28.0秒 | 0 | +11 | — | — |
+| 12/23 12:11 | gear2 | [1 ball, 4 arms, 2,000 balls](https://www.youtube.com/shorts/L2YrOAci4nI) | 204 | 0 | 0 | — | — | — | — | — | — |
+| 12/23 7:10 | hammer | [1 ball, 2 pistons](https://www.youtube.com/shorts/IpYZaeLEa0s) | 874 | 3 | 0 | — | — | — | — | — | — |
+| 12/22 23:10 | tug | [Down to the last row - can it come back?](https://www.youtube.com/shorts/jhjkG5ft80A) | 1,131 | 15 | 2 | — | — | — | — | — | — |
+| 12/22 12:11 | rps2 | [Fire, Water, Leaf - which one takes over?](https://www.youtube.com/shorts/4V1iMaZTbaM) | 2,199 | 41 | 4 | — | — | — | — | — | — |
+| 12/22 7:10 | weapon | [SPEAR vs DAGGER - who wins?](https://www.youtube.com/shorts/4HwJDtUmN4k) | 8,022 | 166 | 6 | — | — | — | — | — | — |
+| 12/21 23:11 | cam | [How fast does 1 ball become 320?](https://www.youtube.com/shorts/50JFYtTt3bA) | 518 | 3 | 0 | — | — | — | — | — | — |
+| 12/21 7:10 | bomb | [Touch to pass the bomb - last ball wins](https://www.youtube.com/shorts/VFGjVZ8jyFo) | 563 | 7 | 0 | 71% | 20.0秒 | 0 | +0 | — | 1 |
+| 12/20 23:10 | freeze | [Too slow = frozen. Which ball gets out?](https://www.youtube.com/shorts/C-I0kxo1cOs) | 1,099 | 9 | 0 | 74% | 22.0秒 | 0 | +2 | — | 1 |
+| 12/20 7:10 | towers | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/6BnQw0fhTfc) | 7,510 | 81 | 0 | 96% | 33.0秒 | 0 | +1 | — | 1 |
+| 12/19 23:11 | rings | [Can the ball escape 10 rings?](https://www.youtube.com/shorts/ce1cz2biBBI) | 1,113 | 12 | 0 | 77% | 24.0秒 | 0 | +0 | — | 3 |
+| 12/19 7:11 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/XaVa7OrIO5c) | 1,551 | 18 | 0 | 75% | 21.0秒 | 0 | +1 | — | 1 |
+| 12/18 23:10 | bins | [Pick a bin before it fills up](https://www.youtube.com/shorts/1i7b4LsX5y0) | 1,897 | 13 | 1 | 84% | 24.0秒 | 1 | +1 | — | 1 |
+| 12/18 7:10 | merge | [2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024](https://www.youtube.com/shorts/ffP4urr6m1s) | 46 | 1 | 0 | 77% | 24.0秒 | 0 | +0 | — | — |
+| 12/17 23:11 | gear | [1 ball, 2 arms, and a circle that fills up](https://www.youtube.com/shorts/CjZqRuH_0Fw) | 26,695 | 191 | 0 | 99% | 29.0秒 | 2 | +20 | — | — |
+| 12/17 7:10 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/x1bdqRZW8hQ) | 3,066 | 25 | 0 | 83% | 30.0秒 | 0 | +1 | — | — |
+| 12/16 23:10 | grow | [Ball gets bigger every bounce (hexagon)](https://www.youtube.com/shorts/jMtyXkq9rcU) | 3,143 | 47 | 0 | 78% | 20.0秒 | 0 | +3 | — | 2 |
+| 12/16 7:10 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/ja5igM4dqg4) | 2,993 | 54 | 1 | 74% | 27.0秒 | 0 | +4 | — | 1 |
+| 12/15 23:10 | towers2 | [x3 every floor, +60 every second, or 1,000 from the start?](https://www.youtube.com/shorts/11VmvxxkiOE) | 21,793 | 398 | 6 | 93% | 32.0秒 | 1 | +12 | — | — |
+| 12/15 7:18 | gear2 | [1 ball, 6 arms, 3,000 balls](https://www.youtube.com/shorts/MTtOiW4CElU) | 2,487 | 28 | 0 | 92% | 24.0秒 | 0 | +1 | — | — |
+| 12/14 23:11 | arms | [1 ball, 4 spinning arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 12,652 | 201 | 2 | 90% | 25.0秒 | 1 | +20 | — | — |
+| 12/14 7:10 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/TpGaLVGWKLE) | 1,481 | 24 | 1 | 81% | 21.0秒 | 0 | +1 | — | 1 |
+| 12/13 23:11 | beams | [GREEN = x2, RED = gone](https://www.youtube.com/shorts/vU0h5aeJoX4) | 20,350 | 423 | 1 | 96% | 28.0秒 | 1 | +15 | — | 1 |
+| 12/13 7:12 | rays | [2048 light rays inside a mirror](https://www.youtube.com/shorts/tklVdR5Y5JE) | 1,788 | 17 | 0 | 48% | 16.0秒 | 0 | +1 | — | 4 |
+| 12/12 23:12 | bricks | [Pick a color - brick breaker race](https://www.youtube.com/shorts/8WydNplr4p0) | 1,321 | 9 | 0 | 68% | 25.0秒 | 0 | +0 | — | 3 |
+| 12/12 7:12 | walls | [One step away... then a wall](https://www.youtube.com/shorts/hsUlrsW102w) | 77 | 2 | 1 | 94% | 39.0秒 | 0 | +0 | — | — |
+| 12/11 23:12 | glass | [1 cannon vs a wall of glass](https://www.youtube.com/shorts/Gc5-R-i9B-U) | 1,169 | 6 | 0 | 62% | 24.0秒 | 0 | +1 | — | 1 |
+| 12/11 7:12 | bricks2 | [1 strong ball vs 6 weak ones - who digs through first?](https://www.youtube.com/shorts/JKzG0iStHI8) | 2,073 | 7 | 0 | 96% | 26.0秒 | 0 | +0 | — | — |
+| 12/10 23:14 | multiply | [1 ball becomes 220](https://www.youtube.com/shorts/aXlq4ZICVO4) | 11,865 | 186 | 0 | 85% | 33.0秒 | 0 | +21 | — | — |
+| 12/10 7:12 | music | [Ode to Joy played by a bouncing ball](https://www.youtube.com/shorts/4dM-j3i112Q) | 1,839 | 21 | 1 | 75% | 18.0秒 | 1 | +3 | — | 4 |
+| 12/9 23:12 | battle | [Last ball standing wins](https://www.youtube.com/shorts/lxc2InXlDU0) | 1,501 | 11 | 2 | 79% | 21.0秒 | 0 | +3 | — | 1 |
+| 12/9 7:15 | colorwar | [More balls or faster growth - which one wins?](https://www.youtube.com/shorts/f_tAg6uoTDk) | 1,316 | 7 | 0 | 66% | 25.0秒 | 0 | +0 | — | 2 |
+| 12/8 23:19 | hammer | [1 ball, 2 pistons](https://www.youtube.com/shorts/ofgTj7_vc9A) | 73 | 4 | 0 | 74% | 24.0秒 | 0 | +0 | — | — |
+| 12/8 7:12 | weapon | [HAMMER vs SWORD - who wins?](https://www.youtube.com/shorts/7SE6kVTjWf8) | 4,772 | 91 | 0 | 83% | 23.0秒 | 0 | +4 | — | — |
+| 12/7 23:12 | cam | [1 ball, 3 rollers, and they keep getting faster](https://www.youtube.com/shorts/EBmIV7ThSVE) | 2,550 | 20 | 0 | 81% | 21.0秒 | 0 | +0 | — | — |
+| 12/7 7:12 | bomb | [8 balls, 1 bomb, 7 explosions](https://www.youtube.com/shorts/WsUNKP85TaE) | 1,450 | 19 | 0 | 75% | 22.0秒 | 0 | +0 | — | 2 |
+| 12/6 23:13 | towers | [Few balls that triple, or hundreds from the start?](https://www.youtube.com/shorts/2v57n8lTBaE) | 12,232 | 131 | 1 | 90% | 36.0秒 | 0 | +4 | — | 1 |
+| 12/6 7:14 | rings | [10 spinning rings, 1 ball](https://www.youtube.com/shorts/Vkva3PB7C8c) | 3,832 | 42 | 1 | 76% | 29.0秒 | 0 | +1 | — | — |
+| 12/5 23:12 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/oIVLhtu9uzU) | 6,195 | 94 | 0 | 86% | 31.0秒 | 0 | +4 | — | — |
+| 12/5 7:11 | merge | [Same number = merge. Can it reach 1024?](https://www.youtube.com/shorts/VOj2WMSmpgc) | 2,709 | 22 | 1 | 69% | 20.0秒 | 0 | +3 | — | — |
+| 12/4 23:13 | gear | [Squeezed = x2](https://www.youtube.com/shorts/Yp3mzPCi148) | 35,154 | 379 | 4 | 87% | 27.0秒 | 0 | +29 | — | — |
+| 12/4 7:13 | cannons | [One cannon that keeps doubling, or a whole row from the start?](https://www.youtube.com/shorts/VfTglsS57oc) | 4,578 | 40 | 1 | 81% | 34.0秒 | 0 | +0 | — | — |
+| 12/3 23:13 | grow | [In the Hall of the Mountain King but the ball keeps growing](https://www.youtube.com/shorts/ccWhiWbVAOQ) | 3,979 | 50 | 1 | 87% | 26.0秒 | 0 | +4 | — | — |
+| 12/3 7:12 | towers2 | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/m4FF0svVFic) | 12,689 | 99 | 2 | 90% | 35.0秒 | 0 | +4 | — | — |
+| 12/2 23:13 | gear2 | [1 ball, 4 arms, 2,000 balls](https://www.youtube.com/shorts/lWpnMYKqyRQ) | 10,279 | 152 | 2 | 103% | 28.0秒 | 0 | +11 | — | — |
 | 12/2 7:11 | beams | [Can 1 ball reach 300 before the red beam gets it?](https://www.youtube.com/shorts/Q9MiWiA3lFU) | 1,455 | 7 | 0 | 84% | 20.0秒 | 0 | +0 | — | — |
-| 12/1 23:11 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/0Wo8tX1ZqA0) | 8,512 | 83 | 2 | 102% | 27.0秒 | 2 | +11 | — | — |
+| 12/1 23:11 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/0Wo8tX1ZqA0) | 8,513 | 83 | 2 | 102% | 27.0秒 | 2 | +11 | — | — |
 | 12/1 7:13 | plinko | [600 balls, 12 rows of pegs](https://www.youtube.com/shorts/GHFa9OyFf98) | 1,359 | 22 | 0 | 58% | 20.0秒 | 0 | +4 | — | — |
-| 11/30 23:12 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/HAVo2l2rwbg) | 1,188 | 9 | 0 | 67% | 25.0秒 | 0 | +0 | — | — |
+| 11/30 23:12 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/HAVo2l2rwbg) | 1,189 | 9 | 0 | 67% | 25.0秒 | 0 | +0 | — | — |
 | 11/30 7:09 | bricks2 | [1 strong ball vs 6 weak ones - who digs through first?](https://www.youtube.com/shorts/DN0a6PLDXYk) | 1,633 | 13 | 1 | 77% | 19.0秒 | 0 | +0 | — | — |
 | 11/29 23:12 | blackhole | [Pick a color before the hole gets bigger](https://www.youtube.com/shorts/4uWBXzjdh1Y) | 1,887 | 29 | 0 | 94% | 23.0秒 | 0 | +1 | — | — |
-| 11/29 7:08 | towers2 | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/YaraGsslxds) | 8,075 | 51 | 1 | 100% | 39.0秒 | 0 | +2 | — | — |
+| 11/29 7:08 | towers2 | [3 towers, 3 rules - who breaks floor 10 first?](https://www.youtube.com/shorts/YaraGsslxds) | 8,076 | 51 | 1 | 100% | 39.0秒 | 0 | +2 | — | — |
 | 11/28 23:12 | bomb | [Touch to pass the bomb - last ball wins](https://www.youtube.com/shorts/iZmphyT1gqU) | 1,408 | 14 | 0 | 95% | 28.0秒 | 0 | +0 | — | — |
 | 11/28 7:12 | merge | [Every merge doubles the number](https://www.youtube.com/shorts/FayqjvGXXzA) | 2,165 | 17 | 2 | 63% | 20.0秒 | 0 | +2 | — | — |
-| 11/27 23:12 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/Tb7pwsQJOdE) | 4,734 | 51 | 0 | 97% | 33.0秒 | 0 | +1 | — | — |
-| 11/27 7:11 | gear2 | [Twice the arms, twice the squeezing](https://www.youtube.com/shorts/3mql1-w7tLY) | 15,663 | 103 | 1 | 105% | 27.0秒 | 0 | +6 | — | — |
-| 11/26 23:12 | grow | [Ball gets bigger every bounce](https://www.youtube.com/shorts/42lrzdKIK1Q) | 6,064 | 57 | 7 | 105% | 31.0秒 | 1 | +5 | — | — |
+| 11/27 23:12 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/Tb7pwsQJOdE) | 4,735 | 51 | 0 | 97% | 33.0秒 | 0 | +1 | — | — |
+| 11/27 7:11 | gear2 | [Twice the arms, twice the squeezing](https://www.youtube.com/shorts/3mql1-w7tLY) | 15,664 | 103 | 1 | 105% | 27.0秒 | 0 | +6 | — | — |
+| 11/26 23:12 | grow | [Ball gets bigger every bounce](https://www.youtube.com/shorts/42lrzdKIK1Q) | 6,065 | 57 | 7 | 105% | 31.0秒 | 1 | +5 | — | — |
 | 11/26 7:11 | cam | [Pinched = x2](https://www.youtube.com/shorts/p2OcZayWmKo) | 1,421 | 10 | 0 | 96% | 20.0秒 | 0 | +1 | — | — |
 | 11/25 23:12 | music | [Für Elise but every bounce is a note](https://www.youtube.com/shorts/53f4O6ovRkE) | 1,539 | 25 | 0 | 70% | 19.0秒 | 0 | +1 | — | — |
 | 11/25 7:12 | hammer | [How fast does 1 ball become 320?](https://www.youtube.com/shorts/XheT0pA06UE) | 1,670 | 18 | 0 | 62% | 22.0秒 | 0 | +1 | — | — |
@@ -73,7 +76,7 @@
 | 11/23 23:12 | rings | [Can the ball escape 10 rings?](https://www.youtube.com/shorts/ESD_-rhrV90) | 1,797 | 28 | 0 | 85% | 24.0秒 | 0 | +4 | — | — |
 | 11/23 5:42 | glass | [1 cannon vs a wall of glass](https://www.youtube.com/shorts/e2P10hreeGU) | 1,378 | 6 | 0 | 71% | 26.0秒 | 0 | +0 | — | 1 |
 | 11/22 5:29 | battle | [Last ball standing wins](https://www.youtube.com/shorts/iYbTmwm3VQM) | 1,545 | 12 | 0 | 75% | 18.0秒 | 0 | +0 | — | 1 |
-| 11/21 6:48 | gear | [Every squeeze makes it worse](https://www.youtube.com/shorts/sz0c4TY6K5A) | 23,693 | 121 | 9 | 91% | 26.0秒 | 5 | +8 | — | — |
+| 11/21 6:48 | gear | [Every squeeze makes it worse](https://www.youtube.com/shorts/sz0c4TY6K5A) | 23,694 | 121 | 9 | 91% | 26.0秒 | 5 | +8 | — | — |
 | 11/20 7:08 | walls | [First to the crown wins](https://www.youtube.com/shorts/NMIfHBVv8os) | 1,305 | 10 | 1 | 80% | 28.0秒 | 0 | +1 | — | — |
 | 11/19 6:51 | colorwar | [More balls or faster growth - which one wins?](https://www.youtube.com/shorts/avHjh_ck6Ok) | 1,563 | 9 | 3 | 67% | 26.0秒 | 0 | +0 | — | — |
 | 11/18 7:14 | towers | [x3 per floor vs x2 per floor vs a huge head start](https://www.youtube.com/shorts/lxaU-MB2SlE) | 1,762 | 12 | 0 | 82% | 33.0秒 | 0 | +1 | — | — |
@@ -84,35 +87,36 @@
 
 | 種類 | 内容 | 本数 | 1 本あたりの再生数 | 平均視聴率 |
 |---|---|---:|---:|---:|
-| gear | 歯車の2本のアームに挟まれて潰されたボールが2個に増える | 3 | 28,452 | 93% |
-| towers2 | 3 つの塔の別バージョン（階ごとに 2〜3 倍／毎秒増える／増えない。回ごとに数字・階の数・色が変わる） | 3 | 14,179 | 94% |
-| beams | 緑の光線に触れると 2 倍、赤の光線に触れると消える | 2 | 10,900 | 90% |
-| gear2 | 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） | 3 | 9,474 | 100% |
-| towers | 条件の違う 3 つの塔。10 階を最初に壊すのは？ | 3 | 7,145 | 91% |
-| arms | 四隅のアームと壁に挟まれて潰されたボールが2個に増える | 2 | 6,700 | 124% |
-| multiply | 脱出するたびにボールが 2 個増える | 2 | 6,668 | 76% |
-| fillwave | 形を埋め尽くしたあと、色の波が走る | 2 | 5,747 | 88% |
-| grow | バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） | 3 | 4,392 | 90% |
-| cannons | 条件の違う 3 つの砲台。壁を最初に壊すのは？ | 3 | 4,122 | 87% |
-| blackhole | 育っていくブラックホールから逃げる生き残り戦（8 色） | 3 | 3,206 | 85% |
-| weapon | 武器を持ったボールの 1 対 1（当てるたびに強くなる） | 3 | 2,508 | 77% |
-| rings | 回転するリングのすき間から脱出 | 3 | 2,240 | 80% |
-| bins | 試作: 釘の板の下に、深さの違う 7 つの箱。最初にいっぱいになるのは？ | 1 | 1,881 | 84% |
-| bricks2 | 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） | 2 | 1,852 | 87% |
-| rays | 鏡の中で倍々に増える光線 | 1 | 1,781 | 48% |
-| music | 曲に合わせて跳ねるボール（1 バウンド = 1 音） | 2 | 1,686 | 73% |
-| merge | 同じ数字のボールが触れるとまとまって倍になる（1024 まで） | 3 | 1,638 | 70% |
-| battle | HP 制のボールバトル（最後の 1 個が勝ち） | 2 | 1,522 | 77% |
-| cam | 3 つのローラーと壁にはさまれたボールが 2 個に増える。回転はだんだん速くなる | 3 | 1,439 | 89% |
-| colorwar | 4 色の陣取り合戦 | 2 | 1,438 | 66% |
+| gear | 歯車の2本のアームに挟まれて潰されたボールが2個に増える | 3 | 28,514 | 93% |
+| towers2 | 3 つの塔の別バージョン（階ごとに 2〜3 倍／毎秒増える／増えない。回ごとに数字・階の数・色が変わる） | 3 | 14,186 | 94% |
+| beams | 緑の光線に触れると 2 倍、赤の光線に触れると消える | 2 | 10,902 | 90% |
+| towers | 条件の違う 3 つの塔。10 階を最初に壊すのは？ | 3 | 7,168 | 89% |
+| gear2 | 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） | 4 | 7,158 | 100% |
+| arms | 四隅のアームと壁に挟まれて潰されたボールが2個に増える | 2 | 6,704 | 124% |
+| multiply | 脱出するたびにボールが 2 個増える | 2 | 6,670 | 76% |
+| fillwave | 形を埋め尽くしたあと、色の波が走る | 2 | 5,753 | 88% |
+| weapon | 武器を持ったボールの 1 対 1（当てるたびに強くなる） | 3 | 4,785 | 77% |
+| grow | バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） | 3 | 4,396 | 90% |
+| cannons | 条件の違う 3 つの砲台。壁を最初に壊すのは？ | 3 | 4,126 | 87% |
+| blackhole | 育っていくブラックホールから逃げる生き残り戦（8 色） | 3 | 3,211 | 85% |
+| rings | 回転するリングのすき間から脱出 | 3 | 2,247 | 80% |
+| bins | 試作: 釘の板の下に、深さの違う 7 つの箱。最初にいっぱいになるのは？ | 1 | 1,897 | 84% |
+| bricks2 | 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） | 2 | 1,853 | 87% |
+| rays | 鏡の中で倍々に増える光線 | 1 | 1,788 | 48% |
+| music | 曲に合わせて跳ねるボール（1 バウンド = 1 音） | 2 | 1,689 | 73% |
+| merge | 同じ数字のボールが触れるとまとまって倍になる（1024 まで） | 3 | 1,640 | 70% |
+| rps2 | rps の別バージョン。炎・水・葉の 3 すくみ | 3 | 1,623 | 74% |
+| battle | HP 制のボールバトル（最後の 1 個が勝ち） | 2 | 1,523 | 77% |
+| cam | 3 つのローラーと壁にはさまれたボールが 2 個に増える。回転はだんだん速くなる | 3 | 1,496 | 89% |
+| colorwar | 4 色の陣取り合戦 | 2 | 1,440 | 66% |
 | plinko | 600 個のボールを釘の板に落とす（山の形ができる） | 1 | 1,359 | 58% |
-| bricks | ブロックを掘り進むレース（4 色） | 2 | 1,335 | 63% |
-| glass | 右の砲台がガラスを撃つ。当たったボールは消えてガラスが欠け、外れてくぼみに落ちたボールは倍率ぶん増えて撃ち直される | 2 | 1,270 | 66% |
-| bomb | 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） | 3 | 1,121 | 85% |
-| freeze | 試作: 3 秒で輪のすき間から出られなかった玉は、その場で固まる。何個目で出られるか | 1 | 1,073 | — |
-| rps2 | rps の別バージョン。炎・水・葉の 3 すくみ | 3 | 1,073 | 74% |
-| hammer | 左右のピストンと壁にはさまれたボールが 2 個に増える | 2 | 870 | 69% |
-| walls | 王冠を目指して壁で邪魔し合う盤上ゲーム | 2 | 689 | 83% |
+| bricks | ブロックを掘り進むレース（4 色） | 2 | 1,337 | 63% |
+| glass | 右の砲台がガラスを撃つ。当たったボールは消えてガラスが欠け、外れてくぼみに落ちたボールは倍率ぶん増えて撃ち直される | 2 | 1,274 | 66% |
+| bomb | 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） | 3 | 1,140 | 80% |
+| tug | 試作: 綱引き。速さが倍々になる砲台と、門が多い砲台が、陣地を押し合う | 1 | 1,131 | — |
+| freeze | 試作: 3 秒で輪のすき間から出られなかった玉は、その場で固まる。何個目で出られるか | 1 | 1,099 | 74% |
+| hammer | 左右のピストンと壁にはさまれたボールが 2 個に増える | 3 | 872 | 68% |
+| walls | 王冠を目指して壁で邪魔し合う盤上ゲーム | 2 | 691 | 87% |
 
 本数が少ないうちは、1 本の当たり外れで平均が大きく動きます。各種類 3 本以上たまってから比べてください。
 
@@ -124,18 +128,37 @@
 
 | 時間帯 | 本数 | 1 本あたりの再生数 | まん中の値 | 平均視聴率 |
 |---|---:|---:|---:|---:|
-| 朝（7:10 ごろ） | 37 | 3,410 | 1,633 | 81% |
-| 昼（12:10 ごろ） | 1 | 556 | 556 | — |
-| 夜（23:10 ごろ） | 29 | 7,024 | 2,548 | 85% |
+| 朝（7:10 ごろ） | 38 | 3,528 | 1,652 | 81% |
+| 昼（12:10 ごろ） | 2 | 1,202 | 1,202 | — |
+| 夜（23:10 ごろ） | 30 | 6,844 | 2,224 | 85% |
 
 ## 新しいコメント（YouTube）
 
 動画ごとに新しい順で 5 件まで。次に作る動画の手がかりにする。
 
+**tug**（12/22）: [Down to the last row - can it come back?](https://www.youtube.com/shorts/jhjkG5ft80A)
+
+- 12/22 「Reminds me of something…」
+- 12/22 「"but it refused" ahh」
+
+**rps2**（12/22）: [Fire, Water, Leaf - which one takes over?](https://www.youtube.com/shorts/4V1iMaZTbaM)
+
+- 12/22 「Don’t pin anyone」
+- 12/22 「Pin me plz (I’m asking nicely unlike some people)」（高評価 1）
+- 12/22 「Don't pin the guy」（高評価 1）
+- 12/22 「the last leaf carried im 1 pin me」（高評価 2）
+
 **weapon**（12/22）: [SPEAR vs DAGGER - who wins?](https://www.youtube.com/shorts/4HwJDtUmN4k)
 
-- 12/22 「Oh almost almost almost」
-- 12/22 「“Mommy, can we have earclacks?” “No honey, we have earclacks at home.” Earclacks at home:」
+- 12/22 「Spam vs skill」
+- 12/22 「length or thickness 😘」
+- 12/22 「Scam scam yellow is cheater he phased through green and hitted him🤬🤬🤬🤬」（高評価 1）
+- 12/22 「Theory : Spear is just a ball who put a spike at the end of his penis」
+- 12/22 「Oh almost almost almost」（高評価 1）
+
+**bins**（12/18）: [Pick a bin before it fills up](https://www.youtube.com/shorts/1i7b4LsX5y0)
+
+- 12/22 「PLINKO!!!!」
 
 **fillwave**（12/16）: [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/ja5igM4dqg4)
 
@@ -266,15 +289,15 @@
 
 | 国 | 再生数 | 割合 | 7:10 の投稿は現地で | 12:10 の投稿は現地で | 23:10 の投稿は現地で |
 |---|---:|---:|---|---|---|
-| アメリカ | 73,610 | 27% | 16 時ごろ | 21 時ごろ | 08 時ごろ |
-| 日本 | 35,313 | 13% | 07 時ごろ | 12 時ごろ | 23 時ごろ |
-| インドネシア | 28,180 | 10% | 05 時ごろ | 10 時ごろ | 21 時ごろ |
-| ベトナム | 26,256 | 10% | 05 時ごろ | 10 時ごろ | 21 時ごろ |
-| インド | 16,138 | 6% | 03 時ごろ | 08 時ごろ | 19 時ごろ |
-| ブラジル | 12,631 | 5% | 19 時ごろ | 00 時ごろ | 11 時ごろ |
-| フィリピン | 11,038 | 4% | 06 時ごろ | 11 時ごろ | 22 時ごろ |
-| 韓国 | 8,054 | 3% | 07 時ごろ | 12 時ごろ | 23 時ごろ |
-| メキシコ | 5,810 | 2% | 16 時ごろ | 21 時ごろ | 08 時ごろ |
-| ロシア | 4,895 | 2% | 01 時ごろ | 06 時ごろ | 17 時ごろ |
-| イギリス | 4,778 | 2% | 22 時ごろ | 03 時ごろ | 14 時ごろ |
-| マレーシア | 4,774 | 2% | 06 時ごろ | 11 時ごろ | 22 時ごろ |
+| アメリカ | 75,833 | 27% | 16 時ごろ | 21 時ごろ | 08 時ごろ |
+| 日本 | 36,212 | 13% | 07 時ごろ | 12 時ごろ | 23 時ごろ |
+| インドネシア | 28,627 | 10% | 05 時ごろ | 10 時ごろ | 21 時ごろ |
+| ベトナム | 26,737 | 10% | 05 時ごろ | 10 時ごろ | 21 時ごろ |
+| インド | 16,498 | 6% | 03 時ごろ | 08 時ごろ | 19 時ごろ |
+| ブラジル | 13,016 | 5% | 19 時ごろ | 00 時ごろ | 11 時ごろ |
+| フィリピン | 11,191 | 4% | 06 時ごろ | 11 時ごろ | 22 時ごろ |
+| 韓国 | 8,276 | 3% | 07 時ごろ | 12 時ごろ | 23 時ごろ |
+| メキシコ | 6,026 | 2% | 16 時ごろ | 21 時ごろ | 08 時ごろ |
+| イギリス | 5,027 | 2% | 22 時ごろ | 03 時ごろ | 14 時ごろ |
+| ロシア | 4,993 | 2% | 01 時ごろ | 06 時ごろ | 17 時ごろ |
+| マレーシア | 4,852 | 2% | 06 時ごろ | 11 時ごろ | 22 時ごろ |
