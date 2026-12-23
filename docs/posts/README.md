@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-23 07:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-23 12:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/23（水） 1 ball, 4 arms, 2,000 balls
+
+- 種類: 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） ／ 長さ: 23.9秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear2_1202612230.mp4)**（gear2_1202612230.mp4）
+- YouTube: https://www.youtube.com/shorts/L2YrOAci4nI
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+1 ball, 4 arms, 2,000 balls
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+1 ball, 4 arms, 2,000 balls
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every escape = 2 new balls
 Every escape = 2 new balls
 ````
 
----
-
-## 11/24（火） 1 ball, 4 spinning arms
-
-- 種類: 四隅のアームと壁に挟まれて潰されたボールが2個に増える ／ 長さ: 25.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/arms_4.mp4)**（arms_4.mp4）
-- YouTube: https://www.youtube.com/shorts/qR1avpsgZeo
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-1 ball, 4 spinning arms
-#ballsimulation #asmr #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-1 ball, 4 spinning arms
-````
-
-これより古い 9 件は `video/posts.json` に残っています。
+これより古い 10 件は `video/posts.json` に残っています。
