@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-23 23:28 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-24 07:14 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/24（木） 6 balls, 1 survivor - pick one
+
+- 種類: HP 制のボールバトル（最後の 1 個が勝ち） ／ 長さ: 22.9秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/battle_202612240.mp4)**（battle_202612240.mp4）
+- YouTube: https://www.youtube.com/shorts/VWDHz_GMU9U
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+6 balls, 1 survivor - pick one
+#ballbattle #battleroyale #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+6 balls, 1 survivor - pick one
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Für Elise but every bounce is a note
 Für Elise but every bounce is a note
 ````
 
----
-
-## 11/25（水） How fast does 1 ball become 320?
-
-- 種類: 左右のピストンと壁にはさまれたボールが 2 個に増える ／ 長さ: 35.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/hammer_2.mp4)**（hammer_2.mp4）
-- YouTube: https://www.youtube.com/shorts/XheT0pA06UE
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-How fast does 1 ball become 320?
-#ballsimulation #asmr #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-How fast does 1 ball become 320?
-````
-
-これより古い 11 件は `video/posts.json` に残っています。
+これより古い 12 件は `video/posts.json` に残っています。
