@@ -1,0 +1,43 @@
+name: ffmpeg cache test (何も投稿しない確かめ用)
+
+# 「ffmpeg を取っておいて使い回す」仕組み（.github/scripts/install-ffmpeg.sh）だけを確かめる。
+# 何も投稿しない・何も作らない・リポジトリに何も書かない。手で動かしたときだけ動く。
+# 1 回目は取り寄せて取っておく。2 回目からは、取っておいた物を通信なしで入れる（記録の「ffmpeg: …」の行で分かる）。
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Runner image version (key for the ffmpeg cache)
+        id: img
+        run: echo "v=${ImageOS:-os}-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ffmpeg packages kept from an earlier run
+        id: ffcache
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-debs
+          key: ffmpeg-debs-${{ steps.img.outputs.v }}
+
+      - name: Install ffmpeg
+        run: |
+          echo "key=ffmpeg-debs-${{ steps.img.outputs.v }}  cache-hit=${{ steps.ffcache.outputs.cache-hit }}"
+          time bash .github/scripts/install-ffmpeg.sh
+
+      - name: Check that ffmpeg really works
+        run: |
+          ffmpeg -version | head -n 1
+          ffprobe -version | head -n 1
+          ffmpeg -loglevel error -f lavfi -i testsrc=d=1:s=320x240:r=30 -f lavfi -i sine=d=1 \
+            -c:v libx264 -pix_fmt yuv420p -c:a aac -shortest -y /tmp/t.mp4
+          ffprobe -v error -show_entries format=duration -of csv=p=0 /tmp/t.mp4
+          du -sh ~/ffmpeg-debs || true
