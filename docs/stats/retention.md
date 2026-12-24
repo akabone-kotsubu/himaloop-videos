@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-24 12:43 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-24 19:28 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -15,7 +15,7 @@
 | 12/22 7:10 | [weapon](https://www.youtube.com/shorts/4HwJDtUmN4k) | 37 秒 | 117 | 91 | 72 | 65 | 28 | 35 秒あたり（−34） |
 | 12/21 23:11 | [cam](https://www.youtube.com/shorts/50JFYtTt3bA) | 20 秒 | 120 | 110 | 83 | 63 | 23 | 18 秒あたり（−28） |
 | 12/21 7:10 | [bomb](https://www.youtube.com/shorts/VFGjVZ8jyFo) | 28 秒 | 116 | 87 | 66 | 60 | 25 | 26 秒あたり（−30） |
-| 12/20 23:10 | [freeze](https://www.youtube.com/shorts/C-I0kxo1cOs) | 30 秒 | 113 | 90 | 73 | 62 | 25 | 28 秒あたり（−29） |
+| 12/20 23:10 | [freeze](https://www.youtube.com/shorts/C-I0kxo1cOs) | 30 秒 | 112 | 90 | 73 | 62 | 25 | 28 秒あたり（−29） |
 | 12/20 7:10 | [towers](https://www.youtube.com/shorts/6BnQw0fhTfc) | 34 秒 | 147 | 105 | 91 | 87 | 73 | 32 秒あたり（−13） |
 | 12/19 23:11 | [rings](https://www.youtube.com/shorts/ce1cz2biBBI) | 30 秒 | 115 | 94 | 74 | 68 | 20 | 28 秒あたり（−44） |
 | 12/19 7:11 | [blackhole](https://www.youtube.com/shorts/XaVa7OrIO5c) | 28 秒 | 132 | 94 | 67 | 62 | 42 | 27 秒あたり（−17） |
