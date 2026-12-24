@@ -337,7 +337,11 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
   `gear` の自分の番の回・昼の枠の回・ほかの型は、1 つも変わらない。`python video/tools/upcoming.py 60` の「周」で見える（入れ替えの回だけ数字が先へ飛ぶ。1/6 朝 = 59211）。
   仕組みが効くのは、`variants.pick` に `kind="gear"` を付けた型だけ（いまは `gear`）。確かめは `python video/tools/test_slots.py`。
 - 題名と説明文の数字（アームの本数、塔の条件など）は、回ごとの値が自動で入る（`registry.py` の `{arms}` など）。
-  題名は「シードを題名の数で割った余り」で選ぶので、続けて出る同じ型が同じ題名になることがある（`gear` の 12/17 夜と 12/29 昼、1/2 夜と 1/6 朝。12/25 に持ち主へ伝えた）。
+  題名は、ふつう「シードを題名の数で割った余り」で選ぶ。続けて出る同じ型が同じ題名になることがある（`towers2` の 11/29 と 12/3 など）。
+  **`gear` だけは、12/25 から回の番号（`variants.cycle_of`）で選ぶ**（`registry.py` の `COPY["gear"]` の `"title_by": "cycle"`・`title_index`）。
+  `bomb` の番にも `gear` を出すようにしたら、同じ題名が続く回が出たため（12/17 夜と 12/29 昼、1/2 夜と 1/6 朝）。持ち主の返事（12/25）:「直す」。
+  題名が変わったのは `gear` の回だけ（150 回ぶんで 7 回。ほかの型は 0）。12/29 昼は「Squeezed = x2」、1/2 夜は「Every squeeze makes it worse」。
+  ほかの型も同じにしたいときは、その型の `COPY` に `"title_by": "cycle"` を足す（題名が変わるので、持ち主に聞いてから）。確かめは `test_slots.py` の `test_titles_differ`。
 - まだ組を持たない型（merge・blackhole・rings・bomb・weapon・colorwar・battle・music・multiply・bricks2・glass・walls・bricks・rays・rps2 と、
   新しい bins・freeze・escape・bridge・wreck）は、シードで色や配置がある程度変わる。広げる案は `video/IDEAS.md`。
 
