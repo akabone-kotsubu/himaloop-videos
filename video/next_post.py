@@ -45,7 +45,15 @@ ROTATION_CYCLE = 59197
 # 日付を付ければ、その日より前の回は 1 つも変わらない。並びの数も同じなので、ほかの型の日もシードも動かない。
 #   walls → walls2（1 対 1 の版。sims_board2.py）: 持ち主の返事（2026-12-20「入れ替えで」）。
 #     12/28 朝の walls（4 色。12/19 に合格）は、そのまま出る。walls2 の最初は 1/13 朝
-SWAPS = [("walls", "walls2", date(2026, 12, 29))]
+#   bomb → gear: bomb は 3 回とも 2,000 回未満（1,408／1,449／573）で、外すと決まった（持ち主の返事、2026-12-24「3 つとも進める」）。
+#     代わりの型は、持ち主が案から選んだ（2026-12-25「gear にする」。gear は 3 本とも 2.3 万〜3.5 万回）。
+#     gear は自分の番でも出るので、同じ型が 2 つの番に出る。最初は 12/29 昼（昼の枠）、本線は 1/6 朝から。
+#     bomb の番は gear の番の 3.5 日あとで、同じ周にある。そのままだと同じ「形と色の組」が続くので、
+#     bomb の番に入った本線の回は、前後の gear の回と別の組を自動で選ぶ（variants.swapped_cycle）。
+#   新しい型が、順番にもともと入っている型のとき（今回の gear）は、その型の variants.pick に kind="型の名前" を付ける
+#   （付けないと、自分の番の回と同じ組になる）。確かめ方: python video/tools/test_slots.py と upcoming.py の「周」
+SWAPS = [("walls", "walls2", date(2026, 12, 29)),
+         ("bomb", "gear", date(2026, 12, 29))]
 
 
 def swapped(kind, day):
@@ -184,6 +192,47 @@ def noon_number(day):
 def noon_pick(day):
     """昼の枠の動画（種類, シード）。型は、本線で出る日がいちばん遠い型（noon_number）。同じ型が近い日に並ばない。"""
     return swapped(ROTATION[noon_number(day) % len(ROTATION)], day), NOON_SEED + int(day.strftime("%Y%m%d")) * 10
+
+
+def base_kind(day, idx):
+    """入れ替え（SWAPS）を当てる前の、その枠の型。idx は 0 = 朝、1 = 夜、NOON = 昼。"""
+    if idx == NOON:
+        return ROTATION[noon_number(day) % len(ROTATION)]
+    n = (day.toordinal() - ROTATION_START[0].toordinal()) * len(POST_TIMES) + idx - ROTATION_START[1]
+    return ROTATION[n % len(ROTATION)]
+
+
+def slot_minutes(idx):
+    """枠の番号（0 = 朝、1 = 夜、NOON = 昼）から、その枠の投稿時刻（0 時からの分）。枠を時刻の順に並べるのに使う。"""
+    h, m = NOON_TIME if idx == NOON else POST_TIMES[idx]
+    return h * 60 + m
+
+
+def swapped_in(kind, day):
+    """その日の本線（朝・夜）に、入れ替え（SWAPS）で kind が出る枠があれば、その枠の番号。なければ None。
+    もともと kind の番の枠は数えない。kind が自分の番を持たない型（walls → walls2 の walls2 のように、
+    入れ替えで入っただけの型）のときも None（もとの番の周をそのまま使えば、続けて同じ組にならない）。"""
+    if kind not in ROTATION or swapped(kind, day) != kind:
+        return None
+    for idx in range(len(POST_TIMES)):
+        base = base_kind(day, idx)
+        if base != kind and swapped(base, day) == kind:
+            return idx
+    return None
+
+
+def appearances(kind, day, span=40):
+    """day の前後 span 日に kind が出る枠を、時刻の順に [(日付, 枠の番号, シード, 入れ替えで本線に入った枠か)] で返す。
+    順番の式だけで数える（予約リストは見ない）。variants.swapped_cycle が、前後の同じ型の回を探すのに使う。"""
+    out = []
+    for k in range(-span, span + 1):
+        d = day + timedelta(days=k)
+        slots = list(range(len(POST_TIMES))) + ([NOON] if noon_on(d) else [])
+        for idx in sorted(slots, key=slot_minutes):
+            name, seed = noon_pick(d) if idx == NOON else rotation_pick(d, idx)
+            if name == kind:
+                out.append((d, idx, seed, idx != NOON and base_kind(d, idx) != kind))
+    return out
 
 
 def slot_name(seed):

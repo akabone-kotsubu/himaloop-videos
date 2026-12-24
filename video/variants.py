@@ -23,11 +23,14 @@
 from datetime import date
 
 
-def cycle_of(seed):
+def cycle_of(seed, kind=None):
     """シードから「何周目か」を出す。日替わりのシード（年月日 + 枠）でなければ、シードそのもの。
 
     周は、投稿の順番（next_post.ROTATION）の先頭の型が出る枠で 1 つ進む。数え始めは next_post.ROTATION_START の枠で、
-    その周の番号が next_post.ROTATION_CYCLE。順番に型を足しても引いても、先頭の枠から数え直すので、周の境目はずれない。"""
+    その周の番号が next_post.ROTATION_CYCLE。順番に型を足しても引いても、先頭の枠から数え直すので、周の境目はずれない。
+
+    kind（型の名前）を渡すと、型の入れ替え（next_post.SWAPS）でほかの型の番に入った本線の回は、
+    前後の同じ型の回と別の組になる番号を返す（swapped_cycle）。渡さなければ、今までどおり。"""
     import next_post
     seed = int(seed)
     noon = seed >= next_post.NOON_SEED
@@ -44,16 +47,54 @@ def cycle_of(seed):
                 + next_post.NOON_CYCLE_SHIFT)
     per_day = len(next_post.POST_TIMES)
     start_day, start_idx = next_post.ROTATION_START
+    if kind is not None:
+        # 入れ替えでこの型が入った枠が、その日の本線にあるか。あれば、その日のシードは全部その枠の回として数える
+        # （長さの合うシードを探して先へ進んでも、同じ日のうちは同じ組のまま）
+        slot_idx = next_post.swapped_in(kind, day)
+        if slot_idx is not None:
+            n = (day.toordinal() - start_day.toordinal()) * per_day + slot_idx - start_idx
+            return swapped_cycle(kind, day, slot_idx, next_post.ROTATION_CYCLE + n // len(next_post.ROTATION))
     # 枠の数字が 2 以上になるのは、長さの合うシードを探して先へ進んだときだけ。その日の夜の枠と同じ周に数える
     n = (day.toordinal() - start_day.toordinal()) * per_day + min(idx, per_day - 1) - start_idx
     return next_post.ROTATION_CYCLE + n // len(next_post.ROTATION)
 
 
-def index(rng):
+# 組の一覧の長さ（3〜5 個）ごとに、前後いくつの回と違う組にするか。3 個・4 個の一覧はすぐ前とすぐ後、5 個の一覧は前後 2 回ずつ
+SWAP_NEAR = ((3, 1), (4, 1), (5, 2))
+
+
+def swapped_cycle(kind, day, idx, base):
+    """型の入れ替え（next_post.SWAPS）で、本線の枠（day, idx）に入った型 kind の回の番号。base は、その枠のもとの周の番号。
+
+    同じ型が自分の番でも出ているとき（2026-12-25 の bomb → gear）、入れ替えの番は自分の番の数日あとで、同じ周にある。
+    そのままだと、同じ「見た目と条件の組」が続けて出る。そこで、前後に出る同じ型の回（自分の番・昼の枠）の番号を見て、
+    SWAP_NEAR の決まりでどれとも別の組になる、base にいちばん近い先の番号を選ぶ。
+    昼の枠があるかどうかで前後の回が変わるので、数を決め打ちにせず、そのつど数える。
+    入れ替えで入った本線の回どうしは、比べる相手に入れない（お互いを見ると決まらない。同じだけ先へずれるので、別の組になる）。"""
+    import next_post
+    here = (day, next_post.slot_minutes(idx))
+    before, after = [], []
+    for d, i, seed, swapped_in_main in next_post.appearances(kind, day):
+        if swapped_in_main:
+            continue
+        when = (d, next_post.slot_minutes(i))
+        if when < here:
+            before.insert(0, cycle_of(seed))        # 近い回が先頭
+        elif when > here:
+            after.append(cycle_of(seed))
+    for step in range(1, 61):                       # 3・4・5 のどれでも重ならない数は、60 までに必ずある
+        c = base + step
+        if all((c - other) % count for count, near in SWAP_NEAR for other in before[:near] + after[:near]):
+            return c
+    return base + 1
+
+
+def index(rng, kind=None):
     seed = getattr(rng, "seed_value", None)
-    return 0 if seed is None else cycle_of(seed)
+    return 0 if seed is None else cycle_of(seed, kind)
 
 
-def pick(rng, options, shift=0):
-    """shift: 同じ一覧を別の型でも使うとき、型ごとにずらす数（同じ周に、同じ色の組が並ばないように）。"""
-    return options[(index(rng) + shift) % len(options)]
+def pick(rng, options, shift=0, kind=None):
+    """shift: 同じ一覧を別の型でも使うとき、型ごとにずらす数（同じ周に、同じ色の組が並ばないように）。
+    kind: 型の名前。型の入れ替え（next_post.SWAPS）で、ほかの型の番にも出る型は、これを付ける（cycle_of の説明）。"""
+    return options[(index(rng, kind) + shift) % len(options)]

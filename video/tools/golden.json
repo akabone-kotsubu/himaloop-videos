@@ -11,10 +11,6 @@
   25.73,
   "seed 1202612271: ORANGE wins"
  ],
- "bomb 1202612290": [
-  29.0,
-  "seed 1202612290: RED wins"
- ],
  "bricks 202612281": [
   23.45,
   "seed 202612281: BLUE wins"
@@ -42,6 +38,10 @@
  "fillwave 202701010": [
   26.3,
   "seed 202701010: heart: 1 -> 706 balls, then the wave"
+ ],
+ "gear 1202612290": [
+  27.4,
+  "seed 1202612290: 1 -> 1120 balls (1119 squeezes)"
  ],
  "gear2 202612310": [
   25.17,

@@ -47,7 +47,7 @@ def one_post(job):
     try:
         spec = registry.SIMS[name]
         if spec.get("search", True):
-            seed2, _d = make.find_seed(spec, seed)
+            seed2, _d = make.find_seed(spec, seed, kind=name)
         else:
             seed2 = seed
         _n, _s, d, result, err = one((name, seed2))

@@ -691,10 +691,11 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
     あいだに挟まれて潰されたボールは 2 個に増える。増えるほど粒が小さくなり、最後は円が割れる。"""
     state0 = rng.getstate()                     # 出だしを試し直すときに、乱数をここへ戻す
     if pairs is None:                           # 型「gear」として呼ばれたとき: 回ごとの形と色を選ぶ
-        shape = variants.pick(rng, GEAR_SHAPES)
+        # kind="gear": 2026-12-29 から bomb の番にも gear が出る（next_post.SWAPS）。その回は、前後の gear と別の組になる
+        shape = variants.pick(rng, GEAR_SHAPES, kind="gear")
         pairs, rho, span, slow, cap = shape["pairs"], shape["rho"], shape["span"], shape["slow"], shape["cap"]
         settle = shape.get("settle")
-        look = variants.pick(rng, SQUEEZE_LOOKS, shift=2)      # gear2 と同じ周に同じ色にならないよう、ずらす
+        look = variants.pick(rng, SQUEEZE_LOOKS, shift=2, kind="gear")      # gear2 と同じ周に同じ色にならないよう、ずらす
     R = 470.0
     C = (CX, CY)
     r0 = 14.0

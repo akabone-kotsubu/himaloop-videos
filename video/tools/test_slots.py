@@ -153,6 +153,19 @@ def test_swap():
             d28, d13 = np_.date(2026, 12, 28), np_.date(2027, 1, 13)
             check("12/28 朝", np_.rotation_pick(d28, 0), ("walls", 202612280))
             check("1/13 朝", np_.rotation_pick(d13, 0), ("walls2", 202701130))
+        if (old_, new_) == ("bomb", "gear"):
+            # いまの決まり: 12/21 朝は bomb のまま（もう出た回）。12/29 昼と 1/6 朝から gear。gear の自分の番（1/2 夜）はそのまま
+            check("12/21 朝", np_.rotation_pick(np_.date(2026, 12, 21), 0), ("bomb", 202612210))
+            check("12/29 昼", np_.noon_pick(np_.date(2026, 12, 29)), ("gear", 1202612290))
+            check("1/2 夜", np_.rotation_pick(np_.date(2027, 1, 2), 1), ("gear", 202701021))
+            check("1/6 朝", np_.rotation_pick(np_.date(2027, 1, 6), 0), ("gear", 202701060))
+            check("1/6 朝は入れ替えで入った枠", np_.swapped_in("gear", np_.date(2027, 1, 6)), 0)
+            check("1/2 夜は自分の番", np_.swapped_in("gear", np_.date(2027, 1, 2)), None)
+            check("ほかの型には効かない", np_.swapped_in("cam", np_.date(2027, 1, 6)), None)
+            check("入れ替えで入っただけの型には効かない", np_.swapped_in("walls2", np_.date(2027, 1, 13)), None)
+            # 型の名前を渡さなければ、周の番号は今までどおり（ほかの型の組は変わらない）
+            check("1/6 朝の周（名前なし）", variants.cycle_of(202701060), variants.cycle_of(202701021))
+            check("1/6 夜の cam の周", variants.cycle_of(202701061, "cam"), variants.cycle_of(202701061))
 
 
 def test_variants_differ():
@@ -160,16 +173,33 @@ def test_variants_differ():
     np_.NOON_START, np_.NOON_END = D, None
     if len(set(np_.ROTATION)) != len(np_.ROTATION) or len(np_.ROTATION) < 16:
         return                                   # 同じ型が順番に 2 回入っているときは、この決まりでは守れない
-    last = {}
-    # 昼の枠が始まる 40 日前から（始まる前・始まる日の前後・始まったあとを通して見る）
-    for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(D - timedelta(days=40), 8, 0)):
-        cyc = variants.cycle_of(seed)
-        if name in last:
-            was, when = last[name]
-            for count in (3, 4, 5):
-                if (cyc - was) % count == 0:
-                    raise AssertionError(f"{name}: {when} と {day} が同じ組になる（組が {count} 個のとき）")
-        last[name] = (cyc, day)
+    # 入れ替え（SWAPS）で同じ型が 2 つの番に出るとき（bomb → gear）も、続けて出る 2 本は別の組になる
+    # （型の名前を渡して数える。variants.swapped_cycle）。昼の枠がない間・始まる日の前後・ある間・やめたあとを通して見る
+    for end in (None, D + timedelta(days=75)):
+        np_.NOON_END = end
+        last, swapped_in = {}, 0
+        # 昼の枠が始まる 40 日前から
+        for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(D - timedelta(days=40), 8, 0)):
+            cyc = variants.cycle_of(seed, name)
+            if name in last:
+                was, when = last[name]
+                for count in (3, 4, 5):
+                    if (cyc - was) % count == 0:
+                        raise AssertionError(f"{name}: {when} と {day} が同じ組になる（組が {count} 個のとき）")
+            last[name] = (cyc, day)
+            if idx != np_.NOON and np_.swapped_in(name, day) == idx:
+                swapped_in += 1
+                # 長さの合うシードを探して先へ進んでも（同じ日のうちは）、同じ組のまま
+                check(f"{day} {name}: 先のシードの周", variants.cycle_of(seed + 7, name), cyc)
+                # 前後 2 回ずつの同じ型の回（自分の番・昼の枠）と、5 個の一覧で別の組になる
+                here = (day, np_.slot_minutes(idx))
+                own = [(d, np_.slot_minutes(i), variants.cycle_of(s)) for d, i, s, sw in np_.appearances(name, day) if not sw]
+                near = [c for d, m, c in own if (d, m) < here][-2:] + [c for d, m, c in own if (d, m) > here][:2]
+                if any((cyc - c) % 5 == 0 for c in near):
+                    raise AssertionError(f"{name}: {day} が、前後 2 回のどれかと同じ組になる（組が 5 個のとき）")
+        if any(new in np_.ROTATION for _old, new, _start in np_.SWAPS) and not swapped_in:
+            raise AssertionError("入れ替えで本線に入った回が、試せていない")
+    np_.NOON_END = None
 
 
 def test_due():

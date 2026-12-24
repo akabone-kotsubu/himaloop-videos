@@ -36,13 +36,14 @@ def measure(spec, seed):
     return d
 
 
-def find_seed(spec, start_seed, tries=60):
+def find_seed(spec, start_seed, tries=60, kind=None):
+    """kind: 型の名前。型の入れ替えでほかの型の番にも出る型（variants.cycle_of の説明）は、渡すと、その回の組のまま探す。"""
     lo, hi = spec["length"]
     best = None
     for i in range(tries):
         seed = start_seed + i
         # 回ごとに形や条件が変わる型は、探している途中で別の回の組に変わらないようにする（variants.py）
-        if spec.get("variants") and variants.cycle_of(seed) != variants.cycle_of(start_seed):
+        if spec.get("variants") and variants.cycle_of(seed, kind) != variants.cycle_of(start_seed, kind):
             continue
         d = measure(spec, seed)
         if lo <= d <= hi:
@@ -56,7 +57,7 @@ def find_seed(spec, start_seed, tries=60):
 def make_one(name, seed, out_dir, preview=False):
     spec = registry.SIMS[name]
     t0 = time.time()
-    seed, expect = find_seed(spec, seed) if spec.get("search", True) else (seed, None)
+    seed, expect = find_seed(spec, seed, kind=name) if spec.get("search", True) else (seed, None)
     os.makedirs(out_dir, exist_ok=True)
     base = os.path.join(out_dir, f"{name}_{seed}")
     v = engine.Video(base + ".mp4", fps=30 if preview else 60, preview=preview)

@@ -20,7 +20,7 @@ import variants        # noqa: E402
 def main():
     n = int(sys.argv[1]) if len(sys.argv) > 1 else 14
     for name, seed, day in next_post.upcoming(n):
-        print(f"{day}  {next_post.slot_name(seed)}  {name:10} シード {seed:<10}  周 {variants.cycle_of(seed)}")
+        print(f"{day}  {next_post.slot_name(seed)}  {name:10} シード {seed:<10}  周 {variants.cycle_of(seed, name)}")
     return 0
 
 
