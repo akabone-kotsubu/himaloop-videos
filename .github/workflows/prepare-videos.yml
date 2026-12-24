@@ -60,10 +60,24 @@ jobs:
           cache: pip
           cache-dependency-path: video/requirements.txt
 
+      # ffmpeg は、一度取り寄せた物を GitHub の置き場（キャッシュ）に取っておき、次からは通信なしで入れる
+      # （投稿の post-video.yml と同じ置き場を使う。わけは .github/scripts/install-ffmpeg.sh の先頭）
+      - name: Runner image version (key for the ffmpeg cache)
+        if: steps.plan.outputs.todo != '0'
+        id: img
+        run: echo "v=${ImageOS:-os}-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ffmpeg packages kept from an earlier run
+        if: steps.plan.outputs.todo != '0'
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-debs
+          key: ffmpeg-debs-${{ steps.img.outputs.v }}
+
       - name: Install ffmpeg and Python packages
         if: steps.plan.outputs.todo != '0'
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          bash .github/scripts/install-ffmpeg.sh
           pip install -r video/requirements.txt
 
       # 投稿と同じ作り方（make.py の make_checked。厳しいほうの関門に当たったら、次のシードで作り直す）

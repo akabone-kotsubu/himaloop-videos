@@ -28,10 +28,12 @@ CX, CY = W // 2, 930        # 画面下はアプリのUIに隠れるので、中
 # ---- 終わり方（2026-12-13 から、持ち主の指示で投稿に入れて様子を見ている。経緯は video/FEEDBACK.md）
 # 「結果が出たあとの 2〜3 秒で人がいちばん離れる」（docs/stats/retention.md）への手当て。
 # 効くのは、Video.hold と Video.cta を呼んでいる型だけ: bomb・gear・gear2。ほかの型は 1 コマも変わらない。
-# 前の形（短くしない・文字なし）で作るとき: 環境変数 HIMALOOP_END_TRIM=0 と HIMALOOP_END_CTA=0 を付ける。
-# やめるとき: 下の 2 行の既定を "0" にして、smoke.py --update。
+# 2026-12-24: コメントを促す文字（END_CTA）はやめた（持ち主の了承）。文字ありの 4 本・約 32,900 回でコメントが 0 件だった。
+#   「終わりを 1 秒短く」（END_TRIM）は残してある。文字を出して作るとき: 環境変数 HIMALOOP_END_CTA=1 を付ける。
+# 前の形（短くしない・文字なし）で作るとき: 環境変数 HIMALOOP_END_TRIM=0 を付ける。
+# 短くするのもやめるとき: END_TRIM の既定を "0" にして、smoke.py --update。
 END_TRIM = float(os.environ.get("HIMALOOP_END_TRIM", "1.0") or 0)   # 結果が出たあとの時間を、この秒数だけ短くする
-END_CTA = os.environ.get("HIMALOOP_END_CTA", "1") == "1"            # 終わりの場面に、コメントを促す文字を重ねる
+END_CTA = os.environ.get("HIMALOOP_END_CTA", "0") == "1"            # 終わりの場面に、コメントを促す文字を重ねる（既定は出さない）
 
 # ---- 出だしの見直し（2026-12-13。持ち主の指示「出だしの見直し…も実施して」。経緯は video/FEEDBACK.md）
 # 最初の 4 分の 1 で人が大きく減る型（docs/stats/retention.md）の出だしを、型ごとに直す。順番待ちの中身が変わるので、

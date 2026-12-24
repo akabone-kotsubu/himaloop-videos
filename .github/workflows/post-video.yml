@@ -80,10 +80,25 @@ jobs:
           cache: pip
           cache-dependency-path: video/requirements.txt
 
+      # ffmpeg は、一度取り寄せた物を GitHub の置き場（キャッシュ）に取っておき、次からは通信なしで入れる。
+      # 毎回 apt-get で取り寄せていたら、配布元の混み具合で数分〜18 分待たされ、投稿が遅れた（2026-12-15・12/23・12/24）。
+      # 置き場の鍵は機械の版ごと。版が変わった最初の 1 回だけ、今までどおり取り寄せる（.github/scripts/install-ffmpeg.sh）
+      - name: Runner image version (key for the ffmpeg cache)
+        if: steps.cred.outputs.ready == 'true'
+        id: img
+        run: echo "v=${ImageOS:-os}-${ImageVersion:-0}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore ffmpeg packages kept from an earlier run
+        if: steps.cred.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/ffmpeg-debs
+          key: ffmpeg-debs-${{ steps.img.outputs.v }}
+
       - name: Install ffmpeg and Python packages
         if: steps.cred.outputs.ready == 'true'
         run: |
-          command -v ffmpeg >/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          bash .github/scripts/install-ffmpeg.sh
           pip install -r video/requirements.txt
 
       - name: Pick the next video
