@@ -546,6 +546,10 @@ COPY.update({
         "hash": ["#ballsimulation", "#asmr"], "keys": ["ball simulation", "asmr", "multiply", "ボール 増える"],
     },
     "gear": {
+        # "title_by": "cycle" = 題名を、シードでなく回の番号（variants.cycle_of）で選ぶ。続けて出る 2 本が同じ題名にならない。
+        # 2026-12-29 から bomb の番にも gear を出すので（next_post.SWAPS）、シードで選ぶと同じ題名が続く回が出た
+        # （12/17 夜と 12/29 昼、1/2 夜と 1/6 朝）。持ち主の返事（2026-12-25）:「直す」
+        "title_by": "cycle",
         "en": ["Squeezed = x2", "1 ball, 2 arms, and a circle that fills up", "Every squeeze makes it worse"],
         "ja": ["挟まれると2倍", "ボール1個と2本のアーム、いっぱいになる円", "潰されるたびに増えていく"],
         "rule_en": "Two arms spin in opposite directions. A ball squeezed between them splits in two, "
@@ -757,13 +761,25 @@ def _fill(text, meta):
             .replace("{song}", song.get("title", "")).replace("{songj}", song.get("title_ja", song.get("title", ""))))
 
 
+def title_index(name, seed):
+    """題名の一覧（COPY の "en"・"ja"）の何番目を使うか。ふつうは「シードを題名の数で割った余り」。
+    "title_by": "cycle" を付けた型は、回の番号（variants.cycle_of。型の入れ替えで入った回は、前後と別の番号）で選ぶ。
+    同じ型の続けて出る 2 本は番号が違うので、題名が 3〜5 個あれば、同じ題名が続かない。
+    手で付けた小さいシード（1, 2, 3 …）は、その数が番号なので、どちらの選び方でも同じ題名になる。"""
+    c = COPY[name]
+    if c.get("title_by") == "cycle":
+        import variants
+        return variants.cycle_of(seed, name) % len(c["en"])
+    return int(seed) % len(c["en"])
+
+
 def post_meta(name, meta, seed=0):
     """投稿に使う文面一式。
 
     タイトルは英語を基本にし、日本語版は YouTube の「翻訳」機能（localizations）で日本の視聴者にだけ出す。
     ハッシュタグは種類を表すものを先頭に置く（YouTube は先頭 3 個をタイトルの上に表示する）。"""
     c = COPY[name]
-    k = int(seed) % len(c["en"])
+    k = title_index(name, seed)
     en, ja = _fill(c["en"][k], meta), _fill(c["ja"][k], meta)
     song = meta.get("song")
     credit_en = f"Music: {song['title']} / {song['composer']} (public domain, synthesized)" if song else ""

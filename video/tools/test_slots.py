@@ -202,6 +202,36 @@ def test_variants_differ():
     np_.NOON_END = None
 
 
+def test_titles_differ():
+    """題名を回の番号で選ぶ型（registry.COPY の "title_by": "cycle"。いまは gear）は、続けて出る 2 本が同じ題名にならない。"""
+    import registry
+    np_.NOON_START = D
+    kinds = {k for k, c in registry.COPY.items() if c.get("title_by") == "cycle"} & set(np_.ROTATION)
+    for end in (None, D + timedelta(days=75)):       # 昼の枠がない間・ある間・やめたあとを通して見る
+        np_.NOON_END = end
+        last, seen = {}, 0
+        for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(D - timedelta(days=40), 8, 0)):
+            if name not in kinds:
+                continue
+            seen += 1
+            title = registry.post_meta(name, {}, seed)["title"]
+            # 長さの合うシードを探して先へ進んでも（同じ日のうちは）、同じ題名のまま
+            check(f"{day} {name}: 先のシードの題名", registry.post_meta(name, {}, seed + 3)["title"], title)
+            if last.get(name, ("", None))[0] == title:
+                raise AssertionError(f"{name}: {last[name][1]} と {day} が同じ題名になる（{title}）")
+            last[name] = (title, day)
+        if kinds and not seen:
+            raise AssertionError("題名を回の番号で選ぶ型が、試せていない")
+    np_.NOON_END = None
+    # 題名をシードで選ぶ型は、今までどおり（シードを題名の数で割った余り）
+    for name in ("towers2", "weapon"):
+        if name in registry.COPY and registry.COPY[name].get("title_by") != "cycle":
+            check(f"{name} の題名の番号", registry.title_index(name, 202701061), 202701061 % len(registry.COPY[name]["en"]))
+    # 手で付けた小さいシードは、どちらの選び方でも同じ番号
+    for name in kinds:
+        check(f"{name} の題名の番号（小さいシード）", registry.title_index(name, 2), 2 % len(registry.COPY[name]["en"]))
+
+
 def test_due():
     """いま出す物。"""
     np_.NOON_START, np_.NOON_END = D, None
@@ -244,7 +274,7 @@ def main():
     np_.read_queue = lambda: ([], [])            # 予約リストの中身に左右されないように（本線の式だけを見る）
     try:
         for fn in (test_main_unchanged, test_noon_placement, test_noon_far_from_main, test_variants_differ, test_swap,
-                   test_due):
+                   test_titles_differ, test_due):
             fn()
             print(f"ok   {fn.__name__}: {fn.__doc__.strip()}")
     except AssertionError as e:
