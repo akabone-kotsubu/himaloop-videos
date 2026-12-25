@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-25 12:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-25 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/25（金） Every escape = 2 new balls
+
+- 種類: 脱出するたびにボールが 2 個増える ／ 長さ: 34.5秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/multiply_202612251.mp4)**（multiply_202612251.mp4）
+- YouTube: https://www.youtube.com/shorts/8mqRuVV9M6Y
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Every escape = 2 new balls
+#bouncingball #ballescape #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Every escape = 2 new balls
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every merge doubles the number
 Every merge doubles the number
 ````
 
----
-
-## 11/27（金） 3 cannons, 3 rules - who breaks the wall first?
-
-- 種類: 条件の違う 3 つの砲台。壁を最初に壊すのは？ ／ 長さ: 34.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/cannons_3.mp4)**（cannons_3.mp4）
-- YouTube: https://www.youtube.com/shorts/Tb7pwsQJOdE
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-3 cannons, 3 rules - who breaks the wall first?
-#simulation #satisfying #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-3 cannons, 3 rules - who breaks the wall first?
-````
-
-これより古い 16 件は `video/posts.json` に残っています。
+これより古い 17 件は `video/posts.json` に残っています。
