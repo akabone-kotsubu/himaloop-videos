@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-25 07:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-25 12:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/25（金） 3 cannons, 3 rules - who breaks the wall first?
+
+- 種類: 条件の違う 3 つの砲台。壁を最初に壊すのは？ ／ 長さ: 33.7秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/cannons_1202612250.mp4)**（cannons_1202612250.mp4）
+- YouTube: https://www.youtube.com/shorts/dR1o3DPt1Zw
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+3 cannons, 3 rules - who breaks the wall first?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+3 cannons, 3 rules - who breaks the wall first?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every merge doubles the number
 3 cannons, 3 rules - who breaks the wall first?
 ````
 
----
-
-## 11/27（金） Twice the arms, twice the squeezing
-
-- 種類: 歯車の別バージョン（アーム 4 本。挟まれて潰されると 2 個に増える） ／ 長さ: 25.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear2_2.mp4)**（gear2_2.mp4）
-- YouTube: https://www.youtube.com/shorts/3mql1-w7tLY
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Twice the arms, twice the squeezing
-#ballsimulation #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Twice the arms, twice the squeezing
-````
-
-これより古い 15 件は `video/posts.json` に残っています。
+これより古い 16 件は `video/posts.json` に残っています。
