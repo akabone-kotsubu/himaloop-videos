@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-25 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-26 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/26（土） 1 strong ball vs 6 weak ones - who digs through first?
+
+- 種類: 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） ／ 長さ: 17.4秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bricks2_202612260.mp4)**（bricks2_202612260.mp4）
+- YouTube: https://www.youtube.com/shorts/m8h5mx9EjLw
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+1 strong ball vs 6 weak ones - who digs through first?
+#brickbreaker #ballrace #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+1 strong ball vs 6 weak ones - who digs through first?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Touch to pass the bomb - last ball wins
 Touch to pass the bomb - last ball wins
 ````
 
----
-
-## 11/28（土） Every merge doubles the number
-
-- 種類: 同じ数字のボールが触れるとまとまって倍になる（1024 まで） ／ 長さ: 32.1秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/merge_2.mp4)**（merge_2.mp4）
-- YouTube: https://www.youtube.com/shorts/FayqjvGXXzA
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Every merge doubles the number
-#satisfying #merge #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Every merge doubles the number
-````
-
-これより古い 17 件は `video/posts.json` に残っています。
+これより古い 18 件は `video/posts.json` に残っています。
