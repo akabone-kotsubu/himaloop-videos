@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-26 07:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-26 12:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/26（土） 2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024
+
+- 種類: 同じ数字のボールが触れるとまとまって倍になる（1024 まで） ／ 長さ: 28.6秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/merge_1202612260.mp4)**（merge_1202612260.mp4）
+- YouTube: https://www.youtube.com/shorts/qr3a_c628VQ
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024
+#satisfying #merge #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Pick a color before the hole gets bigger
 3 towers, 3 rules - who breaks floor 10 first?
 ````
 
----
-
-## 11/28（土） Touch to pass the bomb - last ball wins
-
-- 種類: 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） ／ 長さ: 29.6秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bomb_1.mp4)**（bomb_1.mp4）
-- YouTube: https://www.youtube.com/shorts/iZmphyT1gqU
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Touch to pass the bomb - last ball wins
-#ballrace #hotpotato #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Touch to pass the bomb - last ball wins
-````
-
-これより古い 18 件は `video/posts.json` に残っています。
+これより古い 19 件は `video/posts.json` に残っています。
