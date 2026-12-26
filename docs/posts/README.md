@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-26 12:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-26 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/26（土） Watch the load bar
+
+- 種類: 試作: 吊り橋に玉を 1 個ずつ落とす。何個目で切れるか ／ 長さ: 30.9秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bridge_202612262.mp4)**（bridge_202612262.mp4）
+- YouTube: https://www.youtube.com/shorts/9Tj8HJ9rB88
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Watch the load bar
+#physics #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Watch the load bar
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Pick a color before the hole gets bigger
 Pick a color before the hole gets bigger
 ````
 
----
-
-## 11/29（日） 3 towers, 3 rules - who breaks floor 10 first?
-
-- 種類: 3 つの塔の別バージョン（階ごとに 2 倍／毎秒増える／増えない） ／ 長さ: 38.6秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/towers2_1.mp4)**（towers2_1.mp4）
-- YouTube: https://www.youtube.com/shorts/YaraGsslxds
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-3 towers, 3 rules - who breaks floor 10 first?
-#simulation #satisfying #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-3 towers, 3 rules - who breaks floor 10 first?
-````
-
-これより古い 19 件は `video/posts.json` に残っています。
+これより古い 20 件は `video/posts.json` に残っています。

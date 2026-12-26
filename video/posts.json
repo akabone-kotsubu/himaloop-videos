@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-26T14:10:48+00:00",
+  "type": "bridge",
+  "seed": 202612262,
+  "label_ja": "試作: 吊り橋に玉を 1 個ずつ落とす。何個目で切れるか",
+  "file": "bridge_202612262.mp4",
+  "duration": 30.9,
+  "title": "Watch the load bar",
+  "title_ja": "上の目盛りが100%になったら切れる",
+  "tiktok_caption": "Watch the load bar\n#physics #satisfying #simulation #fyp",
+  "x_post": "Watch the load bar",
+  "asset_url": "https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bridge_202612262.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/9Tj8HJ9rB88",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-26T03:10:50+00:00",
   "type": "merge",
   "seed": 1202612260,
