@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-27T14:11:10+00:00",
+  "type": "wreck",
+  "seed": 202612271,
+  "label_ja": "試作: 鉄球が 1 回ごとに 15% ずつ重くなる。何回目で、塔の上の王様を落とせるか",
+  "file": "wreck_202612271.mp4",
+  "duration": 22.2,
+  "title": "How long can the king stay on top?",
+  "title_ja": "王様はいつまで塔の上にいられるか",
+  "tiktok_caption": "How long can the king stay on top?\n#physics #satisfying #simulation #fyp",
+  "x_post": "How long can the king stay on top?",
+  "asset_url": "https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/wreck_202612271.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/P7t0cfDZUTE",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-27T03:10:53+00:00",
   "type": "blackhole",
   "seed": 1202612271,
