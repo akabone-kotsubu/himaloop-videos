@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-27 07:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-27 12:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/27（日） Don't fall in - last ball wins
+
+- 種類: 育っていくブラックホールから逃げる生き残り戦（8 色） ／ 長さ: 25.7秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/blackhole_1202612271.mp4)**（blackhole_1202612271.mp4）
+- YouTube: https://www.youtube.com/shorts/3lviNoCuuBs
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Don't fall in - last ball wins
+#ballrace #blackhole #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Don't fall in - last ball wins
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every wall hit = +1... until it's full
 34 flames, 34 drops, 34 leaves. One survives
 ````
 
----
-
-## 11/30（月） 1 strong ball vs 6 weak ones - who digs through first?
-
-- 種類: 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） ／ 長さ: 24.0秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bricks2_3.mp4)**（bricks2_3.mp4）
-- YouTube: https://www.youtube.com/shorts/DN0a6PLDXYk
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-1 strong ball vs 6 weak ones - who digs through first?
-#brickbreaker #ballrace #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-1 strong ball vs 6 weak ones - who digs through first?
-````
-
-これより古い 21 件は `video/posts.json` に残っています。
+これより古い 22 件は `video/posts.json` に残っています。
