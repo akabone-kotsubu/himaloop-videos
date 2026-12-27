@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-27 10:49 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-27 11:52 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -14,7 +14,7 @@
 | 12/25 12:10 | [cannons](https://www.youtube.com/shorts/dR1o3DPt1Zw) | 34 秒 | 131 | 93 | 76 | 70 | 62 | 4 秒あたり（−9） |
 | 12/25 7:11 | [music](https://www.youtube.com/shorts/brmX5Wj0N6A) | 19 秒 | 178 | 141 | 120 | 105 | 93 | 2 秒あたり（−10） |
 | 12/24 23:11 | [escape](https://www.youtube.com/shorts/VBLhtxbJIDU) | 24 秒 | 122 | 98 | 71 | 60 | 52 | 4 秒あたり（−9） |
-| 12/24 12:10 | [fillwave](https://www.youtube.com/shorts/dByhpt1a6qI) | 32 秒 | 155 | 123 | 105 | 94 | 60 | 30 秒あたり（−16） |
+| 12/24 12:10 | [fillwave](https://www.youtube.com/shorts/dByhpt1a6qI) | 32 秒 | 156 | 123 | 105 | 95 | 60 | 30 秒あたり（−16） |
 | 12/24 7:14 | [battle](https://www.youtube.com/shorts/VWDHz_GMU9U) | 23 秒 | 125 | 98 | 67 | 56 | 38 | 21 秒あたり（−14） |
 | 12/23 23:28 | [colorwar](https://www.youtube.com/shorts/Zb-dFIJMa0s) | 27 秒 | 135 | 94 | 72 | 63 | 47 | 4 秒あたり（−15） |
 | 12/23 12:11 | [gear2](https://www.youtube.com/shorts/L2YrOAci4nI) | 24 秒 | 140 | 121 | 104 | 87 | 70 | 22 秒あたり（−6） |

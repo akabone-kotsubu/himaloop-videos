@@ -1,6 +1,6 @@
 # 動画の数字
 
-最終更新: 2026-12-27 10:49 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-27 11:52 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -12,19 +12,19 @@
 
 | 投稿日時 | 種類 | タイトル | YouTube 再生数 | 高評価 | コメント | 平均視聴率 | 平均視聴時間 | 共有 | 登録者 | TikTok 再生数 | X 表示回数 |
 |---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| 12/27 7:11 | glass | [1 cannon vs a wall of glass](https://www.youtube.com/shorts/_kZnk37Dyog) | 1,031 | 9 | 0 | — | — | — | — | — | — |
-| 12/26 23:10 | bridge | [Watch the load bar](https://www.youtube.com/shorts/9Tj8HJ9rB88) | 1,073 | 7 | 0 | — | — | — | — | — | — |
-| 12/26 12:10 | merge | [2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024](https://www.youtube.com/shorts/qr3a_c628VQ) | 1,103 | 8 | 0 | — | — | — | — | — | — |
-| 12/26 7:10 | bricks2 | [1 strong ball vs 6 weak ones - who digs through first?](https://www.youtube.com/shorts/m8h5mx9EjLw) | 1,225 | 6 | 0 | — | — | — | — | — | — |
-| 12/25 23:10 | multiply | [Every escape = 2 new balls](https://www.youtube.com/shorts/8mqRuVV9M6Y) | 6,452 | 123 | 1 | — | — | — | — | — | — |
+| 12/27 7:11 | glass | [1 cannon vs a wall of glass](https://www.youtube.com/shorts/_kZnk37Dyog) | 1,114 | 7 | 0 | — | — | — | — | — | — |
+| 12/26 23:10 | bridge | [Watch the load bar](https://www.youtube.com/shorts/9Tj8HJ9rB88) | 1,083 | 7 | 0 | — | — | — | — | — | — |
+| 12/26 12:10 | merge | [2 + 2 = 4, 4 + 4 = 8 ... all the way to 1024](https://www.youtube.com/shorts/qr3a_c628VQ) | 1,097 | 8 | 0 | — | — | — | — | — | — |
+| 12/26 7:10 | bricks2 | [1 strong ball vs 6 weak ones - who digs through first?](https://www.youtube.com/shorts/m8h5mx9EjLw) | 1,228 | 6 | 0 | — | — | — | — | — | — |
+| 12/25 23:10 | multiply | [Every escape = 2 new balls](https://www.youtube.com/shorts/8mqRuVV9M6Y) | 6,507 | 124 | 1 | — | — | — | — | — | — |
 | 12/25 12:10 | cannons | [3 cannons, 3 rules - who breaks the wall first?](https://www.youtube.com/shorts/dR1o3DPt1Zw) | 4,929 | 61 | 0 | 81% | 27.0秒 | 0 | +0 | — | — |
-| 12/25 7:11 | music | [Turkish March played by a bouncing ball](https://www.youtube.com/shorts/brmX5Wj0N6A) | 3,278 | 37 | 0 | 122% | 23.0秒 | 0 | +2 | — | — |
-| 12/24 23:11 | escape | [Escape or too big?](https://www.youtube.com/shorts/VBLhtxbJIDU) | 1,380 | 13 | 0 | 77% | 18.0秒 | 0 | +0 | — | — |
+| 12/25 7:11 | music | [Turkish March played by a bouncing ball](https://www.youtube.com/shorts/brmX5Wj0N6A) | 3,294 | 37 | 0 | 122% | 23.0秒 | 0 | +2 | — | — |
+| 12/24 23:11 | escape | [Escape or too big?](https://www.youtube.com/shorts/VBLhtxbJIDU) | 1,381 | 13 | 0 | 77% | 18.0秒 | 0 | +0 | — | — |
 | 12/24 12:10 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/dByhpt1a6qI) | 1,580 | 18 | 1 | 106% | 35.0秒 | 0 | +1 | — | 1 |
 | 12/24 7:14 | battle | [6 balls, 1 survivor - pick one](https://www.youtube.com/shorts/VWDHz_GMU9U) | 991 | 6 | 0 | 75% | 17.0秒 | 0 | +1 | — | — |
-| 12/23 23:28 | colorwar | [More balls or faster growth - which one wins?](https://www.youtube.com/shorts/Zb-dFIJMa0s) | 1,414 | 8 | 0 | 77% | 21.0秒 | 0 | +0 | — | — |
+| 12/23 23:28 | colorwar | [More balls or faster growth - which one wins?](https://www.youtube.com/shorts/Zb-dFIJMa0s) | 1,416 | 8 | 0 | 77% | 21.0秒 | 0 | +0 | — | — |
 | 12/23 12:11 | gear2 | [1 ball, 4 arms, 2,000 balls](https://www.youtube.com/shorts/L2YrOAci4nI) | 3,799 | 27 | 0 | 102% | 24.0秒 | 0 | +1 | — | — |
-| 12/23 7:10 | hammer | [1 ball, 2 pistons](https://www.youtube.com/shorts/IpYZaeLEa0s) | 1,337 | 6 | 0 | 62% | 17.0秒 | 1 | +1 | — | 1 |
+| 12/23 7:10 | hammer | [1 ball, 2 pistons](https://www.youtube.com/shorts/IpYZaeLEa0s) | 1,341 | 6 | 0 | 62% | 17.0秒 | 1 | +1 | — | 1 |
 | 12/22 23:10 | tug | [Down to the last row - can it come back?](https://www.youtube.com/shorts/jhjkG5ft80A) | 1,168 | 15 | 2 | 76% | 30.0秒 | 0 | +1 | — | — |
 | 12/22 12:11 | rps2 | [Fire, Water, Leaf - which one takes over?](https://www.youtube.com/shorts/4V1iMaZTbaM) | 2,248 | 44 | 6 | 80% | 31.0秒 | 0 | +1 | — | 1 |
 | 12/22 7:10 | weapon | [SPEAR vs DAGGER - who wins?](https://www.youtube.com/shorts/4HwJDtUmN4k) | 8,066 | 167 | 6 | 80% | 30.0秒 | 1 | +5 | — | 2 |
@@ -42,7 +42,7 @@
 | 12/16 7:10 | fillwave | [Every wall hit = +1... until it's full](https://www.youtube.com/shorts/ja5igM4dqg4) | 3,002 | 54 | 1 | 74% | 27.0秒 | 0 | +4 | — | 1 |
 | 12/15 23:10 | towers2 | [x3 every floor, +60 every second, or 1,000 from the start?](https://www.youtube.com/shorts/11VmvxxkiOE) | 21,806 | 399 | 6 | 93% | 32.0秒 | 1 | +12 | — | — |
 | 12/15 7:18 | gear2 | [1 ball, 6 arms, 3,000 balls](https://www.youtube.com/shorts/MTtOiW4CElU) | 2,492 | 28 | 0 | 92% | 23.0秒 | 0 | +1 | — | — |
-| 12/14 23:11 | arms | [1 ball, 4 spinning arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 12,659 | 203 | 2 | 90% | 25.0秒 | 1 | +20 | — | — |
+| 12/14 23:11 | arms | [1 ball, 4 spinning arms](https://www.youtube.com/shorts/k-6TlXTF5PQ) | 12,661 | 203 | 2 | 90% | 25.0秒 | 1 | +20 | — | — |
 | 12/14 7:10 | rps2 | [34 flames, 34 drops, 34 leaves. One survives](https://www.youtube.com/shorts/TpGaLVGWKLE) | 1,482 | 24 | 1 | 81% | 21.0秒 | 0 | +1 | — | 1 |
 | 12/13 23:11 | beams | [GREEN = x2, RED = gone](https://www.youtube.com/shorts/vU0h5aeJoX4) | 20,353 | 423 | 1 | 96% | 28.0秒 | 1 | +15 | — | 1 |
 | 12/13 7:12 | rays | [2048 light rays inside a mirror](https://www.youtube.com/shorts/tklVdR5Y5JE) | 1,787 | 17 | 0 | 48% | 16.0秒 | 0 | +1 | — | 4 |
@@ -103,32 +103,32 @@
 | beams | 緑の光線に触れると 2 倍、赤の光線に触れると消える | 2 | 10,904 | 90% |
 | gear2 | 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） | 4 | 8,059 | 101% |
 | towers | 条件の違う 3 つの塔。10 階を最初に壊すのは？ | 3 | 7,178 | 89% |
-| arms | 四隅のアームと壁に挟まれて潰されたボールが2個に増える | 2 | 6,707 | 124% |
-| multiply | 脱出するたびにボールが 2 個増える | 3 | 6,601 | 76% |
+| arms | 四隅のアームと壁に挟まれて潰されたボールが2個に増える | 2 | 6,708 | 124% |
+| multiply | 脱出するたびにボールが 2 個増える | 3 | 6,619 | 76% |
 | weapon | 武器を持ったボールの 1 対 1（当てるたびに強くなる） | 3 | 4,800 | 78% |
 | grow | バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） | 3 | 4,397 | 90% |
 | fillwave | 形を埋め尽くしたあと、色の波が走る | 3 | 4,366 | 94% |
 | cannons | 条件の違う 3 つの砲台。壁を最初に壊すのは？ | 4 | 4,330 | 86% |
 | blackhole | 育っていくブラックホールから逃げる生き残り戦（8 色） | 3 | 3,216 | 85% |
 | rings | 回転するリングのすき間から脱出 | 3 | 2,252 | 80% |
-| music | 曲に合わせて跳ねるボール（1 バウンド = 1 音） | 3 | 2,220 | 89% |
+| music | 曲に合わせて跳ねるボール（1 バウンド = 1 音） | 3 | 2,226 | 89% |
 | bins | 試作: 釘の板の下に、深さの違う 7 つの箱。最初にいっぱいになるのは？ | 1 | 1,902 | 83% |
 | rays | 鏡の中で倍々に増える光線 | 1 | 1,787 | 48% |
-| bricks2 | 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） | 3 | 1,644 | 87% |
+| bricks2 | 条件の違うブロック掘りレース（強い 1 個／2 個／弱い 6 個） | 3 | 1,645 | 87% |
 | rps2 | rps の別バージョン。炎・水・葉の 3 すくみ | 3 | 1,640 | 76% |
 | cam | 3 つのローラーと壁にはさまれたボールが 2 個に増える。回転はだんだん速くなる | 3 | 1,515 | 86% |
-| merge | 同じ数字のボールが触れるとまとまって倍になる（1024 まで） | 4 | 1,507 | 68% |
-| colorwar | 4 色の陣取り合戦 | 3 | 1,430 | 70% |
-| escape | 試作: 跳ねるたびに大きくなる玉が、大きくなりすぎる前にすき間から抜けられるか | 1 | 1,380 | 77% |
+| merge | 同じ数字のボールが触れるとまとまって倍になる（1024 まで） | 4 | 1,505 | 68% |
+| colorwar | 4 色の陣取り合戦 | 3 | 1,431 | 70% |
+| escape | 試作: 跳ねるたびに大きくなる玉が、大きくなりすぎる前にすき間から抜けられるか | 1 | 1,381 | 77% |
 | plinko | 600 個のボールを釘の板に落とす（山の形ができる） | 1 | 1,359 | 58% |
 | battle | HP 制のボールバトル（最後の 1 個が勝ち） | 3 | 1,346 | 76% |
 | bricks | ブロックを掘り進むレース（4 色） | 2 | 1,337 | 63% |
-| glass | 右の砲台がガラスを撃つ。当たったボールは消えてガラスが欠け、外れてくぼみに落ちたボールは倍率ぶん増えて撃ち直される | 3 | 1,192 | 66% |
+| glass | 右の砲台がガラスを撃つ。当たったボールは消えてガラスが欠け、外れてくぼみに落ちたボールは倍率ぶん増えて撃ち直される | 3 | 1,220 | 66% |
 | tug | 試作: 綱引き。速さが倍々になる砲台と、門が多い砲台が、陣地を押し合う | 1 | 1,168 | 76% |
 | bomb | 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） | 3 | 1,145 | 81% |
 | freeze | 試作: 3 秒で輪のすき間から出られなかった玉は、その場で固まる。何個目で出られるか | 1 | 1,113 | 74% |
-| bridge | 試作: 吊り橋に玉を 1 個ずつ落とす。何個目で切れるか | 1 | 1,073 | — |
-| hammer | 左右のピストンと壁にはさまれたボールが 2 個に増える | 3 | 1,026 | 66% |
+| bridge | 試作: 吊り橋に玉を 1 個ずつ落とす。何個目で切れるか | 1 | 1,083 | — |
+| hammer | 左右のピストンと壁にはさまれたボールが 2 個に増える | 3 | 1,028 | 66% |
 | walls | 王冠を目指して壁で邪魔し合う盤上ゲーム | 2 | 690 | 86% |
 
 本数が少ないうちは、1 本の当たり外れで平均が大きく動きます。各種類 3 本以上たまってから比べてください。
@@ -141,9 +141,9 @@
 
 | 時間帯 | 本数 | 1 本あたりの再生数 | まん中の値 | 平均視聴率 |
 |---|---:|---:|---:|---:|
-| 朝（7:10 ごろ） | 42 | 3,362 | 1,598 | 81% |
-| 昼（12:10 ごろ） | 5 | 2,732 | 2,248 | 92% |
-| 夜（23:10 ごろ） | 34 | 6,364 | 1,894 | 84% |
+| 朝（7:10 ごろ） | 42 | 3,364 | 1,598 | 81% |
+| 昼（12:10 ごろ） | 5 | 2,731 | 2,248 | 92% |
+| 夜（23:10 ごろ） | 34 | 6,366 | 1,894 | 84% |
 
 ## 新しいコメント（YouTube）
 
