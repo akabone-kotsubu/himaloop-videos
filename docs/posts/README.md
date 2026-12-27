@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-27 23:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-28 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/28（月） 4 balls, 1 crown, and a lot of walls
+
+- 種類: 王冠を目指して壁で邪魔し合う盤上ゲーム ／ 長さ: 39.8秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/walls_202612280.mp4)**（walls_202612280.mp4）
+- YouTube: https://www.youtube.com/shorts/PUiPaz8fb3s
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+4 balls, 1 crown, and a lot of walls
+#boardgame #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+4 balls, 1 crown, and a lot of walls
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Every wall hit = +1... until it's full
 Every wall hit = +1... until it's full
 ````
 
----
-
-## 12/1（火） 600 balls, 12 rows of pegs
-
-- 種類: 600 個のボールを釘の板に落とす（山の形ができる） ／ 長さ: 35.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/plinko_1.mp4)**（plinko_1.mp4）
-- YouTube: https://www.youtube.com/shorts/GHFa9OyFf98
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-600 balls, 12 rows of pegs
-#plinko #galtonboard #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-600 balls, 12 rows of pegs
-````
-
-これより古い 23 件は `video/posts.json` に残っています。
+これより古い 24 件は `video/posts.json` に残っています。
