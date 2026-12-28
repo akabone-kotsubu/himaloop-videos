@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-28 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-29 07:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/29（火） Light rays double every round
+
+- 種類: 鏡の中で倍々に増える光線 ／ 長さ: 34.1秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/rays_202612290.mp4)**（rays_202612290.mp4）
+- YouTube: https://www.youtube.com/shorts/kZA8Yc8hFOg
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Light rays double every round
+#lightrays #oddlysatisfying #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Light rays double every round
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ In the Hall of the Mountain King but the ball keeps growing
 3 towers, 3 rules - who breaks floor 10 first?
 ````
 
----
-
-## 12/2（水） 1 ball, 4 arms, 2,000 balls
-
-- 種類: 歯車の別バージョン（アーム 4 本。挟まれて潰されると 2 個に増える） ／ 長さ: 27.7秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear2_202612021.mp4)**（gear2_202612021.mp4）
-- YouTube: https://www.youtube.com/shorts/lWpnMYKqyRQ
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-1 ball, 4 arms, 2,000 balls
-#ballsimulation #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-1 ball, 4 arms, 2,000 balls
-````
-
-これより古い 26 件は `video/posts.json` に残っています。
+これより古い 27 件は `video/posts.json` に残っています。
