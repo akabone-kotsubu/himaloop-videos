@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-28T03:10:52+00:00",
+  "type": "towers",
+  "seed": 1202612280,
+  "label_ja": "条件の違う 3 つの塔。10 階を最初に壊すのは？",
+  "file": "towers_1202612280.mp4",
+  "duration": 40.1,
+  "title": "3 towers, 3 rules - who breaks floor 10 first?",
+  "title_ja": "3つの塔、10階を最初に壊すのは？",
+  "tiktok_caption": "3 towers, 3 rules - who breaks floor 10 first?\n#simulation #satisfying #fyp",
+  "x_post": "3 towers, 3 rules - who breaks floor 10 first?",
+  "asset_url": "https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/towers_1202612280.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/313rpi7iTTg",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-27T22:10:50+00:00",
   "type": "walls",
   "seed": 202612280,

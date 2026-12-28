@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-28 07:10 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-28 12:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/28（月） 3 towers, 3 rules - who breaks floor 10 first?
+
+- 種類: 条件の違う 3 つの塔。10 階を最初に壊すのは？ ／ 長さ: 40.1秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/towers_1202612280.mp4)**（towers_1202612280.mp4）
+- YouTube: https://www.youtube.com/shorts/313rpi7iTTg
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+3 towers, 3 rules - who breaks floor 10 first?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+3 towers, 3 rules - who breaks floor 10 first?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Can 1 ball reach 300 before the red beam gets it?
 Can 1 ball reach 300 before the red beam gets it?
 ````
 
----
-
-## 12/1（火） Every wall hit = +1... until it's full
-
-- 種類: 形を埋め尽くしたあと、色の波が走る ／ 長さ: 26.7秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/fillwave_2.mp4)**（fillwave_2.mp4）
-- YouTube: https://www.youtube.com/shorts/0Wo8tX1ZqA0
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Every wall hit = +1... until it's full
-#ballsimulation #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Every wall hit = +1... until it's full
-````
-
-これより古い 24 件は `video/posts.json` に残っています。
+これより古い 25 件は `video/posts.json` に残っています。
