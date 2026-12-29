@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-29 07:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-29 12:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/29（火） Squeezed = x2
+
+- 種類: 歯車の2本のアームに挟まれて潰されたボールが2個に増える ／ 長さ: 27.4秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear_1202612290.mp4)**（gear_1202612290.mp4）
+- YouTube: https://www.youtube.com/shorts/v5SXF9vvoWk
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Squeezed = x2
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Squeezed = x2
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ In the Hall of the Mountain King but the ball keeps growing
 In the Hall of the Mountain King but the ball keeps growing
 ````
 
----
-
-## 12/3（木） 3 towers, 3 rules - who breaks floor 10 first?
-
-- 種類: 3 つの塔の別バージョン（階ごとに 2 倍／毎秒増える／増えない） ／ 長さ: 38.5秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/towers2_202612030.mp4)**（towers2_202612030.mp4）
-- YouTube: https://www.youtube.com/shorts/m4FF0svVFic
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-3 towers, 3 rules - who breaks floor 10 first?
-#simulation #satisfying #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-3 towers, 3 rules - who breaks floor 10 first?
-````
-
-これより古い 27 件は `video/posts.json` に残っています。
+これより古い 28 件は `video/posts.json` に残っています。
