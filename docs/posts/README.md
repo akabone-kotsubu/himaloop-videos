@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-29 12:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-29 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/29（火） One beam doubles, one beam deletes
+
+- 種類: 緑の光線に触れると 2 倍、赤の光線に触れると消える ／ 長さ: 29.4秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/beams_202612292.mp4)**（beams_202612292.mp4）
+- YouTube: https://www.youtube.com/shorts/IRtRSSc59AU
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+One beam doubles, one beam deletes
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+One beam doubles, one beam deletes
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ One cannon that keeps doubling, or a whole row from the start?
 One cannon that keeps doubling, or a whole row from the start?
 ````
 
----
-
-## 12/3（木） In the Hall of the Mountain King but the ball keeps growing
-
-- 種類: バウンドするたびに大きくなるボール（当たるたびに曲が進む） ／ 長さ: 29.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/grow_202612031.mp4)**（grow_202612031.mp4）
-- YouTube: https://www.youtube.com/shorts/ccWhiWbVAOQ
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-In the Hall of the Mountain King but the ball keeps growing
-#bouncingball #oddlysatisfying #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-In the Hall of the Mountain King but the ball keeps growing
-````
-
-これより古い 28 件は `video/posts.json` に残っています。
+これより古い 29 件は `video/posts.json` に残っています。
