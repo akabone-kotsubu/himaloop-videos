@@ -20,7 +20,7 @@
   ここでは乱数を引かない（引くと、玉の動きまで変わってしまうため）。
 """
 
-from datetime import date
+from datetime import date, timedelta
 
 
 def cycle_of(seed, kind=None):
@@ -87,6 +87,112 @@ def swapped_cycle(kind, day, idx, base):
         if all((c - other) % count for count, near in SWAP_NEAR for other in before[:near] + after[:near]):
             return c
     return base + 1
+
+
+def turn_of(seed, kind):
+    """その型が出る回を、出る順に通して数えた番号。日替わりのシード（年月日 + 枠）でなければ、シードそのもの。
+
+    自分の番・型の入れ替え（next_post.SWAPS）で入った番・昼の枠を、時刻の順に 1 つずつ数える。数え始めは
+    next_post.ROTATION_START の日（それより前の日は、さかのぼって負の数）。続けて出る 2 本は必ず 1 つ違うので、
+    一覧が 2 個以上あれば、同じ物が続かない。題名を選ぶのに使う（registry.py の "title_by": "turn"）。
+    cycle_of との違い: 周の番号は、同じ型が同じ周に 2 回出ると同じになる（2026-12-30 の colorwar → multiply は、
+    昼の枠どうしが 2 日おきに同じ周に入る）。こちらは出た回数なので、入れ替えがいくつあっても重ならない。
+    長さの合うシードを探して先へ進んだ回も、同じ日のうちは同じ番号。"""
+    import next_post
+    seed = int(seed)
+    noon = seed >= next_post.NOON_SEED
+    d, idx = divmod(seed - next_post.NOON_SEED if noon else seed, 10)
+    try:
+        day = date(d // 10000, d // 100 % 100, d % 100)
+    except ValueError:
+        return seed
+    per_day = len(next_post.POST_TIMES)
+
+    def slots(dd):
+        """その日に kind が出る枠の時刻（0 時からの分）の一覧。"""
+        out = [next_post.slot_minutes(i) for i in range(per_day)
+               if next_post.swapped(next_post.base_kind(dd, i), dd) == kind]
+        if next_post.noon_on(dd) and next_post.swapped(next_post.base_kind(dd, next_post.NOON), dd) == kind:
+            out.append(next_post.slot_minutes(next_post.NOON))
+        return out
+
+    if noon:
+        here = next_post.slot_minutes(next_post.NOON)
+    else:
+        mains = [i for i in range(per_day) if next_post.swapped(next_post.base_kind(day, i), day) == kind]
+        here = next_post.slot_minutes(idx if idx in mains else mains[0] if mains else min(idx, per_day - 1))
+    start = next_post.ROTATION_START[0]
+    count = sum(m < here for m in slots(day))
+    if day >= start:
+        for k in range((day - start).days):
+            count += len(slots(start + timedelta(days=k)))
+        return count
+    count -= len(slots(day))
+    for k in range(1, (start - day).days):
+        count -= len(slots(day + timedelta(days=k)))
+    return count
+
+
+def near_own_seeds(rng, kind):
+    """rng のシードが、型の入れ替え（next_post.SWAPS）で kind が入った枠（本線でも昼でも）の回なら、
+    その前とその後にいちばん近い「kind の自分の番の回」のシードを返す（[前, 後]。ないほうは入らない）。
+    入れ替えで入った回でなければ、空の一覧。手で付けた小さいシードも、空の一覧。
+
+    曲のように「組の番号」でなく乱数で中身を選ぶ型が、入れ替えで入った回だけ、前後の自分の番の回と
+    同じ中身にならないようにするのに使う（2026-12-30 の hammer → music。sims_course.run_music）。
+    自分の番の回の中身は変えない。"""
+    import next_post
+    seed = getattr(rng, "seed_value", None)
+    if seed is None:
+        return []
+    seed = int(seed)
+    noon = seed >= next_post.NOON_SEED
+    d, _idx = divmod(seed - next_post.NOON_SEED if noon else seed, 10)
+    try:
+        day = date(d // 10000, d // 100 % 100, d % 100)
+    except ValueError:
+        return []
+    if noon:
+        idx = next_post.NOON
+        if not next_post.noon_on(day) or next_post.noon_pick(day)[0] != kind or next_post.base_kind(day, idx) == kind:
+            return []
+    else:
+        idx = next_post.swapped_in(kind, day)
+        if idx is None:
+            return []
+    here = (day, next_post.slot_minutes(idx))
+    before, after = None, None
+    for dd, i, s, _sw in next_post.appearances(kind, day):
+        if next_post.base_kind(dd, i) != kind:
+            continue                                 # 入れ替えで入った回どうしは比べない
+        when = (dd, next_post.slot_minutes(i))
+        if when < here:
+            before = s
+        elif when > here and after is None:
+            after = s
+    return [s for s in (before, after) if s is not None]
+
+
+# 型の入れ替え（next_post.SWAPS）でほかの型の番にも出る型のうち、組を「回の番号」で選ぶ型（variants.pick に kind= を付けた型）。
+# ここにない型は、入れ替えで入った回だけ、型の側で前後の回と変える（beams の色 = pick_swapped、music の曲 = sims_course.pick_song）。
+# 分けている理由: 回の番号は、昼の枠どうしが同じ周に入ると同じになる（swapped_cycle が見るのは本線の枠だけ）。
+# bomb → gear は 3.5 日離れていて重ならないが、2 日おきに出る組（colorwar → multiply など）は重なる
+SWAP_BY_CYCLE = ("gear",)
+
+
+def pick_swapped(rng, options, shift, kind):
+    """pick と同じ。ただし、型の入れ替えで kind がほかの型の番に入った回（本線でも昼でも）は、
+    その前とその後の「自分の番」の回と別の物を選ぶ。自分の番の回と、手で付けたシードの回は、pick とまったく同じ。
+
+    入れ替えで入った回が続くとき（間に自分の番がない。battle → beams の 1/17 昼と 1/25 朝）は、
+    出た回数（turn_of）の順に、残りの物を 1 つずつ使う。一覧が 4 個以上あれば、続けて同じ物にならない。"""
+    plain = (index(rng) + shift) % len(options)
+    near = near_own_seeds(rng, kind)
+    if not near:
+        return options[plain]
+    used = {(cycle_of(s) + shift) % len(options) for s in near}
+    free = [i for i in range(len(options)) if i not in used] or [plain]
+    return options[free[turn_of(rng.seed_value, kind) % len(free)]]
 
 
 def index(rng, kind=None):

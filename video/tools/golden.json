@@ -1,35 +1,39 @@
 {
+ "arms 1202701070": [
+  27.18,
+  "seed 1202701070: 1 -> 320 balls"
+ ],
  "arms 202612301": [
   26.17,
   "seed 202612301: 1 -> 320 balls"
  ],
- "beams 202612291": [
-  35.17,
-  "seed 202612291: 1 -> 300 balls"
+ "beams 1202701060": [
+  26.37,
+  "seed 1202701060: 1 -> 300 balls"
  ],
- "blackhole 1202612270": [
-  25.73,
-  "seed 1202612271: ORANGE wins"
+ "bins 202701031": [
+  28.73,
+  "seed 202701032: RED (8) fills first at 25.9s, ball #182; next: CYAN 34/36"
  ],
- "bricks 202612281": [
-  23.45,
-  "seed 202612281: BLUE wins"
+ "blackhole 202701040": [
+  27.07,
+  "seed 202701040: RED wins"
  ],
- "bricks2 202612260": [
-  17.42,
-  "seed 202612260: GREEN (2 balls, 3 damage) wins"
+ "bricks 1202701050": [
+  22.42,
+  "seed 1202701050: RED wins"
  ],
- "bridge 202612261": [
-  28.38,
-  "seed 202612261: bridge broke at ball #57 (joint 0)"
+ "bridge 1202701030": [
+  28.3,
+  "seed 1202701030: bridge broke at ball #57 (joint 7)"
  ],
- "cannons 1202612250": [
-  33.68,
-  "seed 1202612250: RED (x2 speed / 5s) wins at 30.5s; wall 1000, 2 shots/s per cannon"
+ "cam 202701061": [
+  25.88,
+  "seed 202701063: 1 -> 320 balls"
  ],
- "colorwar 1202612310": [
-  27.22,
-  "seed 1202612310: BLUE (2 balls, +1 every 3s) wins with 26%"
+ "cannons 202701020": [
+  42.3,
+  "seed 202701020: PINK (x2 speed / 6s) wins at 39.2s; wall 4000, 5 shots/s per cannon"
  ],
  "escape 1202701010": [
   29.35,
@@ -39,60 +43,56 @@
   26.3,
   "seed 202701010: heart: 1 -> 706 balls, then the wave"
  ],
- "gear 1202612290": [
+ "freeze 202701051": [
+  32.07,
+  "seed 202701052: ball #9 escapes (8 frozen)"
+ ],
+ "gear 202701021": [
   27.4,
-  "seed 1202612290: 1 -> 1120 balls (1119 squeezes)"
+  "seed 202701021: 1 -> 1125 balls (1124 squeezes)"
+ ],
+ "gear 202701060": [
+  27.67,
+  "seed 202701060: 1 -> 1209 balls (1208 squeezes)"
  ],
  "gear2 202612310": [
   25.17,
   "seed 202612310: 1 -> 2137 balls (2136 squeezes)"
  ],
- "glass 202612270": [
-  39.45,
-  "seed 202612270: glass broke at 36.6s after 190 hits, 443 shots"
- ],
  "grow 202701011": [
   30.92,
   "seed 202701011: 58 bounces"
  ],
- "merge 1202612260": [
-  34.7,
-  "seed 1202612260: 343 balls dropped, reached 1024"
+ "merge 202701030": [
+  31.9,
+  "seed 202701030: 310 balls dropped, reached 1024"
  ],
- "multiply 202612251": [
-  34.45,
-  "seed 202612251: 1 -> 220 balls, then every ball bursts into 3"
+ "multiply 1202612310": [
+  29.35,
+  "seed 1202612310: 1 -> 220 balls, then every ball bursts into 3"
  ],
- "music 202612250": [
-  18.8,
-  "seed 202612250: 76 notes"
+ "multiply 1202701020": [
+  35.88,
+  "seed 1202701020: 1 -> 220 balls, then every ball bursts into 3"
  ],
- "rays 202612290": [
-  34.07,
-  "seed 202612290: 1 -> 2048 rays"
+ "rings 202701041": [
+  29.13,
+  "seed 202701041: escaped in 27.1s"
  ],
- "rps2 202612300": [
-  32.62,
-  "seed 202612303: LEAF wins (102 of 102)"
- ],
- "towers 1202612280": [
-  40.12,
-  "seed 1202612280: PINK (5 x3 per floor) wins at 37.0s; 20 x2 per floor, 5 x3 per floor, 300 +300 p"
+ "towers 202701050": [
+  46.72,
+  "seed 202701050: CORAL (4 x3 per floor) wins at 42.7s; 15 x2 per floor, 4 x3 per floor, 200 +200 "
  ],
  "towers2 202612311": [
   34.15,
   "seed 202612311: AQUA (2,000 never grows) wins at 31.1s; 120 +120 per second, 2,000 never grows, "
  ],
- "walls 202612280": [
-  39.77,
-  "seed 202612280: GREEN wins after 106 turns, 16 walls, 2 close blocks"
+ "weapon 202701070": [
+  41.95,
+  "seed 202701070: SPEAR vs DAGGER: DAGGER wins"
  ],
- "weapon 1202612300": [
-  29.55,
-  "seed 1202612300: SPEAR vs SWORD: SPEAR wins"
- ],
- "wreck 202612271": [
-  22.2,
-  "seed 202612271: king down at hit #7"
+ "wreck 1202701040": [
+  22.27,
+  "seed 1202701042: king down at hit #7"
  ]
 }

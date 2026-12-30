@@ -104,16 +104,29 @@ def test_noon_placement():
 
 
 def test_noon_far_from_main():
-    """昼に出る型は、本線ではその日の前後 3 日に出ない（順番が 16 個以上あるとき）。"""
+    """昼に出る型は、本線ではその日の前後 3 日に出ない（順番が 16 個以上あるとき。型の入れ替えを当てる前の型で数える）。
+    入れ替えで同じ型が 2 つの番に出ても、同じ型は 2 日より近くに並ばない。"""
     np_.NOON_START, np_.NOON_END = D, None
     if len(np_.ROTATION) < 16:
         return
+    # 昼の枠の式そのもの（入れ替えの前の型）。入れ替え（SWAPS）で同じ型を 2 つの番に出すと、この 3 日は守れないことがある
+    # （2026-12-30 の battle → beams は 2.5 日。持ち主に間を見せて決めた）。そちらは、下の「2 日」で見る
     for k in range(3 * len(np_.ROTATION)):
         day = D + timedelta(days=k)
-        kind, _seed = np_.noon_pick(day)
-        near = {np_.rotation_pick(day + timedelta(days=j), idx)[0] for j in range(-3, 4) for idx in (0, 1)}
+        kind = np_.base_kind(day, np_.NOON)
+        near = {np_.base_kind(day + timedelta(days=j), idx) for j in range(-3, 4) for idx in (0, 1)}
         if kind in near:
             raise AssertionError(f"{day} の昼の型 {kind} が、本線の前後 3 日にある")
+    # 入れ替えを当てたあとの型で: 同じ型が 2 日（48 時間）より近くに並ばない。昼の枠がない間・ある間・やめたあとを通して見る
+    for end in (None, D + timedelta(days=75)):
+        np_.NOON_END = end
+        last = {}
+        for name, _seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(D - timedelta(days=40), 8, 0)):
+            when = day.toordinal() * 1440 + np_.slot_minutes(idx)
+            if name in last and when - last[name][0] < 2 * 1440:
+                raise AssertionError(f"{name}: {last[name][1]} と {day} が 2 日より近い")
+            last[name] = (when, day)
+    np_.NOON_END = None
     # 昼にも、全部の型が回ってくる
     # （型の入れ替え next_post.SWAPS があるときは、入れ替えたあとの名前で数える）
     last = D + timedelta(days=4 * len(np_.ROTATION))
@@ -166,6 +179,23 @@ def test_swap():
             # 型の名前を渡さなければ、周の番号は今までどおり（ほかの型の組は変わらない）
             check("1/6 朝の周（名前なし）", variants.cycle_of(202701060), variants.cycle_of(202701021))
             check("1/6 夜の cam の周", variants.cycle_of(202701061, "cam"), variants.cycle_of(202701061))
+        # いまの決まり（2026-12-30）: 12/23・12/24 の回はそのまま（もう出た回）。12/31 昼から multiply、1/8 朝から music、1/9 朝から beams。
+        # 代わりの型の、自分の番の回（1/2 昼・1/10 朝・1/14 夜）は、型もシードもそのまま
+        if (old_, new_) == ("colorwar", "multiply"):
+            check("12/23 夜", np_.rotation_pick(np_.date(2026, 12, 23), 1), ("colorwar", 202612231))
+            check("12/31 昼", np_.noon_pick(np_.date(2026, 12, 31)), ("multiply", 1202612310))
+            check("1/2 昼", np_.noon_pick(np_.date(2027, 1, 2)), ("multiply", 1202701020))
+            check("1/8 夜", np_.rotation_pick(np_.date(2027, 1, 8), 1), ("multiply", 202701081))
+        if (old_, new_) == ("hammer", "music"):
+            check("12/23 朝", np_.rotation_pick(np_.date(2026, 12, 23), 0), ("hammer", 202612230))
+            check("1/8 朝", np_.rotation_pick(np_.date(2027, 1, 8), 0), ("music", 202701080))
+            check("1/10 朝", np_.rotation_pick(np_.date(2027, 1, 10), 0), ("music", 202701100))
+            check("1/16 昼", np_.noon_pick(np_.date(2027, 1, 16)), ("music", 1202701160))
+        if (old_, new_) == ("battle", "beams"):
+            check("12/24 朝", np_.rotation_pick(np_.date(2026, 12, 24), 0), ("battle", 202612240))
+            check("1/9 朝", np_.rotation_pick(np_.date(2027, 1, 9), 0), ("beams", 202701090))
+            check("1/14 夜", np_.rotation_pick(np_.date(2027, 1, 14), 1), ("beams", 202701141))
+            check("1/17 昼", np_.noon_pick(np_.date(2027, 1, 17)), ("beams", 1202701170))
 
 
 def test_variants_differ():
@@ -180,7 +210,12 @@ def test_variants_differ():
         last, swapped_in = {}, 0
         # 昼の枠が始まる 40 日前から
         for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(D - timedelta(days=40), 8, 0)):
-            cyc = variants.cycle_of(seed, name)
+            # 入れ替えで 2 つの番に出る型のうち、回の番号で組を選ばない型（variants.SWAP_BY_CYCLE にない型。multiply・music・beams）は、
+            # 入れ替えで入った回を飛ばして、自分の番の回どうしを比べる（入れ替えで入った回は test_swapped_picks と test_songs_differ で見る）
+            by_cycle = name in variants.SWAP_BY_CYCLE
+            if not by_cycle and np_.base_kind(day, idx) != name and name in np_.ROTATION:
+                continue
+            cyc = variants.cycle_of(seed, name if by_cycle else None)
             if name in last:
                 was, when = last[name]
                 for count in (3, 4, 5):
@@ -203,10 +238,34 @@ def test_variants_differ():
 
 
 def test_titles_differ():
-    """題名を回の番号で選ぶ型（registry.COPY の "title_by": "cycle"。いまは gear）は、続けて出る 2 本が同じ題名にならない。"""
+    """題名を回の番号で選ぶ型（registry.COPY の "title_by": "cycle"。いまは gear）と、出た回数で選ぶ型
+    （"title_by": "turn"。いまは multiply・beams）は、続けて出る 2 本が同じ題名にならない。"""
     import registry
     np_.NOON_START = D
-    kinds = {k for k, c in registry.COPY.items() if c.get("title_by") == "cycle"} & set(np_.ROTATION)
+    # 出た回数は、出る順に 1 つずつ増える（昼の枠・入れ替えで入った回も通して）。先へ進めたシードでも同じ番号
+    for kind in sorted(k for k, c in registry.COPY.items() if c.get("title_by") == "turn"):
+        np_.NOON_END = None
+        was = None
+        for name, seed, day, idx in np_.upcoming_slots(4 * len(np_.ROTATION), at(D - timedelta(days=20), 8, 0)):
+            if name != kind:
+                continue
+            turn = variants.turn_of(seed, kind)
+            check(f"{day} {kind}: 先のシードの回数", variants.turn_of(seed + 2, kind), turn)
+            if was is not None:
+                check(f"{day} {kind}: 出た回数", turn, was + 1)
+            was = turn
+        check(f"{kind}: 手で付けたシード", variants.turn_of(7, kind), 7)
+    # 数え始めの日（ROTATION_START）をまたいでも、1 つずつ増える
+    for kind in sorted(k for k, c in registry.COPY.items() if c.get("title_by") == "turn"):
+        was = None
+        first = np_.ROTATION_START[0] - timedelta(days=40)
+        for name, seed, day, idx in np_.upcoming_slots(5 * len(np_.ROTATION), at(first, 8, 0)):
+            if name == kind:
+                turn = variants.turn_of(seed, kind)
+                if was is not None:
+                    check(f"{day} {kind}: 出た回数（数え始めの前後）", turn, was + 1)
+                was = turn
+    kinds = {k for k, c in registry.COPY.items() if c.get("title_by") in ("cycle", "turn")} & set(np_.ROTATION)
     for end in (None, D + timedelta(days=75)):       # 昼の枠がない間・ある間・やめたあとを通して見る
         np_.NOON_END = end
         last, seen = {}, 0
@@ -225,11 +284,70 @@ def test_titles_differ():
     np_.NOON_END = None
     # 題名をシードで選ぶ型は、今までどおり（シードを題名の数で割った余り）
     for name in ("towers2", "weapon"):
-        if name in registry.COPY and registry.COPY[name].get("title_by") != "cycle":
+        if name in registry.COPY and not registry.COPY[name].get("title_by"):
             check(f"{name} の題名の番号", registry.title_index(name, 202701061), 202701061 % len(registry.COPY[name]["en"]))
     # 手で付けた小さいシードは、どちらの選び方でも同じ番号
     for name in kinds:
         check(f"{name} の題名の番号（小さいシード）", registry.title_index(name, 2), 2 % len(registry.COPY[name]["en"]))
+
+
+def test_swapped_picks():
+    """型の入れ替えでほかの型の番に入った回の組（variants.pick_swapped。いまは beams の色）は、前後の回と別になる。自分の番の回は、pick と同じ。"""
+    import engine
+    kinds = sorted({new for _old, new, _start in np_.SWAPS if new in np_.ROTATION} - set(variants.SWAP_BY_CYCLE))
+    check("手で付けたシード", variants.pick_swapped(engine.Rng(7), list(range(5)), 4, "beams"), (7 + 4) % 5)
+    for kind in kinds:
+        first = max(start for _old, new, start in np_.SWAPS if new == kind) - timedelta(days=20)
+        for noon_start in (first, D):                # 昼の枠がある間・ない間
+            np_.NOON_START, np_.NOON_END = noon_start, None
+            for count, shift in ((4, 0), (5, 4)):
+                was, moved = None, 0
+                for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(first, 8, 0)):
+                    if name != kind:
+                        continue
+                    got = variants.pick_swapped(engine.Rng(seed), list(range(count)), shift, kind)
+                    check(f"{day} {kind}: 先のシードの組", variants.pick_swapped(engine.Rng(seed + 2), list(range(count)), shift, kind), got)
+                    own = np_.base_kind(day, idx) == kind
+                    if own:
+                        check(f"{day} {kind}: 自分の番の組", got, variants.pick(engine.Rng(seed), list(range(count)), shift))
+                    else:
+                        moved += 1
+                    if was is not None and not (own and was[1]) and got == was[0]:
+                        raise AssertionError(f"{kind}: {was[2]} と {day} が同じ組になる（組が {count} 個のとき）")
+                    was = (got, own, day)
+                if not moved:
+                    raise AssertionError(f"入れ替えで入った {kind} の回が、試せていない")
+    np_.NOON_START, np_.NOON_END = D, None
+
+
+def test_songs_differ():
+    """music が型の入れ替え（SWAPS）でほかの型の番に入った回は、前後の music の回と別の曲になる。自分の番の回の曲は、今までどおり。"""
+    import engine
+    import melodies
+    import sims_course
+    check("手で付けたシード", variants.near_own_seeds(engine.Rng(3), "music"), [])
+    check("手で付けたシードの曲", sims_course.pick_song(engine.Rng(3))["title"], engine.Rng(3).choice(melodies.ALL)["title"])
+    if not any(new == "music" for _old, new, _start in np_.SWAPS) or "music" not in np_.ROTATION:
+        return
+    first = max(start for _old, new, start in np_.SWAPS if new == "music") - timedelta(days=20)
+    for noon_start in (first, D):                    # 昼の枠がある間・ない間
+        np_.NOON_START, np_.NOON_END = noon_start, None
+        was, moved = None, 0
+        for name, seed, day, idx in np_.upcoming_slots(3 * 8 * len(np_.ROTATION), at(first, 8, 0)):
+            if name != "music":
+                continue
+            song = sims_course.pick_song(engine.Rng(seed))["title"]
+            own = np_.base_kind(day, idx) == "music"
+            if own:
+                check(f"{day} 自分の番の曲", song, engine.Rng(seed).choice(melodies.ALL)["title"])
+            else:
+                moved += 1
+            if was is not None and not (own and was[1]) and song == was[0]:
+                raise AssertionError(f"music: {was[2]} と {day} が同じ曲になる（{song}）")
+            was = (song, own, day)
+        if not moved:
+            raise AssertionError("入れ替えで入った music の回が、試せていない")
+    np_.NOON_START, np_.NOON_END = D, None
 
 
 def test_due():
@@ -274,7 +392,7 @@ def main():
     np_.read_queue = lambda: ([], [])            # 予約リストの中身に左右されないように（本線の式だけを見る）
     try:
         for fn in (test_main_unchanged, test_noon_placement, test_noon_far_from_main, test_variants_differ, test_swap,
-                   test_titles_differ, test_due):
+                   test_titles_differ, test_swapped_picks, test_songs_differ, test_due):
             fn()
             print(f"ok   {fn.__name__}: {fn.__doc__.strip()}")
     except AssertionError as e:

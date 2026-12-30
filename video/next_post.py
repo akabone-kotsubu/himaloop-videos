@@ -52,8 +52,19 @@ ROTATION_CYCLE = 59197
 #     bomb の番に入った本線の回は、前後の gear の回と別の組を自動で選ぶ（variants.swapped_cycle）。
 #   新しい型が、順番にもともと入っている型のとき（今回の gear）は、その型の variants.pick に kind="型の名前" を付ける
 #   （付けないと、自分の番の回と同じ組になる）。確かめ方: python video/tools/test_slots.py と upcoming.py の「周」
+#   colorwar → multiply、hammer → music、battle → beams: 3 つとも、3 回目の見きわめで外すと決まった
+#     （持ち主の返事、2026-12-27「3つ外す」。colorwar 1,563／1,314／1,414、battle 1,545／1,501／991、
+#     hammer 1,670／72＝配られなかった回／1,337）。代わりの型は、案を見せて決めた（2026-12-30「進める」）。
+#     最初は multiply 12/31 昼、music 1/8 朝、beams 1/9 朝。どれも、自分の番の回と 2 日以上あく。
+#     続けて同じ題名・同じ曲にならないよう、multiply と beams の題名は「その型が出た回数」で選び
+#     （registry.py の "title_by": "turn"・variants.turn_of）、music は入れ替えで入った回だけ、
+#     前後の自分の番の回と別の曲を選ぶ（sims_course.pick_song・variants.near_own_seeds）。動画の中身は、どの型も変えていない。
+#     hammer の番は、新しい型が合格したら、そちらに替える
 SWAPS = [("walls", "walls2", date(2026, 12, 29)),
-         ("bomb", "gear", date(2026, 12, 29))]
+         ("bomb", "gear", date(2026, 12, 29)),
+         ("colorwar", "multiply", date(2026, 12, 31)),
+         ("hammer", "music", date(2026, 12, 31)),
+         ("battle", "beams", date(2026, 12, 31))]
 
 
 def swapped(kind, day):

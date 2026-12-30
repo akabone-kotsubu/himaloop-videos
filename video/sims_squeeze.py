@@ -119,7 +119,8 @@ def _open_pick(v, rng, mech, cap, br, look_shift, name):
     return best[1]
 
 
-def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0, open_name=None, _try=None):
+def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0, open_name=None, _try=None,
+         look_kind=None):
     # 出だしの見直し（engine.new_open）。前の形は、玉 1 個が 5 秒たっても 4 個で、箱がほとんど空のままだった。
     # 新しい形は、最初の 1 個を「1 秒以内に 1 回潰され、いちばん早く 8 個になる」場所から始める。
     fresh = bool(open_name) and engine.new_open(open_name)
@@ -134,7 +135,12 @@ def _run(v, rng, mech, caption, cap=320, br=10.0, bottom=CY + 580, look_shift=0,
     squeezes = {}                              # 玉の body → 増えた回数（色はこれだけで決まる。QUALITY.md の決まり 15）
 
     # 色の出だしは回ごとに変える（動きは変わらない）。型ごとにずらして、同じ周に同じ色が並ばないようにする
-    look = variants.pick(rng, SQUEEZE_LOOKS, shift=look_shift)
+    # look_kind（型の名前）: 型の入れ替えでほかの型の番にも出る型（2026-12-31 からの beams）。入れ替えで入った回だけ、
+    # 前後の自分の番の回と別の色にする（variants.pick_swapped）。自分の番の回の色は、今までどおり
+    if look_kind:
+        look = variants.pick_swapped(rng, SQUEEZE_LOOKS, look_shift, look_kind)
+    else:
+        look = variants.pick(rng, SQUEEZE_LOOKS, shift=look_shift)
 
     def colour(body=None):
         rng.uniform(-0.02, 0.02)               # 同上
@@ -791,7 +797,7 @@ def _mech_beams(sp, rng, br):
 
 
 def run_beams(v, rng):
-    meta = _run(v, rng, _mech_beams, "GREEN = x2   RED = gone", cap=300, bottom=CY + 640, look_shift=4)
+    meta = _run(v, rng, _mech_beams, "GREEN = x2   RED = gone", cap=300, bottom=CY + 640, look_shift=4, look_kind="beams")
     if meta.get("spared") and v.dry:
         v.frames = int(99 * v.fps)              # 最後の 1 個が赤に触れた（消えないのは決まりに反する）。このシードは使わない
     return meta

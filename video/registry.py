@@ -370,6 +370,10 @@ COPY = {
         "hash": ["#ballsimulation", "#asmr"], "keys": ["ball simulation", "asmr", "multiply", "ボール 増える"],
     },
     "beams": {
+        # "title_by": "turn" = 題名を、シードでなく「その型が出た回数」（variants.turn_of）で選ぶ。続けて出る 2 本が同じ題名にならない。
+        # 2026-12-31 から battle の番にも beams を出すので（next_post.SWAPS）、シードで選ぶと同じ題名が続く回が出る
+        # （1/9 朝と 1/14 夜、1/17 昼・1/25 朝・1/30 夜）
+        "title_by": "turn",
         "en": ["GREEN = x2, RED = gone", "Can 1 ball reach 300 before the red beam gets it?", "One beam doubles, one beam deletes"],
         "ja": ["緑で2倍、赤で消える", "赤い光線に消される前に、300個まで増える？", "増やす光線と、消す光線"],
         "rule_en": "Every time a ball crosses the green beam, it splits in two. A ball that touches the red beam disappears. "
@@ -510,6 +514,9 @@ COPY = {
         "hash": ["#ballbattle", "#battleroyale"], "keys": ["ball battle", "battle royale", "ボール バトル", "サバイバル"],
     },
     "multiply": {
+        # 題名は、その型が出た回数で選ぶ（beams の説明）。2026-12-31 から colorwar の番にも multiply を出すので、
+        # シードで選ぶと 2 日おきに同じ題名が続く回が出る（12/31 昼と 1/2 昼）
+        "title_by": "turn",
         "en": ["Every escape = 2 new balls", "1 ball becomes 220", "Each ball that escapes adds 2 more"],
         "ja": ["脱出するたびに2個増える", "1個のボールが220個になるまで", "逃げるたびに増えるボール"],
         "rule_en": "Every ball that escapes the ring spawns two more inside. It starts with one.",
@@ -765,11 +772,17 @@ def title_index(name, seed):
     """題名の一覧（COPY の "en"・"ja"）の何番目を使うか。ふつうは「シードを題名の数で割った余り」。
     "title_by": "cycle" を付けた型は、回の番号（variants.cycle_of。型の入れ替えで入った回は、前後と別の番号）で選ぶ。
     同じ型の続けて出る 2 本は番号が違うので、題名が 3〜5 個あれば、同じ題名が続かない。
-    手で付けた小さいシード（1, 2, 3 …）は、その数が番号なので、どちらの選び方でも同じ題名になる。"""
+    "title_by": "turn" を付けた型は、その型が出た回数（variants.turn_of）で選ぶ。続けて出る 2 本は必ず 1 つ違う。
+    同じ型が、型の入れ替えで 2 つの番に出るときは、こちらが確実（昼の枠どうしが同じ周に入っても重ならない）。
+    手で付けた小さいシード（1, 2, 3 …）は、その数が番号なので、どの選び方でも同じ題名になる。"""
     c = COPY[name]
-    if c.get("title_by") == "cycle":
+    by = c.get("title_by")
+    if by == "cycle":
         import variants
         return variants.cycle_of(seed, name) % len(c["en"])
+    if by == "turn":
+        import variants
+        return variants.turn_of(seed, name) % len(c["en"])
     return int(seed) % len(c["en"])
 
 

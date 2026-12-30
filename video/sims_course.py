@@ -468,10 +468,30 @@ def _wall_path(rng, notes, sx, sy, br):
     raise RuntimeError("music: could not lay out the bars")
 
 
+def pick_song(rng):
+    """music の曲を選ぶ。乱数は、今までと同じく 1 回だけ使う（そのあとの板の並びは変わらない）。
+
+    型の入れ替えで hammer の番に入った回（2026-12-30 から）だけ: 前後の「自分の番」の回と同じ曲なら、一覧の次の曲にする。
+    そのままだと、2 日おきに同じ曲が出る回がある（1/16 昼と 1/18 昼がどちらもトルコ行進曲、など）。
+    自分の番の回と、手で付けた小さいシードの回は、今までどおりの曲。"""
+    import variants
+    from engine import Rng
+    song = rng.choice(melodies.ALL)
+    near = variants.near_own_seeds(rng, "music")
+    if near:
+        used = {Rng(s).choice(melodies.ALL)["title"] for s in near}
+        k = melodies.ALL.index(song)
+        for step in range(len(melodies.ALL)):
+            cand = melodies.ALL[(k + step) % len(melodies.ALL)]
+            if cand["title"] not in used:
+                return cand
+    return song
+
+
 def run_music(v, rng):
     import sys
     sys.setrecursionlimit(max(sys.getrecursionlimit(), 5000))
-    song = rng.choice(melodies.ALL)
+    song = pick_song(rng)
     notes, end_t = melodies.timeline(song, start=1.2)
     lift = 12 if min(m for _t, m in notes) < 57 else 0       # 低すぎる曲は、曲全体を 1 オクターブ上げる
     speed = 900.0
