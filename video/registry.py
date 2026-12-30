@@ -17,9 +17,11 @@ import sims_wreck
 import sims_freeze
 import sims_tug
 import sims_dish
+import sims_duel
 import sims_ring
 import sims_squeeze
 import sims_swarm
+import sims_threads
 import sims_tower
 
 SIMS = {
@@ -247,6 +249,19 @@ SIMS = {
     "rays": {
         "run": sims_light.run_rays, "length": (30, 36), "search": False, "ja": "鏡の中で倍々に増える光線",
         "titles": ["光線が倍々に増えていく", "Light rays double every round"],
+    },
+    "gearduel": {     # 試作（2026-12-30）。「増えて埋まる」と「条件の違う対決」を 1 本にまとめた。投稿の順番には入れない（合格待ち）
+        "run": sims_duel.run_gearduel, "length": (20, 40), "variants": True,
+        "accept": sims_duel.close_race,       # 最後まで勝ちが読めない回だけを選ぶ（差が 2 割以内、など）
+        "ja": "試作: 歯車の対決。上下 2 つの円で、条件の違う歯車（本数・大きさ・速さ）が玉を増やす。先に 500 個に届いた円の勝ち",
+        "titles": ["先に500個になるのはどっち？", "First to 500 wins"],
+    },
+    "threads": {      # 試作（2026-12-30）。「糸を切る形」と「条件の違う対決」を 1 本にまとめた。投稿の順番には入れない（合格待ち）
+        "run": sims_threads.run_threads, "length": (20, 40), "variants": True,
+        "accept": sims_threads.close_cut,     # 最後まで勝ちが読めない回だけを選ぶ（負けたほうも 85% 以上を切り終えている）
+        "ja": "試作: 糸切りの対決。上下 2 つの円で、玉が糸を切る。片方は切るたびに 2 個に増え、片方は切るたびに大きくなる。"
+              "先に 3 ラウンドを切り終えた円の勝ち",
+        "titles": ["増える玉 vs 大きくなる玉", "Cut = x2 vs Cut = bigger"],
     },
 }
 
@@ -730,6 +745,31 @@ COMMON_HASH = ["#shorts", "#satisfying", "#simulation", "#物理演算", "#シ�
 COMMON_KEYS = ["shorts", "satisfying", "simulation", "physics simulation", "物理演算", "シミュレーション"]
 WEAPON_JA = {"SWORD": "剣", "DAGGER": "短剣", "SPEAR": "槍", "HAMMER": "ハンマー"}
 
+
+COPY["gearduel"] = {
+    "en": ["{one} vs {two} - first to {cap} wins", "Which gear fills its circle first?", "Squeezed = x2. Two gears, one winner"],
+    "ja": ["{onej} vs {twoj}、先に{cap}個になるのは？", "先に円をいっぱいにする歯車はどっち？", "挟まれると2倍。歯車2つの対決"],
+    "rule_en": "Two circles, two gears. A ball squeezed between the arms splits in two. "
+               "The gears differ in arm count, size and speed. The first circle to reach {cap} balls bursts and wins.",
+    "rule_ja": "上下の円に、歯車が1つずつ。アームに挟まれて潰されたボールは2個に増えます。"
+               "歯車は、アームの本数・大きさ・速さが違います。先に{cap}個に届いた円が割れて、勝ちです。",
+    "ask_en": "Which one did you pick?", "ask_ja": "どっちを選んだ？",
+    "hash": ["#ballsimulation", "#satisfying"], "keys": ["ball simulation", "satisfying", "gear", "race", "ボール 増える", "対決"],
+}
+
+COPY["threads"] = {
+    "en": ["Split in two or grow bigger - which cuts faster?", "Every cut: x2 balls vs 1 bigger ball", "{rounds} rounds of strings. Many small balls or 1 big one?"],
+    "ja": ["増える玉 vs 大きくなる玉、糸を先に切り終えるのは？", "切るたびに2個に増える vs 切るたびに大きくなる", "糸切り{rounds}ラウンド。小さい玉たくさん vs 大きい玉1個"],
+    "rule_en": "Two circles with the same strings. A ball that touches a string cuts it and bounces off. "
+               "In one circle the ball splits in two with every cut. In the other, a single ball grows with every cut "
+               "(it moves about 3 times faster). "
+               "Cut them all to start the next round. The first to clear {rounds} rounds wins.",
+    "rule_ja": "上下の円に、同じ本数の糸。玉が糸に触れると、糸が切れて、玉は跳ね返ります。"
+               "片方は切るたびに玉が2個に増え、もう片方は1個の玉が切るたびに大きくなります（こちらの玉は約3倍の速さで動きます）。"
+               "全部切ると次のラウンド。先に{rounds}ラウンドを切り終えた円の勝ちです。",
+    "ask_en": "Which one did you pick?", "ask_ja": "どっちを選んだ？",
+    "hash": ["#ballsimulation", "#satisfying"], "keys": ["ball simulation", "satisfying", "cut the string", "race", "ボール 増える", "対決"],
+}
 
 COPY["bins"] = {
     "en": ["7 bins, big and small - which fills up first?", "Big bins get more balls. Small bins need fewer.", "Pick a bin before it fills up"],
