@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-30 23:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-31 07:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/31（木） More arms, more squeezing (4 arms)
+
+- 種類: 歯車の別バージョン（アーム 4 本か 6 本。挟まれて潰されると 2 個に増える。回ごとに形と色が変わる） ／ 長さ: 25.1秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear2_202612310.mp4)**（gear2_202612310.mp4）
+- YouTube: https://www.youtube.com/shorts/qFh3nUitfzo
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+More arms, more squeezing (4 arms)
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+More arms, more squeezing (4 arms)
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Few balls that triple, or hundreds from the start?
 10 spinning rings, 1 ball
 ````
 
----
-
-## 12/5（土） Pick a color before the hole gets bigger
-
-- 種類: 育っていくブラックホールから逃げる生き残り戦（8 色） ／ 長さ: 35.8秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/blackhole_202612052.mp4)**（blackhole_202612052.mp4）
-- YouTube: https://www.youtube.com/shorts/oIVLhtu9uzU
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Pick a color before the hole gets bigger
-#ballrace #blackhole #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Pick a color before the hole gets bigger
-````
-
-これより古い 32 件は `video/posts.json` に残っています。
+これより古い 33 件は `video/posts.json` に残っています。
