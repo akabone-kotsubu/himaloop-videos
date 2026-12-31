@@ -1,6 +1,6 @@
 # どこまで見られたか（動画ごと）
 
-最終更新: 2026-12-31 09:59 JST ／ 1 日 1 回、自動で更新されます
+最終更新: 2026-12-31 12:54 JST ／ 1 日 1 回、自動で更新されます
 
 ## 見方
 
@@ -65,4 +65,3 @@
 | 12/7 23:12 | [cam](https://www.youtube.com/shorts/EBmIV7ThSVE) | 27 秒 | 121 | 102 | 86 | 62 | 36 | 25 秒あたり（−21） |
 | 12/7 7:12 | [bomb](https://www.youtube.com/shorts/WsUNKP85TaE) | 29 秒 | 122 | 93 | 70 | 63 | 17 | 26 秒あたり（−27） |
 | 12/6 23:13 | [towers](https://www.youtube.com/shorts/2v57n8lTBaE) | 40 秒 | 135 | 98 | 87 | 85 | 59 | 37 秒あたり（−25） |
-| 12/6 7:14 | [rings](https://www.youtube.com/shorts/Vkva3PB7C8c) | 38 秒 | 118 | 90 | 70 | 65 | 34 | 36 秒あたり（−24） |
