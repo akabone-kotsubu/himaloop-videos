@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-31 07:11 JST ／ 新しい動画が上に並びます
+最終更新: 2026-12-31 12:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 12/31（木） 1 ball becomes 220
+
+- 種類: 脱出するたびにボールが 2 個増える ／ 長さ: 29.4秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/multiply_1202612310.mp4)**（multiply_1202612310.mp4）
+- YouTube: https://www.youtube.com/shorts/f1dbzQY1-jk
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+1 ball becomes 220
+#bouncingball #ballescape #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+1 ball becomes 220
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Few balls that triple, or hundreds from the start?
 Few balls that triple, or hundreds from the start?
 ````
 
----
-
-## 12/6（日） 10 spinning rings, 1 ball
-
-- 種類: 回転するリングのすき間から脱出 ／ 長さ: 38.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/rings_202612060.mp4)**（rings_202612060.mp4）
-- YouTube: https://www.youtube.com/shorts/Vkva3PB7C8c
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-10 spinning rings, 1 ball
-#ballescape #bouncingball #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-10 spinning rings, 1 ball
-````
-
-これより古い 33 件は `video/posts.json` に残っています。
+これより古い 34 件は `video/posts.json` に残っています。
