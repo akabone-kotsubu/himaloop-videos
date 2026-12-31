@@ -1,5 +1,21 @@
 [
  {
+  "posted_at": "2026-12-31T14:10:51+00:00",
+  "type": "towers2",
+  "seed": 202612311,
+  "label_ja": "3 つの塔の別バージョン（階ごとに 2〜3 倍／毎秒増える／増えない。回ごとに数字・階の数・色が変わる）",
+  "file": "towers2_202612311.mp4",
+  "duration": 34.1,
+  "title": "x2 per floor vs +120 per second vs 2,000 from the start",
+  "title_ja": "2倍ずつか、毎秒増えるか、最初から大勢か",
+  "tiktok_caption": "x2 per floor vs +120 per second vs 2,000 from the start\n#simulation #satisfying #fyp",
+  "x_post": "x2 per floor vs +120 per second vs 2,000 from the start",
+  "asset_url": "https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/towers2_202612311.mp4",
+  "youtube_url": "https://www.youtube.com/shorts/3LbOC8EePPs",
+  "privacy": "public",
+  "made": "ahead"
+ },
+ {
   "posted_at": "2026-12-31T03:11:28+00:00",
   "type": "multiply",
   "seed": 1202612310,
