@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2026-12-31 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2027-01-01 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 1/1（金） Fill it up, then watch the colors line up
+
+- 種類: 形を埋め尽くしたあと、色の波が走る ／ 長さ: 26.3秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/fillwave_202701010.mp4)**（fillwave_202701010.mp4）
+- YouTube: https://www.youtube.com/shorts/NtVliCYAH4g
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Fill it up, then watch the colors line up
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Fill it up, then watch the colors line up
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ HAMMER vs SWORD - who wins?
 1 ball, 3 rollers, and they keep getting faster
 ````
 
----
-
-## 12/7（月） 8 balls, 1 bomb, 7 explosions
-
-- 種類: 爆弾まわしの生き残り戦（触れると爆弾が移る。8 色） ／ 長さ: 29.1秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/bomb_202612070.mp4)**（bomb_202612070.mp4）
-- YouTube: https://www.youtube.com/shorts/WsUNKP85TaE
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-8 balls, 1 bomb, 7 explosions
-#ballrace #hotpotato #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-8 balls, 1 bomb, 7 explosions
-````
-
-これより古い 35 件は `video/posts.json` に残っています。
+これより古い 36 件は `video/posts.json` に残っています。
