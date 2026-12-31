@@ -15,12 +15,14 @@ import random
 
 import numpy as np
 import pygame
-import pygame.gfxdraw
 import pymunk
 
+import lux
 import variants
-from engine import ARP_PAT, ARP_PROG, CX, H, W, Video, mix
-from sims_pack import SQUEEZE_LOOKS, _ball, _ball_sprite, _ring, _space, _squeeze_color
+from engine import ARP_PAT, ARP_PROG, CX, H, W, mix
+from sims_pack import SQUEEZE_LOOKS, _ball, _ring, _space
+
+GEAR_STEPS = 9                # 玉の色は、潰された回数で決まる。この段数で、色の並び（lux.py）の端まで進む
 
 TICK = 1.0 / 60.0             # 出来事を決める刻み（物理は、その中で 1/120 秒を 2 回）
 DUEL_R = 330.0                # 円の半径
@@ -41,8 +43,10 @@ class _GearCell:
     """円 1 つぶんの歯車。sims_pack.run_gear と同じ決まり（逆向きに回る 2 本のアームに挟まれた玉が 2 個に増える）を、
     小さい円に合わせて作り直した物。大きさに関わる数字は、もとの円（半径 470）との比 k を掛けてある。"""
 
-    def __init__(self, rng, C, shape, look, start=(0, 0), R=DUEL_R, cap=DUEL_CAP, r0=DUEL_R0):
+    def __init__(self, rng, C, shape, look, start=(0, 0), R=DUEL_R, cap=DUEL_CAP, r0=DUEL_R0, pal=None, slot=0):
         self.rng, self.C, self.R, self.cap, self.r0, self.look = rng, C, R, cap, r0, look
+        self.pal, self.slot = pal or lux.WARM, slot       # 玉の色の並び（lux.py）と、上の円か下の円か
+        self.arena = None                                 # 絵の道具（最初に描くときに作る。試算では作らない）
         self.k = k = R / 470.0
         self.pairs = shape["pairs"]
         self.pull, self.swirl = shape.get("pull", 0.0), shape.get("swirl", 0.0)
@@ -80,8 +84,8 @@ class _GearCell:
             ca, sa = math.cos(rotor.angle), math.sin(rotor.angle)
             if min(math.hypot(x_ * ca - y_ * sa - bx, x_ * sa + y_ * ca - by) for x_, y_ in pts) < self.thick + r0 + 16:
                 self.blocked = True
-        self._add((C[0] + bx, C[1] + by), (-math.sin(a) * 260 * k, math.cos(a) * 260 * k), _squeeze_color(0, look), 0.4)
-        self.rings = []                             # 増えた瞬間の輪 [x, y, 色, 経過]
+        self._add((C[0] + bx, C[1] + by), (-math.sin(a) * 260 * k, math.cos(a) * 260 * k), lux.ramp(self.pal, 0, GEAR_STEPS), 0.4)
+        # 増えた瞬間の白い輪は、出さない（2026-12-31 の指摘「ボールの破裂時の波紋を消して欲しい」。gear2 の 6 本の形と同じ扱い）
         self.cap_at = self.last_born = self.calm_n = None      # 上限に届いた時刻、最後に増えた時刻、落ち着いたときの個数
         self.ready = False                          # 上限のあとの「ひと増え」が済んだ（勝ったほうは、ここで円が割れる）
         self.burst_at = None
@@ -138,7 +142,7 @@ class _GearCell:
                 x, y = body.position.x, body.position.y
                 g = self.squeezes.get(body, 0) + 1
                 self.squeezes[body] = g
-                col = _squeeze_color(g, self.look)
+                col = lux.ramp(self.pal, g, GEAR_STEPS)
                 # その場で 2 つに割れ、アームのすき間に沿って反対向きに弾け飛ぶ
                 ax_, ay_ = float(aways[side[i]][i][0]), float(aways[side[i]][i][1])
                 tx_, ty_ = -ay_, ax_
@@ -148,7 +152,6 @@ class _GearCell:
                 item[2], item[3] = col, t + rng.uniform(0.45, 0.7)
                 self._add((x - tx_ * 3, y - ty_ * 3), (-tx_ * sp_, -ty_ * sp_), col, t + rng.uniform(0.45, 0.7))
                 self.squeezes[balls[-1][0]] = g
-                self.rings.append([x, y, col, 0.0])
                 self.arm_use[side[i]] += 1
                 self.arm_use[other[i]] += 1
                 born += 1
@@ -199,9 +202,6 @@ class _GearCell:
                     k_ = (d - 140.0) / (R - 140.0) * TICK * min(1.0, (n - 100) / 200.0)
                     body.velocity = (body.velocity.x - (dx * self.pull + dy * self.swirl) / d * k_,
                                      body.velocity.y - (dy * self.pull - dx * self.swirl) / d * k_)
-        for r_ in self.rings:
-            r_[3] += TICK
-        self.rings = [r_ for r_ in self.rings if r_[3] < 0.5][-40:]
         return born
 
     def stop(self, t):
@@ -233,60 +233,58 @@ class _GearCell:
         return sum(1 for b in out if b.velocity.length < 2 * self.rad) / len(out)
 
     def draw(self, v, t, flash_from=None):
-        C, R, k = self.C, self.R, self.k
+        """絵は lux.py の部品で描く（2026-12-31 に描き直した。玉の動きと結果は、前と同じ）。"""
+        if self.arena is None:
+            self.arena = lux.Arena(self.C, self.R, self.pal, self.slot)
+            self.arena.layer.tint = (28, 32, 46)    # 重ね絵にはアームを描く（ふちの色を、アームの輪郭の色にそろえる）
+        ar, surf, C, k = self.arena, v.surf, self.C, self.k
+        broke = None if self.burst_at is None else t - self.burst_at
+        # 勝ちが決まってから割れるまで、枠の「進み具合の線」が明るく脈を打つ
+        hot = 0.0 if flash_from is None or broke is not None else 0.5 + 0.5 * math.sin((t - flash_from) * 20.0)
+        ar.draw_dish(surf, progress=len(self.balls) / float(self.cap), broke=broke, hot=hot)
+        # ---- 玉（影を全部描いてから、玉）
+        sh = lux.shadow(self.rad)
+        ox, oy = 0.26 * self.rad - sh.get_width() / 2, 0.36 * self.rad - sh.get_height() / 2
+        shadows, blits = [], []
         for body, _c, col, _n in self.balls:
             x, y = body.position.x, body.position.y
             if -20 < x < W + 20 and -20 < y < H + 20:
-                spr = _ball_sprite(col, self.rad)
-                v.surf.blit(spr, (x - spr.get_width() / 2, y - spr.get_height() / 2))
-        for x, y, col, age in self.rings:
-            q = age / 0.5
-            v.circle(mix(mix(col, (255, 255, 255), 0.6), (0, 0, 0), q), (x, y), self.rad + 3 + 50 * q, width=3)
-        if self.burst_at is None:
-            flash = 0.0 if flash_from is None else min(1.0, (t - flash_from) / 1.0)
-            ring_col = mix((245, 245, 245), (255, 80, 80), flash * (0.5 + 0.5 * math.sin(t * 40)))
-            pygame.draw.circle(v.surf, ring_col, (int(C[0]), int(C[1])), int(R), 4)
-            pygame.gfxdraw.aacircle(v.surf, int(C[0]), int(C[1]), int(R), ring_col)
-        gone = 0.0 if self.burst_at is None else min(1.0, (t - self.burst_at) / 0.3)     # 割れたあと、アームは 0.3 秒で消える
+                spr = lux.ball(col, self.rad)
+                shadows.append((sh, (x + ox, y + oy)))
+                blits.append((spr, (x - spr.get_width() / 2, y - spr.get_height() / 2)))
+        surf.blits(shadows)
+        surf.blits(blits)
+        # ---- アームと歯車（2 倍の大きさの重ね絵に描いて縮める）: 暗い輪郭・金属の胴・左上の明るい筋
+        gone = 0.0 if broke is None else min(1.0, broke / 0.3)      # 割れたあと、アームは 0.3 秒で消える
         if gone < 1.0:
-            dark, light = mix((88, 88, 94), (0, 0, 0), gone), mix((158, 158, 164), (0, 0, 0), gone)
+            lay = ar.layer
+            lay.clear()
+            s2 = 2.0 * k
+            worlds = []
             for rotor, pts, _a, _b in self.arms:
                 ca, sa = math.cos(rotor.angle), math.sin(rotor.angle)
-                world = [(C[0] + x * ca - y * sa, C[1] + x * sa + y * ca) for x, y in pts]
-                pygame.draw.lines(v.surf, dark, False, world, int(24 * k))
-                for p_ in world:
-                    v.circle(dark, p_, 11 * k)
-                pygame.draw.lines(v.surf, light, False, world, int(15 * k))
-                for p_ in world:
-                    v.circle(light, p_, 7 * k)
+                worlds.append([ar.to_layer((C[0] + x * ca - y * sa, C[1] + x * sa + y * ca)) for x, y in pts])
+            # (色, 太さ, ずらし) を下から順に: 床に落ちる影 → 暗い輪郭 → 金属の胴 → 右下の暗い面 → 左上の明るい筋
+            for colr, wd, off in (((0, 0, 0, 96), 23.0, (7.0, 10.0)), ((28, 32, 46, 255), 23.0, (0.0, 0.0)),
+                                  ((140, 148, 178, 255), 16.0, (0.0, 0.0)), ((96, 104, 134, 255), 5.0, (2.6, 3.6)),
+                                  ((226, 232, 248, 255), 4.6, (-2.6, -3.6))):
+                for world in worlds:
+                    lux.stroke(lay.big, colr, world, wd * s2, (off[0] * s2, off[1] * s2))
             ga = t * 1.6
-            teeth = []
-            for i in range(24):
-                a = ga + i * math.tau / 24
-                rr = (34 if i % 2 == 0 else 24) * k
-                for da in (-0.07, 0.07):
-                    teeth.append((C[0] + math.cos(a + da) * rr, C[1] + math.sin(a + da) * rr))
-            hub = mix((225, 225, 228), (0, 0, 0), gone)
-            pygame.gfxdraw.filled_polygon(v.surf, teeth, hub)
-            pygame.gfxdraw.aapolygon(v.surf, teeth, hub)
-            v.circle(mix((120, 120, 126), (0, 0, 0), gone), C, 14 * k)
-            v.circle(hub, C, 9 * k)
+            c2 = ar.to_layer(C)
+            for colr, sc in (((28, 32, 46, 255), 1.17), ((216, 222, 240, 255), 1.0)):
+                teeth = []
+                for i in range(24):
+                    a = ga + i * math.tau / 24
+                    rr = (34 if i % 2 == 0 else 24) * s2 * sc
+                    for da in (-0.07, 0.07):
+                        teeth.append((c2[0] + math.cos(a + da) * rr, c2[1] + math.sin(a + da) * rr))
+                pygame.draw.polygon(lay.big, colr, teeth)
+            pygame.draw.circle(lay.big, (98, 106, 134, 255), c2, 15 * s2)
+            pygame.draw.circle(lay.big, (238, 242, 252, 255), c2, 9 * s2)
+            lay.put(surf, ar.org, alpha=int(255 * (1 - gone)))
         if self.stopped_at is not None:             # 負けた円は、0.4 秒かけて暗くする（勝った円に目が行くように）
-            shade = _shade(int(R) + 8)
-            shade.set_alpha(int(150 * min(1.0, (t - self.stopped_at) / 0.4)))
-            v.surf.blit(shade, (C[0] - shade.get_width() / 2, C[1] - shade.get_height() / 2))
-
-
-_SHADES = {}
-
-
-def _shade(r):
-    """半径 r の黒い円（負けた円に重ねて暗くする）。"""
-    if r not in _SHADES:
-        s = pygame.Surface((2 * r, 2 * r), pygame.SRCALPHA)
-        pygame.draw.circle(s, (0, 0, 0, 255), (r, r), r)
-        _SHADES[r] = s
-    return _SHADES[r]
+            ar.dim(surf, (t - self.stopped_at) / 0.4)
 
 
 def _first_squeeze(seed, C, shape, look, start):
@@ -339,10 +337,13 @@ def run_gearduel(v, rng, match=None):
     flip = rng.random() < 0.5                       # どちらを上に置くか
     sides = [match["b"], match["a"]] if flip else [match["a"], match["b"]]
     looks = [variants.pick(rng, SQUEEZE_LOOKS, shift=3), variants.pick(rng, SQUEEZE_LOOKS, shift=0)]
+    pals = variants.pick(rng, lux.PAIRS, shift=1)   # 上の円と下の円の、色の並び（回ごとに変わる）
     cells = []
     for shape, C, look in zip(sides, (DUEL_TOP, DUEL_BOT), looks):
         seed = rng.randrange(1 << 30)
-        cells.append(_GearCell(random.Random(seed), C, shape, look, start=_best_start(seed, C, shape, look)))
+        cells.append(_GearCell(random.Random(seed), C, shape, look, start=_best_start(seed, C, shape, look),
+                               pal=pals[len(cells)], slot=len(cells)))
+    spots = tuple((C[0], C[1], 560.0, mix((70, 86, 150), lux.accent(pals[i]), 0.22)) for i, C in enumerate((DUEL_TOP, DUEL_BOT)))
     n_tick = 0
     winner = None                                   # 先に 500 個に届いた円の番号（0 = 上、1 = 下）
     behind = 0                                      # 勝ちが決まった瞬間の、負けたほうの個数
@@ -383,18 +384,19 @@ def run_gearduel(v, rng, match=None):
                     v.audio.note(t + 0.035 * j, m, 0.8, "piano")
         t = v.t
         if not v.dry:
-            v.begin(bg=(0, 0, 0))
+            v.surf.blit(lux.backdrop(spots), (0, 0))
             for i, cell in enumerate(cells):
                 cell.draw(v, t, flash_from=cell.cap_at if i == winner else None)
-            v.text(f"First to {DUEL_CAP} wins", 78, (CX, 112))
-            for i, (cell, y) in enumerate(zip(cells, (196, 940))):
+            lux.bloom(v.surf)                                   # 文字は、にじませたあとに描く（くっきり読める）
+            lux.text(v.surf, f"FIRST TO {DUEL_CAP} WINS", 60, (CX, 108), track=3)
+            for i, (cell, y) in enumerate(zip(cells, (182, 936))):
                 # 勝ちが決まったら、勝ったほうの名前と数字を金色に、負けたほうを灰色にする
-                col = (255, 255, 255) if winner is None else (255, 214, 92) if i == winner else (130, 130, 138)
-                v.text(sides[i]["name"], 66, (CX - 170, y), color=col)
-                v.text(f"{len(cell.balls)}", 88, (CX + 300, y), color=col)
+                col = lux.INK if winner is None else lux.GOLD if i == winner else lux.MUTE
+                acc = lux.accent(pals[i]) if winner is None or i == winner else lux.MUTE
+                lux.header(v.surf, CX, y, 336, sides[i]["name"], acc, col, f"{len(cell.balls)}", "BALLS")
             if done_at is not None:
-                v.text(f"{sides[winner]['name']} WIN", 104, (CX, 1745), color=(255, 214, 92), outline=6)
-        v.end(glow=0.22)
+                lux.text(v.surf, f"{sides[winner]['name']} WIN", 100, (CX, 1745), color=lux.GOLD, track=3)
+        v.end(glow=0)
         if done_at is not None and v.t - done_at > v.hold(2.6):
             break
         if v.t > 75:

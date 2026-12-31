@@ -208,7 +208,7 @@ gh run list --workflow post-video.yml -L 6     投稿の実行が成功してい
 | 順番に入っている（32 個。**`walls` の番は、12/29 から `walls2` が出る。`bomb` の番は、12/29 から `gear` が出る。`colorwar`・`hammer`・`battle` の番は、12/31 から `multiply`・`music`・`beams` が出る**＝`next_post.SWAPS`） | gear2, towers2, fillwave, grow, cannons, gear, merge, bins, blackhole, rings, towers, freeze, bomb, cam, weapon, tug, hammer, colorwar, battle, escape, music, multiply, bricks2, bridge, glass, wreck, walls, bricks, rays, beams, rps2, arms |
 | うち、数字しだいで外す | fillwave（「単調過ぎる」）、bridge・wreck（「同じ型が伸びれば」） |
 | 合格（3D。**順番には入れていない**。3D の投稿の仕組みが先。§8 の 3） | gear3d, jackpot3d（滑り台つき） |
-| 確認ページで返事待ち | gear2 の 12/15 朝の回（v4。白い輪なし）、**試作 `gearduel`（歯車の対決）・`threads`（糸切りの対決）＝12/30 の回に 2 本ずつ。順番には入れていない** |
+| 確認ページで返事待ち | gear2 の 12/15 朝の回（v4。白い輪なし）、**試作 `gearduel`（歯車の対決）・`threads`（糸切りの対決）＝12/31 の回に、見た目を作り直した版を 2 本ずつ（`-v2`）。順番には入れていない。** 12/30 の版は `threads-1` だけ合格、そのあと「波紋を消して・全体的に安っぽいから作り直して」（12/31）→ `video/lux.py` で描き直した（`FEEDBACK.md` の 12/31 の節）。**書体（`video/assets/fonts/barlow/`。OFL で、CC0 ではない）はこの PC にだけある。公開の側に入れてよいかを持ち主に聞いている。返事が来るまで送らない** |
 | 直す（返事あり、まだ手を付けていない） | **slice（3D。12/13 の返事「クオリティが低い、前提示した動画に近付けて」。参考動画 1 本目に寄せる。進め方は持ち主に聞いた）**、jackpot（2D。「3D の方が良いかも、別の見せ方があればそれも考えてみて」。案は `video/IDEAS.md` の「jackpot の別の見せ方」） |
 | 凍結中 | chime2（持ち主が参考資料を持ってくるまで待つ。催促しない） |
 | 見本がまだない | bins3d（`bins` の 3D 版。書き出しに約 1 時間。要るかどうかは持ち主に聞く） |

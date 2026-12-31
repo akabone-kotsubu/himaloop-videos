@@ -25,12 +25,11 @@ import random
 
 import numpy as np
 import pygame
-import pygame.gfxdraw
 
+import lux
 import variants
-from engine import CX, H, W, Particles, hsv, mix, penta
-from sims_duel import DUEL_BOT, DUEL_R, DUEL_TOP, _shade
-from sims_pack import _ball_sprite
+from engine import CX, H, W, mix, penta
+from sims_duel import DUEL_BOT, DUEL_R, DUEL_TOP
 
 STEP = 1.0 / 120.0            # 物理と出来事の刻み
 TH_LEN = 78.0                 # 糸の長さ（ふちから内側へ）
@@ -41,17 +40,19 @@ TH_WOBBLE = 0.16              # 壁で跳ね返るたびに、向きが少しぶ
 TH_GROW_IN = 0.35             # ラウンドの始めに、糸がふちから伸びてくる時間
 
 
-def _thread_color(g, hue0):
-    """糸を切った回数 g の玉の色。1 回切るたびに 1 段進む（24 段で 1 周）。"""
-    return tuple(int(c) for c in hsv(hue0 + g / 24.0, 0.85, 1.0))
+def _thread_color(g, pal):
+    """糸を切った回数 g の玉の色。1 回切るたびに 1 段進む（12 段で色の並びの端まで行き、同じ道を戻る）。"""
+    return lux.ramp(pal, g, 12)
 
 
 class _ThreadCell:
     """円 1 つぶん。rule: "x2" = 切るたびに、切った玉が 2 個に分かれる / "big" = 切るたびに、切った玉が大きくなる。
-    rounds: ラウンドごとの糸の本数。"""
+    rounds: ラウンドごとの糸の本数。pal: 玉の色の並び（lux.py）、slot: 上の円か下の円か（絵の使い回しの番号）。"""
 
-    def __init__(self, rng, C, rule, rounds, speed, hue0=0.0, R=DUEL_R):
-        self.rng, self.C, self.R, self.rule, self.rounds, self.speed, self.hue0 = rng, np.array(C, dtype=float), R, rule, rounds, speed, hue0
+    def __init__(self, rng, C, rule, rounds, speed, pal=lux.WARM, R=DUEL_R, slot=0):
+        self.rng, self.C, self.R, self.rule, self.rounds, self.speed, self.pal = rng, np.array(C, dtype=float), R, rule, rounds, speed, pal
+        self.slot = slot
+        self.arena = None                                             # 絵の道具（最初に描くときに作る。試算では作らない）
         self.round = 0                                                # いま何ラウンド目か（0 から）
         self.snaps = []                                               # 切れた糸の縮む絵 [付け根, 先, 切れた位置 0〜1, 経過]
         self.cut_times = []                                           # 糸が切れた時刻（試算用）
@@ -60,7 +61,7 @@ class _ThreadCell:
         self.done_at = None                                           # 最後のラウンドを切り終えた時刻
         self.stopped_at = None                                        # 負けが決まって止まった時刻
         self.burst_at = None
-        self.parts = Particles()
+        self.parts = lux.Sparks()
         self._setup(0.0)
 
     def _setup(self, t):
@@ -136,7 +137,7 @@ class _ThreadCell:
                 g = int(self.gen[i]) + 1
                 self.gen[i] = g
                 x, y = float(A[j, 0] + AB[j, 0] * s[i, j]), float(A[j, 1] + AB[j, 1] * s[i, j])
-                self.parts.burst(rng, (x, y), _thread_color(g, self.hue0), n=5, speed=260, life=0.3, size=3, gravity=False)
+                self.parts.burst(rng, (x, y), mix(lux.accent(self.pal), (255, 255, 255), 0.45), n=5, speed=300, life=0.32, size=3)
                 # 糸は切れる前に玉を跳ね返す（張った糸に当たって、はじかれる）。通り抜けると、ふちの近くで続けて何本も切れて、
                 # 3 秒で全部なくなる（2026-12-30 の試算）。跳ね返れば、次の糸までは円を横切るぶんの時間がかかる
                 nx, ny = float(vec[i, j, 0]), float(vec[i, j, 1])
@@ -170,21 +171,21 @@ class _ThreadCell:
         return cut, False
 
     def _pop(self):
-        """いまの玉が、その場で弾けて粒になる（ラウンドの終わり）。"""
+        """いまの玉が、その場で弾けて火花になる（ラウンドの終わり）。輪（波紋）は出さない（2026-12-31 の指摘）。"""
         for (x, y), r, g in zip(self.P, self.rad, self.gen):
-            col = _thread_color(int(g), self.hue0)
+            col = _thread_color(int(g), self.pal)
             if r > 40:
                 for _ in range(36):
                     a, q = self.rng.uniform(0, math.tau), r * math.sqrt(self.rng.random())
-                    self.parts.burst(self.rng, (x + math.cos(a) * q, y + math.sin(a) * q), col, n=2, speed=520, life=0.5, size=6, gravity=False)
+                    self.parts.burst(self.rng, (x + math.cos(a) * q, y + math.sin(a) * q), col, n=2, speed=560, life=0.55, size=6)
             else:
-                self.parts.burst(self.rng, (float(x), float(y)), col, n=5, speed=420, life=0.45, size=5, gravity=False)
+                self.parts.burst(self.rng, (float(x), float(y)), col, n=5, speed=420, life=0.45, size=4)
 
     def tick_fx(self, dt):
         for sn in self.snaps:
             sn[3] += dt
         self.snaps = [sn for sn in self.snaps if sn[3] < 0.28]
-        self.parts.step(dt)
+        self.parts.step(dt)                                           # 火花（絵だけ。玉の動きには関わらない）
 
     def stop(self, t):
         """負けが決まった: 玉をその場で止める（残った糸は、そのまま見せる）。"""
@@ -210,36 +211,47 @@ class _ThreadCell:
             self.V = D / d[:, None] * k[:, None]
 
     def draw(self, v, t):
-        C, R = self.C, self.R
-        if self.burst_at is None:
-            pygame.draw.circle(v.surf, (245, 245, 245), (int(C[0]), int(C[1])), int(R), 4)
-            pygame.gfxdraw.aacircle(v.surf, int(C[0]), int(C[1]), int(R), (245, 245, 245))
+        if self.arena is None:
+            self.arena = lux.Arena(self.C, self.R, self.pal, self.slot)
+        ar, surf = self.arena, v.surf
+        total = float(sum(self.rounds))
+        marks = [sum(self.rounds[:j]) / total for j in range(1, len(self.rounds))]      # 溝の区切り = ラウンドの境目
+        ar.draw_dish(surf, progress=self.progress, marks=marks, broke=None if self.burst_at is None else t - self.burst_at)
+        # ---- 糸（2 倍の大きさの重ね絵に描いて縮める）: 色のついた光の帯の上に、明るい芯
+        lay = ar.layer
+        lay.clear()
+        glow = ar.accent + (70,)
+        core = mix(ar.accent, (255, 255, 255), 0.62)
         q_in = min(1.0, (t - self.round_at) / TH_GROW_IN)             # ラウンドの始めは、糸がふちから伸びてくる
+        ends, tips = [], []
         for k in np.nonzero(self.alive)[0]:
             tip = self.A[k] + (self.B[k] - self.A[k]) * q_in
-            pygame.draw.line(v.surf, (150, 205, 235), self.A[k], tip, 4)
-            v.circle((235, 245, 255), tip, 4)
+            ends.append((ar.to_layer(self.A[k]), ar.to_layer(tip)))
+            tips.append(tip)
+        for a2, b2 in ends:
+            pygame.draw.line(lay.big, glow, a2, b2, 18)
+        for a2, b2 in ends:
+            pygame.draw.line(lay.big, core + (255,), a2, b2, 6)
         for a_, b_, s, age in self.snaps:                             # 切れた糸: 切れた所から、両側へ縮んで消える
             q = age / 0.28
             m = a_ + (b_ - a_) * s
-            col = mix((235, 245, 255), (0, 0, 0), q)
-            pygame.draw.line(v.surf, col, a_, a_ + (m - a_) * (1 - q), 4)
-            pygame.draw.line(v.surf, col, b_, b_ + (m - b_) * (1 - q), 4)
+            col = core + (int(255 * (1 - q)),)
+            pygame.draw.line(lay.big, col, ar.to_layer(a_), ar.to_layer(a_ + (m - a_) * (1 - q)), 6)
+            pygame.draw.line(lay.big, col, ar.to_layer(b_), ar.to_layer(b_ + (m - b_) * (1 - q)), 6)
+        lay.put(surf, ar.org)
+        bead = lux.ball(mix(ar.accent, (255, 255, 255), 0.5), 6.0)    # 糸の先の小さな玉
+        half = bead.get_width() / 2
+        surf.blits([(bead, (tip[0] - half, tip[1] - half)) for tip in tips])
+        # ---- 玉（影を全部描いてから、玉）
+        shadows, blits = [], []
         for (x, y), r, g in zip(self.P, self.rad, self.gen):
-            if -40 < x < W + 40 and -40 < y < H + 40:
-                col = _thread_color(int(g), self.hue0)
-                if r <= 40:
-                    spr = _ball_sprite(col, float(r))
-                    v.surf.blit(spr, (x - spr.get_width() / 2, y - spr.get_height() / 2))
-                else:                                                 # 大きな玉は、その場で描く（明るい点を左上に 1 つ）
-                    v.circle(col, (x, y), r)
-                    v.circle(mix(col, (255, 255, 255), 0.35), (x - r * 0.33, y - r * 0.36), r * 0.3)
-                    v.circle(mix(col, (255, 255, 255), 0.7), (x - r * 0.36, y - r * 0.4), r * 0.13)
-        self.parts.draw(v)
+            if -60 < x < W + 60 and -60 < y < H + 60:
+                lux.put_ball(blits, shadows, _thread_color(int(g), self.pal), float(x), float(y), float(r), self.slot)
+        surf.blits(shadows)
+        surf.blits(blits)
+        self.parts.draw(surf)
         if self.stopped_at is not None:
-            shade = _shade(int(R) + 8)
-            shade.set_alpha(int(150 * min(1.0, (t - self.stopped_at) / 0.4)))
-            v.surf.blit(shade, (C[0] - shade.get_width() / 2, C[1] - shade.get_height() / 2))
+            ar.dim(surf, (t - self.stopped_at) / 0.4)
 
 
 # 回ごとに変える、条件の組。rounds = ラウンドごとの糸の本数（どちらの円も同じ）、speed = 玉の速さ。
@@ -259,9 +271,11 @@ def run_threads(v, rng, match=None):
     rounds = match["rounds"]
     flip = rng.random() < 0.5                       # どちらを上に置くか
     sides = [match["b"], match["a"]] if flip else [match["a"], match["b"]]
-    hue = rng.random()
-    cells = [_ThreadCell(random.Random(rng.randrange(1 << 30)), C, s["rule"], rounds, s["speed"], hue0=hue + 0.5 * i)
+    rng.random()                                    # 前は色の出だしに使っていた。乱数の進み方を変えないために残す（結果が変わらない）
+    pals = variants.pick(rng, lux.PAIRS)            # 上の円と下の円の、色の並び（回ごとに変わる）
+    cells = [_ThreadCell(random.Random(rng.randrange(1 << 30)), C, s["rule"], rounds, s["speed"], pal=pals[i], slot=i)
              for i, (s, C) in enumerate(zip(sides, (DUEL_TOP, DUEL_BOT)))]
+    spots = tuple((C[0], C[1], 560.0, mix((70, 86, 150), lux.accent(pals[i]), 0.22)) for i, C in enumerate((DUEL_TOP, DUEL_BOT)))
     n_step = 0
     winner, behind, done_at = None, 0.0, None
     lead_changes, last_lead = 0, None
@@ -301,25 +315,20 @@ def run_threads(v, rng, match=None):
             cell.tick_fx(1.0 / v.fps)
         t = v.t
         if not v.dry:
-            v.begin(bg=(0, 0, 0))
+            v.surf.blit(lux.backdrop(spots), (0, 0))
             for cell in cells:
                 cell.draw(v, t)
-            v.text(f"First to clear {len(rounds)} rounds wins", 74, (CX, 112))
-            for i, (cell, y) in enumerate(zip(cells, (196, 940))):
-                col = (255, 255, 255) if winner is None else (255, 214, 92) if i == winner else (130, 130, 138)
-                v.text(sides[i]["name"], 62, (CX - 235, y), color=col)
-                # ラウンドのしるし: 切り終えたラウンドは塗った丸、いまのラウンドは輪
-                won = len(cell.clear_times)
-                for j in range(len(rounds)):
-                    cx_ = CX + 60 + j * 46
-                    if j < won:
-                        v.circle(col, (cx_, y), 15)
-                    else:
-                        v.circle(col if j == cell.round else (95, 95, 102), (cx_, y), 15, width=4)
-                v.text(f"{cell.left}", 88, (CX + 330, y), color=col)
+            lux.bloom(v.surf)                                   # 文字は、にじませたあとに描く（くっきり読める）
+            lux.text(v.surf, f"FIRST TO CLEAR {len(rounds)} ROUNDS WINS", 60, (CX, 108), track=3)
+            for i, (cell, y) in enumerate(zip(cells, (182, 936))):
+                col = lux.INK if winner is None else lux.GOLD if i == winner else lux.MUTE
+                acc = lux.accent(pals[i]) if winner is None or i == winner else lux.MUTE
+                # 右の数字 = 残りの糸。その左の丸 = ラウンドのしるし（切り終えたラウンドは塗った丸、いまのラウンドは輪）
+                lux.header(v.surf, CX, y, 336, sides[i]["name"], acc, col, f"{cell.left}", "LEFT",
+                           pips=(len(cell.clear_times), cell.round, len(rounds)))
             if done_at is not None:
-                v.text(f"{sides[winner]['name']} WINS", 104, (CX, 1745), color=(255, 214, 92), outline=6)
-        v.end(glow=0.22)
+                lux.text(v.surf, f"{sides[winner]['name']} WINS", 100, (CX, 1745), color=lux.GOLD, track=3)
+        v.end(glow=0)
         if done_at is not None and v.t - done_at > v.hold(2.6):
             break
         if v.t > 75:

@@ -66,3 +66,11 @@
 |---|---|---|---|---|
 | `video/assets/hdri/studio_small_08_1k.hdr`（1.5MB） | Poly Haven「Studio Small 08」（作者 Sergej Majboroda） | CC0 | 2026-12-12 | まだなし（背景の光・映りこみ用） |
 | `video/assets/textures/wood_floor_deck/`（色・ざらつき・凹凸の 3 枚、2.2MB） | Poly Haven「Wood Floor Deck」 | CC0 | 2026-12-12 | まだなし（床・台を木にする用） |
+
+### 持ち主の返事待ち（まだ、この表に入れていない物）
+
+- **書体 Barlow Semi Condensed（ExtraBold・SemiBold の 2 つ、合わせて 0.2MB）。** 入手先は Google Fonts の公開リポジトリ（`google/fonts` の `ofl/barlowsemicondensed`）。
+  許可は **SIL Open Font License 1.1**（無料。動画での利用も、許可の文書を一緒に置いての再配布もできる。書体だけを売るのは不可）。**CC0 ではない。**
+  2026-12-31 に `video/assets/fonts/barlow/`（許可の文書 `OFL.txt` つき）へ取った。使うのは `lux.py`（`gearduel`・`threads` の文字）。
+  上の決まりは「CC0 のように、だれでも再配布できる素材だけ」なので、**公開の側に入れてよいかを持ち主に聞いている。返事が来るまで、この PC にだけ置く**
+  （ファイルが無い環境では、`lux.py` は標準の文字で描く）。
