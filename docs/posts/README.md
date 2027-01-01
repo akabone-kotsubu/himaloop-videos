@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2027-01-01 23:10 JST ／ 新しい動画が上に並びます
+最終更新: 2027-01-02 07:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 1/2（土） One cannon that keeps doubling, or a whole row from the start?
+
+- 種類: 条件の違う 3 つの砲台。壁を最初に壊すのは？ ／ 長さ: 42.3秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/cannons_202701020.mp4)**（cannons_202701020.mp4）
+- YouTube: https://www.youtube.com/shorts/8HL2iYSP-qo
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+One cannon that keeps doubling, or a whole row from the start?
+#simulation #satisfying #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+One cannon that keeps doubling, or a whole row from the start?
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ More balls or faster growth - which one wins?
 More balls or faster growth - which one wins?
 ````
 
----
-
-## 12/8（火） 1 ball, 2 pistons
-
-- 種類: 左右のピストンと壁にはさまれたボールが 2 個に増える ／ 長さ: 32.1秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/hammer_202612081.mp4)**（hammer_202612081.mp4）
-- YouTube: https://www.youtube.com/shorts/ofgTj7_vc9A
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-1 ball, 2 pistons
-#ballsimulation #asmr #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-1 ball, 2 pistons
-````
-
-これより古い 38 件は `video/posts.json` に残っています。
+これより古い 39 件は `video/posts.json` に残っています。
