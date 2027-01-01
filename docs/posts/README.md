@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2027-01-01 12:10 JST ／ 新しい動画が上に並びます
+最終更新: 2027-01-01 23:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 1/1（金） In the Hall of the Mountain King but the ball keeps growing
+
+- 種類: バウンドするたびに大きくなるボール（当たるたびに曲が進む。回ごとに入れ物の形と曲が変わる） ／ 長さ: 30.9秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/grow_202701011.mp4)**（grow_202701011.mp4）
+- YouTube: https://www.youtube.com/shorts/ulMAxilzSp0
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+In the Hall of the Mountain King but the ball keeps growing
+#bouncingball #oddlysatisfying #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+In the Hall of the Mountain King but the ball keeps growing
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ More balls or faster growth - which one wins?
 1 ball, 2 pistons
 ````
 
----
-
-## 12/8（火） HAMMER vs SWORD - who wins?
-
-- 種類: 武器を持ったボールの 1 対 1（当てるたびに強くなる） ／ 長さ: 27.4秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/weapon_202612080.mp4)**（weapon_202612080.mp4）
-- YouTube: https://www.youtube.com/shorts/7SE6kVTjWf8
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-HAMMER vs SWORD - who wins?
-#ballbattle #weaponball #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-HAMMER vs SWORD - who wins?
-````
-
-これより古い 37 件は `video/posts.json` に残っています。
+これより古い 38 件は `video/posts.json` に残っています。
