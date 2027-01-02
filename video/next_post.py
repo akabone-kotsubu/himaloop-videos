@@ -64,20 +64,28 @@ ROTATION_CYCLE = 59197
 #     （持ち主の返事、2027-01-02「bricksは外して」）。代わりは、見せた案のとおり towers2（最初は 1/13 夜。自分の番の 3 日前）。
 #     新しい型（gearduel・threads）が合格したら、そちらに替える。
 #     数字と色の組は、入れ替えで入った回だけ、前後の自分の番の回と別の組を選ぶ（sims_tower.run_towers2・variants.pick_swapped）
+#   hammer → threads（1/8 から）、bricks → gearduel: 新しい型 2 つ（見た目を作り直した版）が 4 本とも合格した
+#     （確認ページ、2027-01-02 17:47）。入れる日を見せて聞き、持ち主の返事（2027-01-02）「入れる」。
+#     threads の最初は 1/8 朝（hammer の番。それまで入っていた music は、1/7 までの回だけ）。
+#     gearduel の最初は 1/13 夜（bricks の番。towers2 は、この番では 1 回も出ないうちに替わった）。
+#     どちらも自分の番を持たない型なので、形と色の組は、その番の周の番号でそのまま選ぶ（続けて同じ組にならない）。
+#   同じ古い型の行が 2 つあるときは、始まりの日が遅いほうを使う（前の行を残すのは、済んだ回の数え方を変えないため）
 SWAPS = [("walls", "walls2", date(2026, 12, 29)),
          ("bomb", "gear", date(2026, 12, 29)),
          ("colorwar", "multiply", date(2026, 12, 31)),
          ("hammer", "music", date(2026, 12, 31)),
          ("battle", "beams", date(2026, 12, 31)),
-         ("bricks", "towers2", date(2027, 1, 5))]
+         ("bricks", "gearduel", date(2027, 1, 5)),
+         ("hammer", "threads", date(2027, 1, 8))]
 
 
 def swapped(kind, day):
-    """その日に、その型の番で出す型（入れ替えがなければ、そのまま）。"""
+    """その日に、その型の番で出す型（入れ替えがなければ、そのまま）。同じ型の行が 2 つあれば、始まりの日が遅いほう。"""
+    best = None
     for old, new, start in SWAPS:
-        if kind == old and day >= start:
-            return new
-    return kind
+        if kind == old and day >= start and (best is None or start >= best[0]):
+            best = (start, new)
+    return best[1] if best else kind
 
 
 def read_queue():

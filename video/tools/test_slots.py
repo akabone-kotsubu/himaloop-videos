@@ -189,21 +189,29 @@ def test_swap():
             check("1/8 夜", np_.rotation_pick(np_.date(2027, 1, 8), 1), ("multiply", 202701081))
         if (old_, new_) == ("hammer", "music"):
             check("12/23 朝", np_.rotation_pick(np_.date(2026, 12, 23), 0), ("hammer", 202612230))
-            check("1/8 朝", np_.rotation_pick(np_.date(2027, 1, 8), 0), ("music", 202701080))
-            check("1/10 朝", np_.rotation_pick(np_.date(2027, 1, 10), 0), ("music", 202701100))
-            check("1/16 昼", np_.noon_pick(np_.date(2027, 1, 16)), ("music", 1202701160))
+            check("1/10 朝", np_.rotation_pick(np_.date(2027, 1, 10), 0), ("music", 202701100))      # music の自分の番
+        # いまの決まり（2027-01-02 夜）: hammer の番は、1/8 朝から threads（music が入るのは 1/7 までの回だけ）。
+        # 同じ古い型の行が 2 つあるときは、始まりの日が遅いほうを使う（next_post.swapped）
+        if (old_, new_) == ("hammer", "threads"):
+            check("12/30 までは hammer", np_.swapped("hammer", np_.date(2026, 12, 30)), "hammer")
+            check("1/7 までは music", np_.swapped("hammer", np_.date(2027, 1, 7)), "music")
+            check("1/8 朝", np_.rotation_pick(np_.date(2027, 1, 8), 0), ("threads", 202701080))
+            check("1/24 朝", np_.rotation_pick(np_.date(2027, 1, 24), 0), ("threads", 202701240))
+            check("1/16 昼", np_.noon_pick(np_.date(2027, 1, 16)), ("threads", 1202701160))
+            check("自分の番を持たない型（周はそのまま）", np_.swapped_in("threads", np_.date(2027, 1, 8)), None)
         if (old_, new_) == ("battle", "beams"):
             check("12/24 朝", np_.rotation_pick(np_.date(2026, 12, 24), 0), ("battle", 202612240))
             check("1/9 朝", np_.rotation_pick(np_.date(2027, 1, 9), 0), ("beams", 202701090))
             check("1/14 夜", np_.rotation_pick(np_.date(2027, 1, 14), 1), ("beams", 202701141))
             check("1/17 昼", np_.noon_pick(np_.date(2027, 1, 17)), ("beams", 1202701170))
-        # いまの決まり（2027-01-02）: 12/28 夜の bricks はそのまま（もう出た回）。1/13 夜から towers2。towers2 の自分の番（1/16 夜）はそのまま
-        if (old_, new_) == ("bricks", "towers2"):
+        # いまの決まり（2027-01-02 夜）: 12/28 夜の bricks はそのまま（もう出た回）。1/13 夜から gearduel
+        # （1/2 の昼に towers2 を入れたが、1 回も出ないうちに、合格した gearduel に替えた）。towers2 の自分の番（1/16 夜）はそのまま
+        if (old_, new_) == ("bricks", "gearduel"):
             check("12/28 夜", np_.rotation_pick(np_.date(2026, 12, 28), 1), ("bricks", 202612281))
-            check("1/13 夜", np_.rotation_pick(np_.date(2027, 1, 13), 1), ("towers2", 202701131))
+            check("1/13 夜", np_.rotation_pick(np_.date(2027, 1, 13), 1), ("gearduel", 202701131))
             check("1/16 夜", np_.rotation_pick(np_.date(2027, 1, 16), 1), ("towers2", 202701161))
-            check("1/13 夜は入れ替えで入った枠", np_.swapped_in("towers2", np_.date(2027, 1, 13)), 1)
             check("1/16 夜は自分の番", np_.swapped_in("towers2", np_.date(2027, 1, 16)), None)
+            check("自分の番を持たない型（周はそのまま）", np_.swapped_in("gearduel", np_.date(2027, 1, 13)), None)
 
 
 def test_real_noon_end():
@@ -324,7 +332,10 @@ def test_titles_differ():
 def test_swapped_picks():
     """型の入れ替えでほかの型の番に入った回の組（variants.pick_swapped。いまは beams の色）は、前後の回と別になる。自分の番の回は、pick と同じ。"""
     import engine
-    kinds = sorted({new for _old, new, _start in np_.SWAPS if new in np_.ROTATION} - set(variants.SWAP_BY_CYCLE))
+    # いまも入れ替え先になっている型だけを見る（music は、hammer の番が 1/8 から threads に替わったので、もう入らない）
+    far = np_.date(2099, 1, 1)
+    kinds = sorted({new for old, new, _start in np_.SWAPS if new in np_.ROTATION and np_.swapped(old, far) == new}
+                   - set(variants.SWAP_BY_CYCLE))
     check("手で付けたシード", variants.pick_swapped(engine.Rng(7), list(range(5)), 4, "beams"), (7 + 4) % 5)
     for kind in kinds:
         first = max(start for _old, new, start in np_.SWAPS if new == kind) - timedelta(days=20)
@@ -360,6 +371,9 @@ def test_songs_differ():
     if not any(new == "music" for _old, new, _start in np_.SWAPS) or "music" not in np_.ROTATION:
         return
     first = max(start for _old, new, start in np_.SWAPS if new == "music") - timedelta(days=20)
+    # 2027-01-02 夜: hammer の番は 1/8 から threads に替わった。music がほかの番に入る回は、昼の枠がある設定のときしか残らない。
+    # music がいまも入れ替え先のとき（still）だけ、「入れ替えで入った回を試せたか」まで確かめる。自分の番の曲は、いつも確かめる
+    still = any(np_.swapped(old, np_.date(2099, 1, 1)) == "music" for old, new, _start in np_.SWAPS if new == "music")
     for noon_start in (first, D):                    # 昼の枠がある間・ない間
         np_.NOON_START, np_.NOON_END = noon_start, None
         was, moved = None, 0
@@ -375,7 +389,7 @@ def test_songs_differ():
             if was is not None and not (own and was[1]) and song == was[0]:
                 raise AssertionError(f"music: {was[2]} と {day} が同じ曲になる（{song}）")
             was = (song, own, day)
-        if not moved:
+        if still and not moved:
             raise AssertionError("入れ替えで入った music の回が、試せていない")
     np_.NOON_START, np_.NOON_END = D, None
 

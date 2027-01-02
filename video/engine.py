@@ -227,6 +227,95 @@ class Audio:
         return buf
 
 
+# ---------------------------------------------------------------- 音の大きさをそろえる
+# 2027-01-02、持ち主の指示「適正な音量を検討して揃える」。調べた中身と決め方は video/KNOWHOW.md の §8。
+# それまでは「いちばん大きい山の高さ」だけをそろえていたので、音の詰まり方によって、聞こえる大きさが型ごとに違った
+# （新しい 10 本で −20.4〜−14.7 LUFS、まん中 −17.7）。ここで「全体の聞こえる大きさ」を LOUD_TARGET にそろえる。
+#   −14 LUFS にした理由: YouTube は −14 あたりを基準に、大きい動画を下げる（小さい動画は上げない）と広く測られている。
+#   −14 より小さいと、ほかの動画より小さく聞こえたままになる。−14 より大きくしても下げられるだけで、山を強く潰すぶん音が荒れる。
+#   公式に公表された数字はない（TikTok も同じ）。山の上限は −1.5 dB（圧縮で山が少し伸びても 0 を超えないように）。
+# 音の中身（どの音がいつ鳴るか）は変えない。全体を同じ倍率で上げ下げし、上限を超える山だけを短い時間おさえる。
+# 前の形で作るとき（聞き比べ用）: 環境変数 HIMALOOP_LOUD=0
+LOUD_TARGET = float(os.environ.get("HIMALOOP_LOUD", "-14") or 0)    # 全体の大きさ（LUFS）。0 なら、そろえない
+LOUD_CEIL = 10 ** (-1.5 / 20)                                       # 山の上限（1.0 が、記録できるいちばん大きい値）
+LOUD_MAX_GAIN = 12.0                                                # 上げる幅の上限（dB）。ほとんど音のない回を、むりに上げない
+
+
+def _k_weight(x):
+    """人の耳の感じ方に合わせた重み（高い音を少し持ち上げ、ごく低い音を切る）をかけた波形。ITU-R BS.1770 の決まり。"""
+    n = len(x)
+    m = n + SR                                      # 後ろに 1 秒の無音を足して計算する（終わりの音が頭へ回りこまないように）
+    z = np.exp(-2j * np.pi * np.fft.rfftfreq(m))
+
+    def biquad(b, a):
+        return (b[0] + b[1] * z + b[2] * z * z) / (a[0] + a[1] * z + a[2] * z * z)
+
+    k = math.tan(math.pi * 1681.974450955533 / SR)          # 高い音の持ち上げ（約 +4 dB）
+    vh, q = 10 ** (3.999843853973347 / 20), 0.7071752369554196
+    vb = vh ** 0.4996667741545416
+    a0 = 1 + k / q + k * k
+    shelf = biquad([(vh + vb * k / q + k * k) / a0, 2 * (k * k - vh) / a0, (vh - vb * k / q + k * k) / a0],
+                   [1.0, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0])
+    k = math.tan(math.pi * 38.13547087602444 / SR)           # ごく低い音を切る
+    q = 0.5003270373238773
+    a0 = 1 + k / q + k * k
+    high = biquad([1.0, -2.0, 1.0], [1.0, 2 * (k * k - 1) / a0, (1 - k / q + k * k) / a0])
+    return np.fft.irfft(np.fft.rfft(x, m) * shelf * high, m)[:n]
+
+
+def loudness(x, channels=2):
+    """全体の聞こえる大きさ（LUFS）。測り方は ITU-R BS.1770（0.4 秒ずつ測り、静かすぎる所は数えない）。
+    同じ波形を左右から出すので channels=2。音がほとんどなければ None。"""
+    blk, hop = int(0.4 * SR), int(0.1 * SR)
+    if len(x) < blk:
+        return None
+    y = _k_weight(np.asarray(x, dtype=np.float64))
+    c = np.concatenate(([0.0], np.cumsum(y * y)))
+    starts = np.arange(0, len(y) - blk + 1, hop)
+    power = (c[starts + blk] - c[starts]) / blk * channels
+    level = -0.691 + 10 * np.log10(np.maximum(power, 1e-12))
+    keep = level > -70.0
+    if not keep.any():
+        return None
+    keep &= level > -0.691 + 10 * math.log10(float(power[keep].mean())) - 10.0
+    if not keep.any():
+        return None
+    return -0.691 + 10 * math.log10(float(power[keep].mean()))
+
+
+def _limit(x, ceil):
+    """上限を超える山だけを、その前後 8 ミリ秒ずつをかけて、なめらかにおさえる（ほかの所は 1 つも変えない）。"""
+    need = np.minimum(1.0, ceil / np.maximum(np.abs(x), 1e-9))
+    if float(need.min()) >= 1.0:
+        return x
+    n, w = len(x), int(0.008 * SR)
+    k = 2 * w + 1
+    pad = np.concatenate((np.ones(w), need, np.ones(w + k)))
+    pad = np.concatenate((pad, np.ones(-len(pad) % k))).reshape(-1, k)
+    fwd = np.minimum.accumulate(pad, axis=1).ravel()
+    bwd = np.minimum.accumulate(pad[:, ::-1], axis=1)[:, ::-1].ravel()
+    low = np.minimum(bwd[:n], fwd[k - 1:k - 1 + n])         # 前後 8 ミリ秒の中で、いちばん強くおさえる倍率
+    c = np.concatenate(([0.0], np.cumsum(np.concatenate((np.full(w, low[0]), low, np.full(w, low[-1]))))))
+    return x * np.minimum(1.0, (c[k:k + n] - c[:n]) / k)    # その倍率を、同じ幅でならす（急に変えると、音が割れる）
+
+
+def level_audio(buf):
+    """全体の聞こえる大きさを LOUD_TARGET にそろえた波形を返す。山をおさえると少し小さくなるので、測り直して合わせる。"""
+    if not LOUD_TARGET or not len(buf):
+        return buf
+    x, total = np.asarray(buf, dtype=np.float64), 0.0
+    for _ in range(4):
+        now = loudness(x)
+        if now is None:
+            break
+        step = min(LOUD_TARGET - now, LOUD_MAX_GAIN - total)
+        if abs(step) < 0.05:
+            break
+        total += step
+        x = _limit(x * 10 ** (step / 20), LOUD_CEIL)
+    return x.astype(np.float32)
+
+
 # ---------------------------------------------------------------- video
 class Video:
     def __init__(self, out_path, fps=60, preview=False, dry=False):
@@ -332,10 +421,12 @@ class Video:
         if self.cut > 0:                    # 終わりを短くした型は、余韻の途中で切れる。最後の 0.2 秒でなめらかに消す
             k = min(len(buf), int(0.2 * SR))
             buf[len(buf) - k:] *= np.linspace(1.0, 0.0, k, dtype=np.float32)
-        pcm = (buf * 32767).astype(np.int16)
+        pcm = (level_audio(buf) * 32767).astype(np.int16)
+        if LOUD_TARGET:                     # 左右に同じ波形を書く（1 本だけ渡すと、ffmpeg が左右へ分けるときに 3 dB 下げる）
+            pcm = np.repeat(pcm[:, None], 2, axis=1)
         wav_path = self.out_path + ".a.wav"
         with wave.open(wav_path, "wb") as wf:
-            wf.setnchannels(1)
+            wf.setnchannels(2 if LOUD_TARGET else 1)
             wf.setsampwidth(2)
             wf.setframerate(SR)
             wf.writeframes(pcm.tobytes())

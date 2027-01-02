@@ -59,10 +59,6 @@
   29.42,
   "seed 202701102: 1 -> 220 balls, then every ball bursts into 3"
  ],
- "music 202701080": [
-  24.57,
-  "seed 202701080: 62 notes"
- ],
  "music 202701100": [
   27.87,
   "seed 202701100: 104 notes"
@@ -70,6 +66,10 @@
  "rings 202701041": [
   29.13,
   "seed 202701041: escaped in 27.1s"
+ ],
+ "threads 202701080": [
+  24.1,
+  "seed 202701083: CUT = BIGGER wins (the other side: round 3, 16 strings left)"
  ],
  "towers 202701050": [
   46.72,
