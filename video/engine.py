@@ -233,11 +233,12 @@ class Audio:
 # （新しい 10 本で −20.4〜−14.7 LUFS、まん中 −17.7）。ここで「全体の聞こえる大きさ」を LOUD_TARGET にそろえる。
 #   −14 LUFS にした理由: YouTube は −14 あたりを基準に、大きい動画を下げる（小さい動画は上げない）と広く測られている。
 #   −14 より小さいと、ほかの動画より小さく聞こえたままになる。−14 より大きくしても下げられるだけで、山を強く潰すぶん音が荒れる。
-#   公式に公表された数字はない（TikTok も同じ）。山の上限は −1.5 dB（圧縮で山が少し伸びても 0 を超えないように）。
+#   公式に公表された数字はない（TikTok も同じ）。山の上限は −2.5 dB。圧縮（AAC）のあとで測ると、山が最大 1.1 dB 伸びた
+#   （28 型を測って、いちばん伸びたのは weapon）。広く使われている目安「圧縮のあとの山は −1 dB まで」に収まるよう、余裕を取ってある。
 # 音の中身（どの音がいつ鳴るか）は変えない。全体を同じ倍率で上げ下げし、上限を超える山だけを短い時間おさえる。
 # 前の形で作るとき（聞き比べ用）: 環境変数 HIMALOOP_LOUD=0
 LOUD_TARGET = float(os.environ.get("HIMALOOP_LOUD", "-14") or 0)    # 全体の大きさ（LUFS）。0 なら、そろえない
-LOUD_CEIL = 10 ** (-1.5 / 20)                                       # 山の上限（1.0 が、記録できるいちばん大きい値）
+LOUD_CEIL = 10 ** (-2.5 / 20)                                       # 山の上限（1.0 が、記録できるいちばん大きい値）
 LOUD_MAX_GAIN = 12.0                                                # 上げる幅の上限（dB）。ほとんど音のない回を、むりに上げない
 
 
@@ -284,17 +285,18 @@ def loudness(x, channels=2):
 
 
 def _limit(x, ceil):
-    """上限を超える山だけを、その前後 8 ミリ秒ずつをかけて、なめらかにおさえる（ほかの所は 1 つも変えない）。"""
+    """上限を超える山だけを、その前後 12 ミリ秒ずつをかけて、なめらかにおさえる（ほかの所は 1 つも変えない）。
+    幅が短いと、低い音（80 ヘルツの「ドン」は 1 往復が 12.5 ミリ秒）の 1 往復ごとに倍率が揺れて、音が濁る。"""
     need = np.minimum(1.0, ceil / np.maximum(np.abs(x), 1e-9))
     if float(need.min()) >= 1.0:
         return x
-    n, w = len(x), int(0.008 * SR)
+    n, w = len(x), int(0.012 * SR)
     k = 2 * w + 1
     pad = np.concatenate((np.ones(w), need, np.ones(w + k)))
     pad = np.concatenate((pad, np.ones(-len(pad) % k))).reshape(-1, k)
     fwd = np.minimum.accumulate(pad, axis=1).ravel()
     bwd = np.minimum.accumulate(pad[:, ::-1], axis=1)[:, ::-1].ravel()
-    low = np.minimum(bwd[:n], fwd[k - 1:k - 1 + n])         # 前後 8 ミリ秒の中で、いちばん強くおさえる倍率
+    low = np.minimum(bwd[:n], fwd[k - 1:k - 1 + n])         # 前後 12 ミリ秒の中で、いちばん強くおさえる倍率
     c = np.concatenate(([0.0], np.cumsum(np.concatenate((np.full(w, low[0]), low, np.full(w, low[-1]))))))
     return x * np.minimum(1.0, (c[k:k + n] - c[:n]) / k)    # その倍率を、同じ幅でならす（急に変えると、音が割れる）
 

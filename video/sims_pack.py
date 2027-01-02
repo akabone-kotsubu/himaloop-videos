@@ -9,6 +9,7 @@
 """
 
 import math
+import os
 import random
 
 import numpy as np
@@ -16,6 +17,7 @@ import pygame
 import pygame.gfxdraw
 import pymunk
 
+import lux
 import variants
 
 from engine import ARP_PAT, ARP_PROG, CX, CY, H, W, Particles, Video, hsv, mix, penta
@@ -685,11 +687,83 @@ def _squeeze_color(g, look=None):
     return tuple(int(c) for c in hsv(h0 + step * g / SQUEEZE_STEPS, 0.85, 1.0))
 
 
+# ---- 見た目の描き直し（2027-01-02。持ち主の返事「描き直す」。経緯は video/FEEDBACK.md の同じ日の節）
+# gearduel・threads で合格した見た目（lux.py: 濃淡のある背景、金属の枠の舞台、つやのある玉と影、書体つきの文字）で、
+# gear・gear2 の絵だけを描き直す。玉の動き・長さ・結果・音は 1 つも変わらない（絵の部分は乱数を使わない）。
+# 順番待ちの動画の見た目が変わるので、持ち主が見本に「合格」を出した型だけを LUX_ON に入れる。
+# それまでは、環境変数で名前を挙げた型だけ新しい見た目になる:  HIMALOOP_LUX=gear,gear2  （見本を作るとき。all で全部）
+LUX_ON = set()
+_LUX_TRY = {s.strip() for s in os.environ.get("HIMALOOP_LUX", "").split(",") if s.strip()}
+# 玉の色の並び（SQUEEZE_LOOKS と同じ順。回ごとに替わる）。決まりは前と同じ: 1 回潰されるたびに 1 段進む
+GEAR_LUX_PALS = [lux.COOL, lux.WARM, lux.LIME, lux.ROSE,
+                 [(120, 240, 200), (200, 240, 110), (255, 210, 80), (255, 150, 70)]]
+
+
+def lux_look(name):
+    """この型を、描き直した見た目で作るか。"""
+    return name in LUX_ON or name in _LUX_TRY or "all" in _LUX_TRY
+
+
+def _gear_lux_draw(v, t, ar, steps, balls, squeezes, rad, arms, cap, pairs, done_at, warn_at):
+    """gear・gear2 の 1 コマを、lux.py の部品で描く。乱数は使わない。"""
+    surf, C = v.surf, ar.C
+    surf.blit(lux.backdrop(((C[0], C[1], 640.0, mix((70, 86, 150), ar.accent, 0.22)),)), (0, 0))
+    broke = None if done_at is None else t - done_at
+    # 上限に届いてから割れるまで、枠の「進み具合の線」が明るく脈を打つ（前の絵の、赤い点滅の代わり）
+    hot = 0.0 if warn_at is None or broke is not None else 0.5 + 0.5 * math.sin((t - warn_at) * 20.0)
+    ar.draw_dish(surf, progress=len(balls) / float(cap), broke=broke, hot=hot)
+    # ---- 玉（影を全部描いてから、玉）。色は、潰された回数で決まる
+    sh = lux.shadow(rad)
+    ox, oy = 0.26 * rad - sh.get_width() / 2, 0.36 * rad - sh.get_height() / 2
+    shadows, blits = [], []
+    for body, _c, _col, _n in balls:
+        x, y = body.position.x, body.position.y
+        if -20 < x < W + 20 and -20 < y < H + 20:
+            spr = lux.ball(lux.ramp(ar.pal, squeezes.get(body, 0), steps), rad)
+            shadows.append((sh, (x + ox, y + oy)))
+            blits.append((spr, (x - spr.get_width() / 2, y - spr.get_height() / 2)))
+    surf.blits(shadows)
+    surf.blits(blits)
+    # ---- アームと歯車（2 倍の大きさの重ね絵に描いて縮める）: 床に落ちる影 → 暗い輪郭 → 金属の胴 → 右下の暗い面 → 左上の明るい筋
+    gone = min(1.0, broke / 0.3) if (broke is not None and pairs > 1) else 0.0     # 4 本・6 本の形は、割れたあと 0.3 秒で消える
+    if gone < 1.0:
+        lay = ar.layer
+        lay.clear()
+        worlds = []
+        for rotor, pts, _a, _b in arms:
+            ca, sa = math.cos(rotor.angle), math.sin(rotor.angle)
+            worlds.append([ar.to_layer((C[0] + x * ca - y * sa, C[1] + x * sa + y * ca)) for x, y in pts])
+        for colr, wd, off in (((0, 0, 0, 96), 23.0, (7.0, 10.0)), ((28, 32, 46, 255), 23.0, (0.0, 0.0)),
+                              ((140, 148, 178, 255), 16.0, (0.0, 0.0)), ((96, 104, 134, 255), 5.0, (2.6, 3.6)),
+                              ((226, 232, 248, 255), 4.6, (-2.6, -3.6))):
+            for world in worlds:
+                lux.stroke(lay.big, colr, world, wd * 2.0, (off[0] * 2.0, off[1] * 2.0))
+        ga = t * 1.6
+        c2 = ar.to_layer(C)
+        for colr, sc in (((28, 32, 46, 255), 1.17), ((216, 222, 240, 255), 1.0)):
+            teeth = []
+            for i in range(24):
+                a = ga + i * math.tau / 24
+                rr = (34 if i % 2 == 0 else 24) * 2.0 * sc
+                for da in (-0.07, 0.07):
+                    teeth.append((c2[0] + math.cos(a + da) * rr, c2[1] + math.sin(a + da) * rr))
+            pygame.draw.polygon(lay.big, colr, teeth)
+        pygame.draw.circle(lay.big, (98, 106, 134, 255), c2, 30)
+        pygame.draw.circle(lay.big, (238, 242, 252, 255), c2, 18)
+        lay.put(surf, ar.org, alpha=int(255 * (1 - gone)))
+    lux.bloom(surf)                                 # 文字は、にじませたあとに描く（くっきり読める）
+    lux.text(surf, "SQUEEZED = x2", 96, (CX, 250), track=3)
+    lux.number(surf, f"{len(balls)}", 150, (CX, C[1] + ar.R + 152), align="center")
+    lux.text(surf, "BALLS", 46, (CX, C[1] + ar.R + 258), color=mix(lux.MUTE, lux.INK, 0.25), weight="s", track=6)
+
+
 def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True, span=3.6, look=None, settle=None,
              pull=0.0, swirl=0.0, calm=False, _probe=None, rec=None):
     """円の中心の歯車に、半円のアームが 2 本付いて逆向きに回る。2 本のアームがすれ違うときに
     あいだに挟まれて潰されたボールは 2 個に増える。増えるほど粒が小さくなり、最後は円が割れる。"""
     state0 = rng.getstate()                     # 出だしを試し直すときに、乱数をここへ戻す
+    fancy = not v.dry and lux_look("gear" if pairs is None else "gear2")       # 描き直した見た目で描くか（絵だけの話）
+    arena = None
     if pairs is None:                           # 型「gear」として呼ばれたとき: 回ごとの形と色を選ぶ
         # kind="gear": 2026-12-29 から bomb の番にも gear が出る（next_post.SWAPS）。その回は、前後の gear と別の組になる
         shape = variants.pick(rng, GEAR_SHAPES, kind="gear")
@@ -924,7 +998,15 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
                         "pts": [[list(q) for q in pts_] for _r, pts_, _a, _b in arms] if not rec else None,
                         "pairs": pairs, "R": R})
 
-        if not v.dry:
+        if fancy:
+            if arena is None:
+                pal = GEAR_LUX_PALS[SQUEEZE_LOOKS.index(look) if look in SQUEEZE_LOOKS else 0]
+                arena = lux.Arena(C, R, pal)
+                arena.layer.tint = (28, 32, 46)     # 重ね絵にはアームを描く（ふちの色を、アームの輪郭の色にそろえる）
+            _gear_lux_draw(v, t, arena, max(8, math.ceil(math.log2(cap))), balls, squeezes, rad, arms, cap, pairs, done_at,
+                           cap_at if cap_at is not None else full_at)
+            v.cta(cap_at if cap_at is not None else full_at, "What should we squeeze next?", 352)
+        elif not v.dry:
             v.begin(bg=(0, 0, 0))
             for x, y, col in pos:
                 if -20 < x < W + 20 and -20 < y < H + 20:
@@ -969,7 +1051,7 @@ def run_gear(v, rng, pairs=None, rho=150.0, slow=1.0, cap=1000, by_squeezes=True
             v.text(f"{len(balls)}", 150, (CX, CY + R + 180))
             # 終わり方の試し（engine.END_CTA）: 上限に届いて円が点滅しはじめた時から、文字を重ねる
             v.cta(cap_at if cap_at is not None else full_at, "What should we squeeze next?", 352)
-        v.end(glow=0.22)
+        v.end(glow=0.0 if fancy else 0.22)
         if done_at is not None and v.t - done_at > v.hold(2.6):
             break
         if _probe is not None and v.t > 3.0:
