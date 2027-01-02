@@ -60,11 +60,16 @@ ROTATION_CYCLE = 59197
 #     （registry.py の "title_by": "turn"・variants.turn_of）、music は入れ替えで入った回だけ、
 #     前後の自分の番の回と別の曲を選ぶ（sims_course.pick_song・variants.near_own_seeds）。動画の中身は、どの型も変えていない。
 #     hammer の番は、新しい型が合格したら、そちらに替える
+#   bricks → towers2: bricks は 3 回とも 2,000 回未満（1,353／1,328／1,308）で、外すと決まった
+#     （持ち主の返事、2027-01-02「bricksは外して」）。代わりは、見せた案のとおり towers2（最初は 1/13 夜。自分の番の 3 日前）。
+#     新しい型（gearduel・threads）が合格したら、そちらに替える。
+#     数字と色の組は、入れ替えで入った回だけ、前後の自分の番の回と別の組を選ぶ（sims_tower.run_towers2・variants.pick_swapped）
 SWAPS = [("walls", "walls2", date(2026, 12, 29)),
          ("bomb", "gear", date(2026, 12, 29)),
          ("colorwar", "multiply", date(2026, 12, 31)),
          ("hammer", "music", date(2026, 12, 31)),
-         ("battle", "beams", date(2026, 12, 31))]
+         ("battle", "beams", date(2026, 12, 31)),
+         ("bricks", "towers2", date(2027, 1, 5))]
 
 
 def swapped(kind, day):
@@ -100,9 +105,13 @@ POSTS = os.path.join(HERE, "posts.json")
 #     （約 8 日前・約 8 日後の本線の回とも、前後の昼の回とも、同じ組にならない。組が 3 つ以上ある型）
 #   ・予約リスト（post_queue.txt）は本線だけが使う
 # やめるとき: NOON_END に「昼の枠をなくす最初の日」を入れる（NOON_START は消さない。出た回の記録を読むのに使う）
+# 2027-01-05 から止めた（持ち主の指示、2027-01-02「昼の枠は5日に止めて様子を見て」。最後の昼の回は 1/4）。
+#   12/28 からほとんどの回が同じ型の前の回を下回り、1 日 3 本のせいかどうかを見るため。
+#   また始めるときの注意: いまの式は期間を 1 つしか持てない。NOON_END を None に戻すと、止めていた日にも昼の回があったことになる
+#   （同じ型の前後の回の数え方が変わる）。期間を 2 つ持てる形に直してから始める
 NOON_TIME = (12, 10)
 NOON_START = date(2026, 12, 22)     # この日から昼の枠がある。それより前の日は、今までどおり 1 日 2 回
-NOON_END = None                     # この日から昼の枠がない（None なら続ける）
+NOON_END = date(2027, 1, 5)         # この日から昼の枠がない（None なら続ける）
 NOON_SEED = 1_000_000_000
 NOON_CYCLE_SHIFT = 1
 NOON = 2                           # 枠の番号。0 = 朝、1 = 夜（本線）、2 = 昼

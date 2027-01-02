@@ -24,6 +24,7 @@ import variants              # noqa: E402
 
 JST = np_.JST
 D = date(2030, 3, 10)        # 試しに使う日（昼の枠がある日として扱う）
+REAL = (np_.NOON_START, np_.NOON_END)      # next_post.py に書いてある、本物の昼の枠の期間（test_real_noon_end が使う）
 
 
 def at(day, h, m):
@@ -196,6 +197,35 @@ def test_swap():
             check("1/9 朝", np_.rotation_pick(np_.date(2027, 1, 9), 0), ("beams", 202701090))
             check("1/14 夜", np_.rotation_pick(np_.date(2027, 1, 14), 1), ("beams", 202701141))
             check("1/17 昼", np_.noon_pick(np_.date(2027, 1, 17)), ("beams", 1202701170))
+        # いまの決まり（2027-01-02）: 12/28 夜の bricks はそのまま（もう出た回）。1/13 夜から towers2。towers2 の自分の番（1/16 夜）はそのまま
+        if (old_, new_) == ("bricks", "towers2"):
+            check("12/28 夜", np_.rotation_pick(np_.date(2026, 12, 28), 1), ("bricks", 202612281))
+            check("1/13 夜", np_.rotation_pick(np_.date(2027, 1, 13), 1), ("towers2", 202701131))
+            check("1/16 夜", np_.rotation_pick(np_.date(2027, 1, 16), 1), ("towers2", 202701161))
+            check("1/13 夜は入れ替えで入った枠", np_.swapped_in("towers2", np_.date(2027, 1, 13)), 1)
+            check("1/16 夜は自分の番", np_.swapped_in("towers2", np_.date(2027, 1, 16)), None)
+
+
+def test_real_noon_end():
+    """いまの決まり: 昼の枠をやめた日（next_post.NOON_END）からは、12:10 の呼び出しが来ても何も出さない。前の日までは昼がある。"""
+    np_.NOON_START, np_.NOON_END = REAL
+    end = np_.NOON_END
+    if end is None:
+        np_.NOON_START, np_.NOON_END = D, None
+        return
+    prev = end - timedelta(days=1)
+    order = [(day, idx) for _n, _s, day, idx in np_.upcoming_slots(8, at(prev, 6, 0))]
+    check("やめる前の日の並び", [i for d, i in order if d == prev], [0, np_.NOON, 1])
+    check("やめた日の並び", [i for d, i in order if d == end], [0, 1])
+    check("やめた次の日の並び", [i for d, i in order if d == end + timedelta(days=1)], [0, 1])
+    morning = post(at(end, 7, 11), main_seed(end, 0))
+    check("やめた日の昼の呼び出し", with_posts([morning], lambda: np_.due(at(end, 12, 10))), None)
+    check("やめた日の昼の予備", with_posts([morning], lambda: np_.due(at(end, 13, 10))), None)
+    check("やめた日の夜の呼び出し", with_posts([morning], lambda: np_.due(at(end, 23, 10))), "main")
+    # 朝の呼び出しが失敗した日は、昼の呼び出しが朝の動画を出す（昼の枠がなくても）
+    night_prev = post(at(prev, 23, 11), main_seed(prev, 1))
+    check("やめた日に朝が失敗 → 昼の呼び出し", with_posts([night_prev], lambda: np_.due(at(end, 12, 10))), "main")
+    np_.NOON_START, np_.NOON_END = D, None
 
 
 def test_variants_differ():
@@ -392,7 +422,7 @@ def main():
     np_.read_queue = lambda: ([], [])            # 予約リストの中身に左右されないように（本線の式だけを見る）
     try:
         for fn in (test_main_unchanged, test_noon_placement, test_noon_far_from_main, test_variants_differ, test_swap,
-                   test_titles_differ, test_swapped_picks, test_songs_differ, test_due):
+                   test_real_noon_end, test_titles_differ, test_swapped_picks, test_songs_differ, test_due):
             fn()
             print(f"ok   {fn.__name__}: {fn.__doc__.strip()}")
     except AssertionError as e:

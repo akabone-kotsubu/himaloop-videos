@@ -97,11 +97,13 @@ COLOR_SETS = [
 
 def run_towers2(v, rng):
     """towers の別バージョン: 階ごとに 2 倍（か 3 倍）／毎秒決まった数ずつ増える／最初から大勢で増えない。
-    回ごとに、数字の組・階の数・塔の色が変わる。"""
-    mul, a, per_sec, big, hp_list = variants.pick(rng, PRESETS_TIME)
+    回ごとに、数字の組・階の数・塔の色が変わる。
+    型の入れ替え（next_post.SWAPS の bricks → towers2。2027-01-02）でほかの型の番に入った回は、
+    前後の自分の番の回と別の組にする（variants.pick_swapped）。自分の番の回と、手で付けたシードの回は、今までどおり。"""
+    mul, a, per_sec, big, hp_list = variants.pick_swapped(rng, PRESETS_TIME, 0, "towers2")
     rng.choice((0,))                           # 以前は組をくじで選んでいた。同じだけ乱数を進めておく
     meta = run_towers(v, rng, setup=([("x", mul, a), ("s", per_sec, per_sec), ("=", 0, big)], hp_list), luck=0.02,
-                      colors=variants.pick(rng, COLOR_SETS))
+                      colors=variants.pick_swapped(rng, COLOR_SETS, 0, "towers2"))
     meta["fill"] = {"mul": str(mul), "per": _fmt(per_sec), "big": _fmt(big), "floors": str(len(hp_list))}
     return meta
 
