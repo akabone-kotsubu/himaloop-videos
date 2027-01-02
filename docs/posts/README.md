@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2027-01-02 12:10 JST ／ 新しい動画が上に並びます
+最終更新: 2027-01-02 23:11 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 1/2（土） Every squeeze makes it worse
+
+- 種類: 歯車の2本のアームに挟まれて潰されたボールが2個に増える ／ 長さ: 28.0秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/gear_202701021.mp4)**（gear_202701021.mp4）
+- YouTube: https://www.youtube.com/shorts/4yAg_zg3ibA
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Every squeeze makes it worse
+#ballsimulation #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Every squeeze makes it worse
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Ode to Joy played by a bouncing ball
 Ode to Joy played by a bouncing ball
 ````
 
----
-
-## 12/9（水） Last ball standing wins
-
-- 種類: HP 制のボールバトル（最後の 1 個が勝ち） ／ 長さ: 26.6秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/battle_202612092.mp4)**（battle_202612092.mp4）
-- YouTube: https://www.youtube.com/shorts/lxc2InXlDU0
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-Last ball standing wins
-#ballbattle #battleroyale #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-Last ball standing wins
-````
-
-これより古い 40 件は `video/posts.json` に残っています。
+これより古い 41 件は `video/posts.json` に残っています。
