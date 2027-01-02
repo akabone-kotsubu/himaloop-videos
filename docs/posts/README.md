@@ -1,6 +1,6 @@
 # 投稿一覧
 
-最終更新: 2027-01-02 07:10 JST ／ 新しい動画が上に並びます
+最終更新: 2027-01-02 12:10 JST ／ 新しい動画が上に並びます
 
 YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouTube の約 10 分後に Buffer 経由）。
 下のリンクと文面は、手で投稿し直したいとき用です。
@@ -11,6 +11,27 @@ YouTube・TikTok・X へは自動で投稿されます（TikTok と X は、YouT
 2. 「TikTok の投稿画面を開く」を押し、保存した mp4 を選ぶ
 3. 下の文面の右上にあるコピーボタンを押し、説明欄に貼って投稿する
 4. X も同じ手順で、X 用の文面を貼る
+
+---
+
+## 1/2（土） Each ball that escapes adds 2 more
+
+- 種類: 脱出するたびにボールが 2 個増える ／ 長さ: 35.9秒
+- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/multiply_1202701020.mp4)**（multiply_1202701020.mp4）
+- YouTube: https://www.youtube.com/shorts/Gq2E24DHaDc
+
+**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
+
+````text
+Each ball that escapes adds 2 more
+#bouncingball #ballescape #satisfying #simulation #fyp
+````
+
+**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
+
+````text
+Each ball that escapes adds 2 more
+````
 
 ---
 
@@ -1251,25 +1272,4 @@ Last ball standing wins
 Last ball standing wins
 ````
 
----
-
-## 12/9（水） More balls or faster growth - which one wins?
-
-- 種類: 4 色の陣取り合戦 ／ 長さ: 38.2秒
-- **[動画をダウンロード](https://github.com/akabone-kotsubu/himaloop-videos/releases/download/videos/colorwar_202612090.mp4)**（colorwar_202612090.mp4）
-- YouTube: https://www.youtube.com/shorts/f_tAg6uoTDk
-
-**TikTok** ／ [TikTok の投稿画面を開く](https://www.tiktok.com/tiktokstudio/upload)
-
-````text
-More balls or faster growth - which one wins?
-#territorywar #colorbattle #satisfying #simulation #fyp
-````
-
-**X** ／ [X の投稿画面を開く](https://x.com/compose/post)
-
-````text
-More balls or faster growth - which one wins?
-````
-
-これより古い 39 件は `video/posts.json` に残っています。
+これより古い 40 件は `video/posts.json` に残っています。
